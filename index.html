@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0b0f">
 <title>서브컬쳐 라운지 — 게임 15 · 애니 4 소식·쿠폰 한 화면</title>
-<meta name="description" content="아워 노트·니케부터 붕괴3rd·이환·쁘띠플래닛·붕괴: 넥서스 아니마까지 서브컬쳐 게임 15종과 뱅드림!·어둠의 실력자·고양이와 용·카난 님까지 애니 4작품의 업데이트·이벤트·쿠폰·공식 X 공지를 2026년 11월 29일 기준으로 모은 라운지. KR·글로벌·JP 서버 필터로 골라 보세요.">
+<meta name="description" content="아워 노트·니케부터 붕괴3rd·이환·쁘띠플래닛·붕괴: 넥서스 아니마까지 서브컬쳐 게임 15종과 뱅드림!·풀나이트·건담 SEED FREEDOM ZERO·짱구 극장판까지 애니 4작품의 업데이트·이벤트·쿠폰·공식 공지를 2026년 11월 29일 기준으로 모은 라운지. KR·글로벌·JP 서버 필터로 골라 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="서브컬쳐 라운지 — 게임 15 · 애니 4 소식·쿠폰 한 화면">
-<meta property="og:description" content="서브컬쳐 게임 15종과 애니 4작품의 업데이트·이벤트·쿠폰·극장 특전, 그리고 11월 넷째 주 공식 X 애니 공지를 한 화면에. 출시 전 작품은 최초 공개부터의 연혁까지. 오늘·내일 마감과 리딤 코드부터 확인하세요.">
+<meta property="og:description" content="서브컬쳐 게임 15종과 애니 4작품의 업데이트·이벤트·쿠폰·극장 특전을 한 화면에. 게임 소식은 30분마다, 애니는 3시간마다 자동으로 확인하고 다음 점검까지 남은 시간을 실시간으로 보여줍니다. 오늘·내일 마감과 리딤 코드부터 확인하세요.">
 <meta property="og:site_name" content="서브컬쳐 라운지">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -123,6 +123,28 @@
   .stat span{display:block;color:var(--muted-2);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
   .stat b{display:block;margin-top:5px;font-size:23px;letter-spacing:-.03em}
   .stat b em{font-style:normal;font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+
+  /* ---------- 다음 자동 점검까지 (KST) ---------- */
+  .tickrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .tick{
+    flex:0 1 236px;min-width:186px;
+    display:flex;align-items:center;gap:9px;
+    padding:9px 13px;border-radius:13px;
+    border:1px solid var(--line-soft);background:var(--panel-2);
+  }
+  .tick .tk-dot{
+    flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#2fd8c4;
+    box-shadow:0 0 0 4px rgba(47,216,196,.13);animation:tickpulse 2.6s ease-in-out infinite;
+  }
+  .tick.anime .tk-dot{background:#ff4f8b;box-shadow:0 0 0 4px rgba(255,79,139,.13)}
+  .tick .tk-l{color:var(--muted);font-size:12px;letter-spacing:.01em;white-space:nowrap}
+  .tick b{
+    margin-left:auto;font-family:var(--mono);font-size:14px;font-weight:700;
+    letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#f4f6fb;
+  }
+  @keyframes tickpulse{0%,100%{opacity:1}50%{opacity:.32}}
+  @media (prefers-reduced-motion:reduce){ .tick .tk-dot{animation:none} }
+  .ticknote{margin:9px 0 0;color:var(--muted-2);font-size:11.5px;line-height:1.6;max-width:660px}
 
   /* ---------- urgent rail ---------- */
   .rail{padding:6px 0 4px}
@@ -491,22 +513,27 @@
     </div>
 
     <div class="hero">
-      <span class="kicker"><i></i>15 games + 4 anime · one lounge</span>
+      <span class="kicker"><i></i>15 games + 4 anime · auto check 30m / 3h</span>
       <h1><span class="grad">서브컬쳐<br>라운지</span></h1>
       <p class="lede">
-        아워 노트·니케부터 <b>붕괴3rd</b>·<b>이환</b>·<b>쁘띠플래닛</b>·<b>붕괴: 넥서스 아니마</b>까지 게임 15종, 그리고 <b>뱅드림!</b>·어둠의 실력자·고양이와 용·카난 님까지 애니 4작품.
-        업데이트·픽업·쿠폰·극장 특전에, 11월 넷째 주 공식 X가 띄운 애니 공지를 한 화면에 모았습니다.
+        아워 노트·니케부터 <b>붕괴3rd</b>·<b>이환</b>·<b>쁘띠플래닛</b>·<b>붕괴: 넥서스 아니마</b>까지 게임 15종, 그리고 <b>뱅드림!</b>·풀나이트·건담 SEED FREEDOM ZERO·짱구 극장판까지 애니 4작품.
+        업데이트·픽업·쿠폰·극장 특전에, 11월 마지막 주 공식 애니 공지를 한 화면에 모았습니다. 게임 소식은 30분마다, 애니는 3시간마다 자동으로 확인합니다.
         아직 출시 전인 <b>쁘띠플래닛</b>·<b>붕괴: 넥서스 아니마</b>는 최초 공개부터 2026년 11월 29일까지의 공식 연혁을 빠짐없이 담았습니다.
         <b>2026년 11월 29일</b> 기준이고, 출처 링크는 카드마다 붙어 있습니다.
         서버는 상단 <b>서버</b> 필터에서 <b>KR · 글로벌 · JP</b>로 골라 볼 수 있습니다.
       </p>
       <div class="statrow">
         <div class="stat"><span>Games</span><b id="statGames">15<em>개 게임</em></b></div>
-        <div class="stat"><span>Anime</span><b id="statAnime">5<em>개 작품</em></b></div>
+        <div class="stat"><span>Anime</span><b id="statAnime">4<em>개 작품</em></b></div>
         <div class="stat"><span>Live items</span><b id="statItems">0<em>건 소식</em></b></div>
         <div class="stat"><span>Codes</span><b id="statCodes">0<em>개 코드</em></b></div>
         <div class="stat"><span>Closing soon</span><b id="statSoon">0<em>건 임박</em></b></div>
       </div>
+      <div class="tickrow" aria-label="다음 자동 점검까지 남은 시간 (KST)">
+        <div class="tick"><i class="tk-dot"></i><span class="tk-l">게임 다음 확인까지</span><b id="tickGame">--:--</b></div>
+        <div class="tick anime"><i class="tk-dot"></i><span class="tk-l">애니 다음 교체까지</span><b id="tickAnime">--:--:--</b></div>
+      </div>
+      <p class="ticknote">게임 소식은 매시 00·30분, 애니는 00·03·06·09·12·15·18·21시에 자동으로 확인합니다. 실제 반영은 점검 시작 후 1~5분 걸릴 수 있어요. 남은 시간은 방문자 시계와 무관하게 KST(UTC+9) 기준입니다.</p>
     </div>
   </div>
 </header>
@@ -646,12 +673,14 @@
   /* 애니 4작품 — 게임 카운트에 섞이지 않도록 별도 목록으로 관리한다.
      뱅드림!은 고정, 나머지 작품은 X에서 새로 뜨는 공식 공지로 수시 교체한다.
      일본 내수용 소식(지상파 방송 시간 등)은 넣지 않고, 한국과 직접 연관되거나
-     신작·속편 확정·대형 극장판처럼 글로벌하게 큰 발표만 남긴다. */
+     신작·속편 확정·대형 극장판처럼 글로벌하게 큰 발표만 남긴다.
+     2026-11-29 21:00 교체 회차: 풀나이트(넷플릭스 전세계 독점) · 건담 SEED FREEDOM ZERO
+     · 짱구 극장판 12/03 국내 개봉 — 직전 회차(어둠의 실력자·고양이와 용·카난 님)와 겹치지 않음. */
   var ANIME = [
-    {id:"bangdream",     name:"뱅드림!", sub:"BanG Dream! Project", color:"#ff4f8b"},
-    {id:"shadowgarden",  name:"어둠의 실력자", sub:"The Eminence in Shadow", color:"#7f6bff"},
-    {id:"nekoryuu",      name:"고양이와 용", sub:"Neko to Ryuu", color:"#58d6a8"},
-    {id:"kanan",         name:"카난 님은 초보 악마", sub:"Kanan-sama wa Akumade Choroi", color:"#ff7aa8"}
+    {id:"bangdream",  name:"뱅드림!", sub:"BanG Dream! Project", color:"#ff4f8b"},
+    {id:"foolnight",  name:"풀나이트", sub:"Fool Night", color:"#7c9cc4"},
+    {id:"gseedzero",  name:"건담 SEED FREEDOM ZERO", sub:"Gundam SEED Freedom Zero", color:"#6ea8ff"},
+    {id:"shinchan",   name:"짱구 극장판", sub:"Crayon Shin-chan the Movie", color:"#ffc24b"}
   ];
   var TITLES = GAMES.concat(ANIME);
 
@@ -679,17 +708,19 @@
       {n:"TV 애니 공식 사이트 (JP)", u:"https://anime.bang-dream.com/", t:"site"},
       {n:"공식 X @bang_dream_info", u:"https://x.com/bang_dream_info", t:"x"}
     ],
-    shadowgarden:[
-      {n:"극장판 공식 사이트 (JP)", u:"https://shadow-garden.jp/", t:"site"},
-      {n:"공식 X @Shadowgarden_PR", u:"https://x.com/Shadowgarden_PR", t:"x"}
+    foolnight:[
+      {n:"공식 사이트 (JP)", u:"https://www.foolnight.com/", t:"site"},
+      {n:"공식 X @foolnight_anime", u:"https://x.com/foolnight_anime", t:"x"},
+      {n:"Netflix 보도자료", u:"https://about.netflix.com/ja/news/for-how-much-would-you-become-a-flower-a-netflix-series-fool-night-main-trailer-key-art-debut", t:"com"}
     ],
-    nekoryuu:[
-      {n:"공식 사이트 (JP)", u:"https://nekoryuu-pr.com/", t:"site"},
-      {n:"공식 X @NekoRyuu_PR", u:"https://x.com/NekoRyuu_PR", t:"x"}
+    gseedzero:[
+      {n:"극장판 공식 사이트 (JP)", u:"https://gundam-official.com/seed/freedom", t:"site"},
+      {n:"공식 X @SEED_HDRP", u:"https://x.com/SEED_HDRP", t:"x"}
     ],
-    kanan:[
-      {n:"공식 사이트 (JP)", u:"https://kanachoro-anime.com/", t:"site"},
-      {n:"공식 X @Kanan_Choroi", u:"https://x.com/Kanan_Choroi", t:"x"}
+    shinchan:[
+      {n:"씨네Q 작품 정보 (KR)", u:"https://www.cineq.co.kr/Movie/Info?MovieCode=20268441", t:"site"},
+      {n:"CJ ENM", u:"https://www.cjenm.com/", t:"com"},
+      {n:"최종 예고편 소식 (bnt뉴스)", u:"https://www.bntnews.co.kr/article/view/bnt202611260090", t:"com"}
     ],
     ournotes:[
       {n:"아워 노트 공식 사이트 (KR)", u:"https://bdon.biligames.com/?lang=ko-kr", t:"site"},
@@ -809,7 +840,7 @@
       src:{n:"부시로드 보도자료", u:"https://bushiroad.com/media/423fa9c9e13d4095"}
     },
 
-    /* ---------------- 애니 공식 X (2026-11-27 ~ 11-29) ---------------- */
+    /* ---------------- 애니 공식 소식 (2026-11-26 ~ 11-28 교체분) ---------------- */
     {
       g:"bangdream", c:"anime", n:"2026-11-28", srv:"JP",
       t:"속편 TV 애니 「BanG Dream! MyGO!!!!! // Ave Mujica」 2027/01/08 23:30 첫 방송",
@@ -825,25 +856,25 @@
       src:{n:"공식 X @bang_dream_info", u:"https://x.com/bang_dream_info/status/2126858691702141025"}
     },
     {
-      g:"shadowgarden", c:"anime", n:"2026-11-28", srv:"JP",
-      t:"극장판 「어둠의 실력자가 되고 싶어서! 잔향편」 2027년 5월 개봉 — 예고 영상·신캐릭터 공개",
-      d:"애니×게임 4주년 합동 생방송에서 개봉 시기(2027년 5월)와 메인 비주얼 제1탄, 예고 영상이 공개됐습니다. 새 캐릭터 미노르 역은 쿠기미야 리에. 특전 클리어 파일이 붙은 무비치케 카드는 12/04부터 극장·통신판매로 판매하고, TV 애니 1·2기는 2027/01/04부터 TOKYO MX에서 매주 2화씩 재방송됩니다.",
-      when:"2027.05 개봉 예정", end:null,
-      src:{n:"공식 X @Shadowgarden_PR", u:"https://x.com/Shadowgarden_PR/status/2126601998325760503"}
+      g:"gseedzero", c:"anime", n:"2026-11-28", srv:"JP",
+      t:"극장판 「기동전사 건담 SEED FREEDOM ZERO」 2027/01/15 개봉 — 본예고·주제가 공개",
+      d:"11/28 메인 비주얼과 본예고가 공개되고, 전국 360관 이상 개봉이 확정됐습니다. 「기동전사 건담 SEED FREEDOM」의 전일담으로, 프리덤 강탈 사건과 다시 싸울 의미를 두고 갈등하는 신 아스카를 그립니다. 주제가는 니시키 타카노리 with t.komuro 「ABSOLUTE ZERO」(2027/01/13 발매), 엔딩은 See-Saw 「夕暮れを待つノスタルジア」. 무비치케 2차는 12/04부터 판매합니다.",
+      when:"2027.01.15 개봉", end:null,
+      src:{n:"극장판 공식 사이트 NEWS", u:"https://gundam-official.com/seed/freedom/news/item.php?id=jj9nzqnw5973m5w1yypl6hn6"}
     },
     {
-      g:"nekoryuu", c:"anime", n:"2026-11-27", srv:"JP",
-      t:"「고양이와 용」 2기, 2027년 1월 방송 — 제1탄 PV·추가 성우·OP 공개",
-      d:"11/27 공식 X가 2기 방송 시기와 함께 제1탄 PV를 공개했습니다. 추가 캐스트는 쿠루루카 역 이와이 에미리, 크로우 역 히노 사토시, 야주로 역 코니시 카츠유키, 소년 역 한 메구미, 핫카 역 아사이 아야카, 마르코트 역 하타노 카케루. OP는 하루챠 「나츠메」. TOKYO MX·BS日テレ·요미우리 TV·AT-X에서 방송하고, d애니메스토어·ABEMA에서 지상파보다 1주 먼저 배포합니다.",
-      when:"2027.01 방송 시작", end:null,
-      src:{n:"공식 X @NekoRyuu_PR", u:"https://x.com/NekoRyuu_PR/status/2126239607159173429"}
+      g:"foolnight", c:"anime", n:"2026-11-26", srv:"글로벌",
+      t:"「풀나이트」 Netflix 전 세계 독점 공개 — 11/26 전 12화 한꺼번에",
+      d:"「기동전사 건담」의 선라이즈와 「마법소녀 마도카☆마기카」의 샤프트가 처음 함께 만든 작품입니다. 야스다 카스미 원작(소학관 「빅 코믹 스피리올」 연재, 누적 100만 부)으로, 태양이 100년째 가려진 세계에서 죽음이 가까운 사람을 식물로 바꾸는 '전화' 기술이 사회를 떠받치는 디스토피아를 그립니다. 감독 유카와 아츠시, 시리즈 구성 다나카 진, 음악 카토 타츠야, OP Tempalay 「Shake! spit out」·ED Nowlu 「息」. 주연은 우치야마 코키(카미야 토시로), 코토부키 미나코(호라이 요미코). 전 세계 독점 공개라 국내 Netflix에서도 바로 볼 수 있습니다.",
+      when:"11.26 공개 · 전 12화", end:null,
+      src:{n:"「풀나이트」 공식 사이트 NEWS", u:"https://www.foolnight.com/news/detail.php?id=29361"}
     },
     {
-      g:"kanan", c:"anime", n:"2026-11-28", srv:"JP",
-      t:"「카난 님은 초보 악마」 2기 「2 EASY」 2027년 방송 — 1기 12화 무료 공개 중",
-      d:"11/17 공식 사이트가 2기 제목을 「카난 님은 초보 악마 2 EASY」로 발표하고 티저 비주얼·PV 제1탄·추가 캐스트(신류지 텟카 역 마츠오카 미사토 등)를 공개했습니다. 11/27 공식 X는 2기 제작 결정과 함께 1기 12화 전편을 유튜브에서 12/11 16:59까지 무료 공개한다고 알렸고, 단행본 15권은 12/16 발매됩니다.",
-      when:"2027년 방송 예정", end:null,
-      src:{n:"공식 X @Kanan_Choroi", u:"https://x.com/Kanan_Choroi/status/2126335835989737972"}
+      g:"shinchan", c:"anime", n:"2026-11-26", srv:"KR",
+      t:"극장판 「짱구는 못말려: 기기괴괴! 나의 요괴 바캉스」 12/03 국내 개봉 — 최종 예고편 공개",
+      d:"CJ ENM이 수입·배급하고 12/03 국내 개봉합니다. 일본에서는 7월 개봉해 45일 만에 218만 명·27억 엔으로 극장판 시리즈 역대 최고 흥행을 세웠습니다. 감독 와타나베 마사키, 각본 나카무라 요시코. 한국어 더빙은 박영남(짱구)·소연(봉미선)·김환진(신영식)·여민정(짱아)·김기흥(할아버지). 요괴로 변한 부모님을 되찾으려 요괴 나라로 떠나는 이야기로, 11/26 2차 보도스틸과 최종 예고편이 공개됐습니다.",
+      when:"12.03 국내 개봉", end:null,
+      src:{n:"씨네Q 작품 정보", u:"https://www.cineq.co.kr/Movie/Info?MovieCode=20268441"}
     },
 
     /* ---------------- 아워 노트 (BanG Dream! Our Notes) ---------------- */
@@ -2113,12 +2144,55 @@
   $("closeDrawer").addEventListener("click", closeDrawer);
   $("scrim").addEventListener("click", closeDrawer);
 
+  /* ---------------- 다음 자동 점검까지 남은 시간 (KST 고정) ---------------- */
+  /* 방문자 시간대와 무관하게 UTC+9(Asia/Seoul)로 계산한다. 한국은 서머타임이 없다. */
+  var KST_MS = 9 * 60 * 60 * 1000;
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function kstClock(){
+    var d = new Date(Date.now() + KST_MS);
+    return {h:d.getUTCHours(), m:d.getUTCMinutes(), s:d.getUTCSeconds()};
+  }
+  function nextGameCheck(){        /* 매시 00분 · 30분 */
+    var p = kstClock();
+    var sec = p.m * 60 + p.s;
+    return (sec < 1800 ? 1800 : 3600) - sec;
+  }
+  function nextAnimeSwap(){        /* 00·03·06·09·12·15·18·21시 */
+    var p = kstClock();
+    var day = p.h * 3600 + p.m * 60 + p.s;
+    return Math.floor(day / 10800) * 10800 + 10800 - day;
+  }
+  function fmtMS(t){
+    if (!isFinite(t) || t < 0) return "--:--";
+    return pad2(Math.floor(t / 60)) + ":" + pad2(t % 60);
+  }
+  function fmtHMS(t){
+    if (!isFinite(t) || t < 0) return "--:--:--";
+    return pad2(Math.floor(t / 3600)) + ":" + pad2(Math.floor(t % 3600 / 60)) + ":" + pad2(t % 60);
+  }
+  function tickDown(){
+    var g = document.getElementById("tickGame");
+    var a = document.getElementById("tickAnime");
+    if (!g || !a) return;
+    g.textContent = fmtMS(nextGameCheck());
+    a.textContent = fmtHMS(nextAnimeSwap());
+  }
+  function startTicker(){
+    tickDown();
+    setInterval(tickDown, 1000);
+    /* 탭을 오래 꺼뒀다 돌아오면 바로 다시 맞춘다. */
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden) tickDown();
+    });
+  }
+
   /* boot */
   buildPills();
   renderHeadStats();
   renderRail();
   renderDrawer();
   render();
+  startTicker();
 })();
 </script>
 </body>
