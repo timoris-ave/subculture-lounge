@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b0f">
+<title>서브컬쳐 라운지 — 9개 게임 소식·쿠폰 한 화면</title>
+<meta name="description" content="뱅드림부터 림버스 컴퍼니까지, 9개 서브컬쳐 게임의 업데이트·이벤트·쿠폰·오프라인 특전을 2026년 11월 29일 기준으로 모은 라운지.">
+<style>
+  :root{
+    --bg:#0a0b0f;
+    --bg-2:#0f1117;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.028);
+    --line:rgba(255,255,255,.09);
+    --line-soft:rgba(255,255,255,.055);
+    --text:#eef0f6;
+    --muted:#9aa1b1;
+    --muted-2:#6f7686;
+    --accent:#ff4f8b;
+    --radius:18px;
+    --shadow:0 18px 44px -22px rgba(0,0,0,.9);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 8% -8%, rgba(255,79,139,.16), transparent 62%),
+      radial-gradient(760px 480px at 96% 2%, rgba(47,216,196,.12), transparent 60%),
+      radial-gradient(1100px 700px at 50% 112%, rgba(139,123,255,.10), transparent 68%),
+      linear-gradient(180deg,#0a0b0f 0%,#0a0b0f 46%,#08090c 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:3px 3px;
+    opacity:.35;
+    mix-blend-mode:soft-light;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid #9d8dff;outline-offset:2px;border-radius:6px}
+  #feed,#coupons{scroll-margin-top:110px}
+  ::selection{background:rgba(255,79,139,.35)}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+  /* ---------- header ---------- */
+  header.site{padding:34px 0 10px}
+  .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    width:42px;height:42px;border-radius:13px;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,#ff4f8b,#8b7bff 55%,#2fd8c4);
+    color:#0a0b0f;font-weight:900;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 10px 26px -12px rgba(255,79,139,.8);
+  }
+  .brand small{display:block;color:var(--muted-2);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .brand b{display:block;font-size:15px;letter-spacing:-.01em}
+  .topactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip-date{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 13px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel-2);
+    color:var(--muted);font-size:12.5px;letter-spacing:.02em;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#48e0a0;box-shadow:0 0 0 4px rgba(72,224,160,.14)}
+  .ghost-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 15px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+    font-size:13px;font-weight:600;transition:.18s ease;
+  }
+  .ghost-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
+  .ghost-btn svg{width:15px;height:15px}
+
+  .hero{padding:38px 0 22px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    padding:7px 13px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.025);
+  }
+  .kicker i{width:16px;height:1px;background:linear-gradient(90deg,#ff4f8b,#2fd8c4);display:block}
+  h1{
+    margin:18px 0 0;
+    font-size:clamp(38px,7vw,74px);
+    line-height:1.02;
+    letter-spacing:-.045em;
+    font-weight:850;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,#fff 8%,#ffd9e6 34%,#ff8fb4 58%,#9fe9df 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    margin:18px 0 0;max-width:640px;color:var(--muted);font-size:15.5px;line-height:1.75;
+  }
+  .lede b{color:#dfe3ec;font-weight:600}
+  .statrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .stat{
+    flex:1 1 150px;min-width:140px;
+    padding:14px 16px;border-radius:15px;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  }
+  .stat span{display:block;color:var(--muted-2);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+  .stat b{display:block;margin-top:5px;font-size:23px;letter-spacing:-.03em}
+  .stat b em{font-style:normal;font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+
+  /* ---------- urgent rail ---------- */
+  .rail{padding:6px 0 4px}
+  .rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .rail-head h2{margin:0;font-size:14px;letter-spacing:-.01em;color:#fff}
+  .rail-head h2 i{color:#ff7aa8;font-style:normal}
+  .rail-head span{font-size:12px;color:var(--muted-2)}
+  .rail-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .rail-card{
+    flex:0 0 auto;min-width:250px;max-width:300px;
+    display:flex;flex-direction:column;gap:6px;
+    padding:14px 15px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);
+    transition:.18s ease;
+  }
+  .rail-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+  .rail-card .r-top{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .rail-card b{font-size:13.5px;line-height:1.45;letter-spacing:-.01em}
+  .rail-card time{font-size:11.5px;color:var(--muted-2)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:8px;z-index:30;
+    margin:22px 0 26px;
+    padding:14px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:rgba(12,13,18,.82);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 22px 40px -30px #000;
+  }
+  .filters{display:flex;flex-direction:column;gap:10px}
+  .frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .frow .label{
+    flex:0 0 auto;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2);
+    padding-right:6px;min-width:52px;
+  }
+  .pills{display:flex;gap:7px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.03);
+    color:#cfd4e0;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    transition:.16s ease;white-space:nowrap;
+  }
+  .pill .swatch{width:8px;height:8px;border-radius:3px;background:var(--g);box-shadow:0 0 10px -1px var(--g)}
+  .pill:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  .pill[aria-pressed="true"]{
+    background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
+    border-color:rgba(255,255,255,.4);color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 6px 18px -12px #fff;
+  }
+  .pill.game[aria-pressed="true"]{background-color:var(--g);background-image:linear-gradient(140deg,rgba(255,255,255,.22),rgba(0,0,0,.18));border-color:var(--g);color:#08090d;box-shadow:0 8px 22px -14px var(--g)}
+  .search{
+    display:flex;align-items:center;gap:9px;
+    margin-left:auto;min-width:230px;flex:1 1 230px;
+    padding:8px 12px;border-radius:999px;
+    border:1px solid var(--line-soft);background:rgba(0,0,0,.35);
+  }
+  .search svg{width:15px;height:15px;color:var(--muted-2);flex:0 0 auto}
+  .search input{
+    flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);
+    font-size:13px;font-family:var(--font);
+  }
+  .search input::placeholder{color:var(--muted-2)}
+  .search kbd{
+    font-family:var(--mono);font-size:10.5px;color:var(--muted-2);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:rgba(255,255,255,.04)
+  }
+  .reset{
+    border:0;background:none;color:#ff9dbe;font-size:12px;font-weight:600;
+    padding:6px 8px;border-radius:8px;display:none;
+  }
+  .reset.on{display:inline-block}
+  .reset:hover{background:rgba(255,157,190,.1)}
+  .count{font-size:11.5px;color:var(--muted-2);letter-spacing:.02em;margin-top:2px}
+  .count b{color:#e6e9f0}
+
+  /* ---------- feed ---------- */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 16px}
+  .section-head h2{
+    margin:0;font-size:clamp(21px,3.2vw,27px);letter-spacing:-.035em;font-weight:800;
+    display:flex;align-items:center;gap:11px;
+  }
+  .section-head h2 .bar{width:4px;height:22px;border-radius:3px;background:linear-gradient(180deg,#ff4f8b,#8b7bff)}
+  .section-head p{margin:0;color:var(--muted-2);font-size:12.5px}
+  .codebar{
+    display:flex;align-items:center;gap:12px;
+    margin:0 0 16px;padding:12px 15px;border-radius:13px;
+    border:1px dashed rgba(72,224,160,.34);
+    background:linear-gradient(100deg,rgba(72,224,160,.12),rgba(47,216,196,.04) 60%,rgba(255,255,255,.02));
+    transition:.16s ease;
+  }
+  .codebar:hover{border-color:rgba(72,224,160,.6);background:linear-gradient(100deg,rgba(72,224,160,.18),rgba(47,216,196,.07))}
+  .codebar .cb-icon{font-size:16px}
+  .codebar .cb-text{font-size:12.5px;color:#c3cad8;line-height:1.5}
+  .codebar .cb-text b{color:#fff;font-family:var(--mono);font-size:13.5px}
+  .codebar .cb-text em{font-style:normal;color:var(--muted-2);margin-left:5px}
+  .codebar .cb-go{margin-left:auto;font-size:12px;font-weight:750;color:#8df0c4;white-space:nowrap}
+  .codebar.hide{display:none}
+  .feed{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:14px;align-items:start;
+  }
+  .card{
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;gap:12px;
+    padding:20px 19px 17px;
+    border-radius:var(--radius);
+    border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(255,255,255,.052),rgba(255,255,255,.014) 62%,rgba(0,0,0,.14));
+    box-shadow:var(--shadow);
+    transition:transform .2s ease,border-color .2s ease,background .2s ease;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--accent),transparent 78%);
+    opacity:.9;
+  }
+  .card::after{
+    content:"";position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,var(--accent),transparent 66%);
+    opacity:.10;filter:blur(6px);pointer-events:none;transition:.25s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.17)}
+  .card:hover::after{opacity:.2}
+  .c-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .c-game{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--accent);
+  }
+  .c-game i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 11px -1px var(--accent)}
+  .tag{
+    font-size:10.5px;font-weight:700;letter-spacing:.03em;
+    padding:3px 8px;border-radius:6px;
+    color:#c3cad8;background:rgba(255,255,255,.06);border:1px solid var(--line-soft);
+  }
+  .tag.cat-update{color:#9fd8ff;background:rgba(79,179,255,.12);border-color:rgba(79,179,255,.22)}
+  .tag.cat-event{color:#ffd9a8;background:rgba(245,208,32,.1);border-color:rgba(245,208,32,.22)}
+  .tag.cat-coupon{color:#a9f5c8;background:rgba(72,224,160,.11);border-color:rgba(72,224,160,.24)}
+  .tag.cat-offline{color:#e3c8ff;background:rgba(180,120,255,.12);border-color:rgba(180,120,255,.24)}
+  .tag.srv{margin-left:auto;font-family:var(--mono);letter-spacing:.06em;color:var(--muted)}
+  .dday{
+    font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    padding:3px 7px;border-radius:6px;white-space:nowrap;
+  }
+  .dday.today{color:#0a0b0f;background:#ff7aa8}
+  .dday.soon{color:#ffdca8;background:rgba(255,170,60,.16);border:1px solid rgba(255,170,60,.3)}
+  .card h3{margin:0;font-size:16.5px;line-height:1.42;letter-spacing:-.03em;font-weight:750;color:#fff}
+  .card p{margin:0;font-size:13.2px;line-height:1.68;color:#aab1c0}
+  .c-meta{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:11.5px;color:var(--muted-2);margin-top:auto;padding-top:10px;
+    border-top:1px solid var(--line-soft);
+  }
+  .c-meta .when{font-family:var(--mono);font-size:11px;color:#cdd3df;letter-spacing:-.02em}
+  .c-meta a{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#c9d0de;font-weight:600}
+  .c-meta a:hover{color:#fff}
+  .c-meta a svg{width:12px;height:12px}
+
+  /* ---------- coupon zone ---------- */
+  .coupon-zone{margin:52px 0 0}
+  .coupon-note{
+    display:flex;gap:10px;align-items:flex-start;
+    margin:0 0 14px;padding:12px 14px;border-radius:12px;
+    border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);
+    color:var(--muted);font-size:12.2px;line-height:1.6;
+  }
+  .coupon-note b{color:#e8ebf2;font-weight:650}
+  .coupon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .coupon{
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;gap:10px;
+    padding:17px 17px 15px;border-radius:15px;
+    border:1px solid var(--line);
+    background:
+      linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.024) 0 1px,transparent 1px 9px);
+  }
+  .coupon::before{
+    content:"";position:absolute;inset:auto 0 0 0;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent 70%);opacity:.75;
+  }
+  .cp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cp-game{font-size:11px;font-weight:750;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .cp-game i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .cp-kind{
+    font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;
+    color:#9aa1b1;border:1px solid var(--line);border-radius:5px;padding:2px 6px;
+  }
+  .cp-code{
+    display:flex;align-items:center;gap:9px;margin-top:1px;
+  }
+  .cp-code code{
+    flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.08em;
+    color:#fff;background:rgba(0,0,0,.42);border:1px solid var(--line);
+    border-radius:9px;padding:9px 11px;
+  }
+  .copy-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    padding:9px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.08);font-size:11.5px;font-weight:750;color:#fff;
+    transition:.16s ease;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.18)}
+  .copy-btn.done{background:#48e0a0;border-color:#48e0a0;color:#07110c}
+  .copy-btn svg{width:13px;height:13px}
+  .cp-reward{font-size:12.2px;color:#b9c0cf;line-height:1.55}
+  .cp-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted-2);margin-top:2px}
+  .cp-foot a{margin-left:auto;color:#cdd3df;font-weight:600}
+  .cp-foot a:hover{color:#fff}
+  .coupon.reward-only code{display:none}
+  .reward-box{
+    display:flex;align-items:center;gap:8px;
+    padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.045);
+    border:1px solid var(--line-soft);font-size:12px;color:#dfe3ec;font-weight:600;
+  }
+  .reward-box svg{width:14px;height:14px;color:#48e0a0;flex:0 0 auto}
+
+  .empty{
+    grid-column:1/-1;padding:46px 20px;text-align:center;
+    border:1px dashed var(--line);border-radius:16px;color:var(--muted);
+  }
+  .empty b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
+
+  /* ---------- drawer ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(4,5,8,.62);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:.22s ease;z-index:60;
+  }
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);z-index:70;
+    background:linear-gradient(180deg,#0e1016,#0a0b10);
+    border-left:1px solid var(--line);
+    transform:translateX(102%);transition:transform .26s cubic-bezier(.22,.9,.28,1);
+    display:flex;flex-direction:column;
+  }
+  .drawer.on{transform:none}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:20px 20px 14px;border-bottom:1px solid var(--line-soft);
+  }
+  .drawer-head b{font-size:15px;letter-spacing:-.02em}
+  .drawer-head span{display:block;font-size:11.5px;color:var(--muted-2);margin-top:3px}
+  .xbtn{
+    width:32px;height:32px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);display:grid;place-items:center;
+  }
+  .xbtn:hover{background:rgba(255,255,255,.12)}
+  .drawer-body{overflow:auto;padding:8px 20px 28px}
+  .linkgame{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .linkgame:last-child{border-bottom:0}
+  .lg-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .lg-head i{width:9px;height:9px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px -1px var(--accent)}
+  .lg-head b{font-size:13.5px;letter-spacing:-.02em}
+  .lg-head span{font-size:10.5px;color:var(--muted-2);font-family:var(--mono)}
+  .lg-links{display:flex;flex-direction:column;gap:6px}
+  .lg-links a{
+    display:flex;align-items:center;gap:9px;
+    padding:9px 11px;border-radius:9px;border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.025);font-size:12.5px;color:#ccd2df;
+    transition:.15s ease;
+  }
+  .lg-links a:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
+  .lg-links a span{margin-left:auto;font-size:10px;color:var(--muted-2);font-family:var(--mono)}
+  .lg-links svg{width:13px;height:13px;color:var(--muted-2);flex:0 0 auto}
+
+  /* ---------- footer ---------- */
+  footer.site{margin-top:64px;padding:30px 0 46px;border-top:1px solid var(--line-soft)}
+  .foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:11px}
+  .foot-brand .mark{width:32px;height:32px;border-radius:10px;font-size:11px}
+  .foot-brand b{font-size:13.5px}
+  .foot-brand small{display:block;color:var(--muted-2);font-size:11px}
+  .updated{font-size:12px;color:var(--muted);text-align:right}
+  .updated b{color:#fff;font-family:var(--mono);letter-spacing:.02em}
+  .disclaim{
+    margin-top:20px;color:var(--muted-2);font-size:11.5px;line-height:1.75;max-width:820px;
+  }
+  .disclaim b{color:var(--muted);font-weight:600}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);
+    padding:11px 18px;border-radius:999px;
+    background:#eef0f6;color:#0a0b0f;font-size:12.5px;font-weight:750;
+    box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.22s ease;z-index:90;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .toolbar{position:static}
+    #feed,#coupons{scroll-margin-top:16px}
+    header.site{padding-top:24px}
+    .hero{padding:22px 0 16px}
+    .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .stat{padding:12px 13px}
+    .toolbar{padding:11px;border-radius:16px;margin:16px 0 20px}
+    .frow .label{min-width:100%;padding:0 0 0 2px}
+    .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;width:100%}
+    .pills::-webkit-scrollbar{display:none}
+    .search{margin-left:0;order:5}
+    .search kbd{display:none}
+    .feed{grid-template-columns:1fr}
+    .coupon-grid{grid-template-columns:1fr}
+    .codebar{flex-wrap:wrap;gap:6px 10px}
+    .codebar .cb-go{margin-left:0}
+    .codebar .cb-text em{display:none}
+    .section-head{align-items:flex-start;flex-direction:column;gap:6px}
+    .updated{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <div class="mark">SL</div>
+        <div>
+          <small>Subculture Lounge</small>
+          <b>서브컬쳐 라운지</b>
+        </div>
+      </div>
+      <div class="topactions">
+        <span class="chip-date"><span class="dot"></span>2026.11.29 (일) 기준</span>
+        <button class="ghost-btn" id="openDrawer" aria-controls="drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+          공식 채널
+        </button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <span class="kicker"><i></i>9 games · one lounge</span>
+      <h1><span class="grad">서브컬쳐<br>라운지</span></h1>
+      <p class="lede">
+        뱅드림부터 <b>림버스 컴퍼니</b>까지, 지금 돌아가는 9개 게임의 업데이트·픽업·쿠폰·극장 특전을
+        한 화면에 모았습니다. 모든 항목은 <b>2026년 11월 29일</b> 기준 공식 공지로 확인한 것만 담았고,
+        출처 링크는 카드마다 붙어 있습니다.
+      </p>
+      <div class="statrow">
+        <div class="stat"><span>Games</span><b>9<em>개 타이틀</em></b></div>
+        <div class="stat"><span>Live items</span><b id="statItems">0<em>건 소식</em></b></div>
+        <div class="stat"><span>Codes</span><b id="statCodes">0<em>개 코드</em></b></div>
+        <div class="stat"><span>Closing soon</span><b id="statSoon">0<em>건 임박</em></b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="rail" aria-labelledby="railTitle">
+    <div class="rail-head">
+      <h2 id="railTitle"><i>●</i> 오늘·내일 마감</h2>
+      <span>놓치면 그냥 사라지는 것들</span>
+    </div>
+    <div class="rail-list" id="railList"></div>
+  </section>
+
+  <div class="toolbar" role="region" aria-label="필터">
+    <div class="filters">
+      <div class="frow">
+        <span class="label">게임</span>
+        <div class="pills" id="gamePills"></div>
+      </div>
+      <div class="frow">
+        <span class="label">분류</span>
+        <div class="pills" id="catPills"></div>
+        <button class="reset" id="resetBtn">필터 초기화</button>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="게임·이벤트·키워드 검색" aria-label="검색" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+      </div>
+      <div class="count" id="countLine"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="feedTitle">
+    <div class="section-head">
+      <h2 id="feedTitle"><span class="bar"></span>라운지 피드</h2>
+      <p id="feedHint">최신 공지순</p>
+    </div>
+    <a class="codebar" id="codeBar" href="#coupons">
+      <span class="cb-icon">🎟️</span>
+      <span class="cb-text"><b id="codeBarNum">0</b>개의 리딤 코드가 모여 있어요<em>복사해서 바로 교환</em></span>
+      <span class="cb-go">쿠폰 · 보상 모아보기 →</span>
+    </a>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="coupon-zone" id="coupons" aria-labelledby="cpTitle">
+    <div class="section-head">
+      <h2 id="cpTitle"><span class="bar" style="background:linear-gradient(180deg,#48e0a0,#2fd8c4)"></span>쿠폰 · 보상 모아보기</h2>
+      <p>코드는 눌러서 복사 → 공식 페이지에서 교환</p>
+    </div>
+    <div class="coupon-note">
+      <span>🎟️</span>
+      <div>
+        <b>만료일이 적혀 있지 않은 코드가 많습니다.</b> 호요버스 코드는 공식 공지에 기한을 안 밝히는 경우가 대부분이라,
+        확인일(2026-11-28~29)과 함께 표기했습니다. 계정당 1회만 사용할 수 있고, 원신은 모험 등급 10, 젠레스 존 제로는
+        인터노트 레벨 5 이상이어야 보상이 들어옵니다. 보상은 게임 내 우편함에서 직접 받아야 합니다.
+      </div>
+    </div>
+    <div class="coupon-grid" id="couponGrid"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="mark">SL</div>
+        <div>
+          <b>서브컬쳐 라운지</b>
+          <small>팬 메이드 프로토타입 · 비공식</small>
+        </div>
+      </div>
+      <div class="updated">마지막 업데이트 <b>2026-11-29</b><br>출처: 각 게임 공식 공지·보도자료</div>
+    </div>
+    <p class="disclaim">
+      <b>읽어주세요.</b> 이 페이지의 일정·보상·코드는 2026년 11월 29일까지 확인한 공식 공지와 보도자료만 옮겼습니다.
+      서버(한국/일본/글로벌)에 따라 내용이 다르므로 카드의 서버 표기를 확인해 주세요. 쿠폰 코드는 예고 없이 만료될 수 있고,
+      일정은 운영 상황에 따라 바뀔 수 있습니다. 결제·교환·예매 전에는 반드시 게임 내 공지나 공식 채널을 다시 확인하세요.
+      이 사이트는 특정 게임사와 무관한 팬 프로토타입입니다.
+    </p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="게임 공식 채널">
+  <div class="drawer-head">
+    <div>
+      <b>공식 채널 바로가기</b>
+      <span>사이트 · X · 커뮤니티</span>
+    </div>
+    <button class="xbtn" id="closeDrawer" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BASE = new Date("2026-11-29T11:15:00+09:00");
+
+  var GAMES = [
+    {id:"bangdream", name:"뱅드림!", sub:"BanG Dream! Our Notes", color:"#ff4f8b"},
+    {id:"pjsekai",  name:"프로젝트 세카이", sub:"Project SEKAI", color:"#2fd8c4"},
+    {id:"genshin",  name:"원신", sub:"Genshin Impact", color:"#d9a94c"},
+    {id:"hsr",      name:"붕괴: 스타레일", sub:"Honkai: Star Rail", color:"#8b7bff"},
+    {id:"zzz",      name:"젠레스 존 제로", sub:"Zenless Zone Zero", color:"#f2d02c"},
+    {id:"bluearchive", name:"블루 아카이브", sub:"Blue Archive", color:"#4fb3ff"},
+    {id:"endfield", name:"명일방주: 엔드필드", sub:"Arknights: Endfield", color:"#7ed957"},
+    {id:"arknights", name:"명일방주", sub:"Arknights", color:"#aab4c0"},
+    {id:"limbus",   name:"림버스 컴퍼니", sub:"Limbus Company", color:"#e0472f"}
+  ];
+
+  var CATS = [
+    {id:"update", name:"업데이트·공지"},
+    {id:"event",  name:"이벤트·픽업"},
+    {id:"coupon", name:"쿠폰·보상"},
+    {id:"offline",name:"오프라인·특전"}
+  ];
+
+  var LINKS = {
+    bangdream:[
+      {n:"아워 노트 공식 사이트 (KR)", u:"https://bdon.biligames.com/?lang=ko-kr", t:"site"},
+      {n:"공식 X @bangdreamon_KR", u:"https://x.com/bangdreamon_KR", t:"x"},
+      {n:"네이버 라운지", u:"https://game.naver.com/lounge/BanG_Dream_Our_Notes", t:"com"},
+      {n:"ガルパ 공식 사이트 (JP)", u:"https://bang-dream.com/news/", t:"site"}
+    ],
+    pjsekai:[
+      {n:"공식 사이트", u:"https://pjsekai.sega.jp/", t:"site"},
+      {n:"공식 X @pj_sekai", u:"https://x.com/pj_sekai", t:"x"}
+    ],
+    genshin:[
+      {n:"공식 사이트", u:"https://genshin.hoyoverse.com/ko", t:"site"},
+      {n:"공식 X @GenshinImpact", u:"https://x.com/GenshinImpact", t:"x"},
+      {n:"HoYoLAB", u:"https://www.hoyolab.com/", t:"com"}
+    ],
+    hsr:[
+      {n:"공식 사이트", u:"https://hsr.hoyoverse.com/ko-kr", t:"site"},
+      {n:"공식 X @HonkaiStarRail", u:"https://x.com/HonkaiStarRail", t:"x"},
+      {n:"HoYoLAB", u:"https://www.hoyolab.com/", t:"com"}
+    ],
+    zzz:[
+      {n:"공식 사이트", u:"https://zenless.hoyoverse.com/ko-kr", t:"site"},
+      {n:"공식 X @ZZZ_Official", u:"https://x.com/ZZZ_Official", t:"x"},
+      {n:"리딤코드 교환 페이지", u:"https://zenless.hoyoverse.com/redemption?lang=ko-kr", t:"com"}
+    ],
+    bluearchive:[
+      {n:"브랜드 페이지", u:"https://bluearchive.nexon.com/", t:"site"},
+      {n:"공식 커뮤니티 (넥슨 포럼)", u:"https://forum.nexon.com/bluearchive/", t:"com"},
+      {n:"공식 X @KR_BlueArchive", u:"https://x.com/KR_BlueArchive", t:"x"}
+    ],
+    endfield:[
+      {n:"공식 사이트 (KR)", u:"https://endfield.gryphline.com/ko-kr", t:"site"},
+      {n:"공식 X @AKEndfieldKR", u:"https://x.com/AKEndfieldKR", t:"x"},
+      {n:"공식 네이버 카페", u:"https://cafe.naver.com/arknightsendfieldkr", t:"com"}
+    ],
+    arknights:[
+      {n:"공식 네이버 카페", u:"https://cafe.naver.com/arknightskor", t:"com"},
+      {n:"공식 X @ArknightsKorea", u:"https://x.com/ArknightsKorea", t:"x"}
+    ],
+    limbus:[
+      {n:"공식 사이트 (KR)", u:"https://limbuscompany.kr/", t:"site"},
+      {n:"Steam 공지", u:"https://steamcommunity.com/app/1973530/allnews/?l=koreana", t:"com"},
+      {n:"공식 X @LimbusCompany_B", u:"https://x.com/LimbusCompany_B", t:"x"}
+    ]
+  };
+
+  /* c: update|event|coupon|offline / n: 소식 날짜 / srv: 서버 표기 */
+  var ITEMS = [
+    /* ---------------- 뱅드림 ---------------- */
+    {
+      g:"bangdream", c:"event", n:"2026-11-27", srv:"KR",
+      t:"챌린지 라이브 「빛, 손가락 사이로」 — 11/29 15:00 개막",
+      d:"혜성 라이징 1차 심사를 앞두고 곡을 녹음하는 millsage 이야기. 누적 이벤트 pt 보상으로 SR 하마사키 마호로, 이벤트 배지 교환소에서 SR 스냅 나기&마호로를 받습니다. 챌린지 라이브 과제곡으로 millsage 신곡이 들어옵니다.",
+      when:"11.29 15:00 ~ 12.08 14:59", end:"2026-12-08T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470579/"}
+    },
+    {
+      g:"bangdream", c:"event", n:"2026-11-27", srv:"KR",
+      t:"「누군가를 위한 희생」 뽑기 — SSR 호우카 · 호타루",
+      d:"11/29 15:00부터 12/09 14:59까지. SSR [끝을 선사하는 빛] 이즈미 호우카, SSR [소원을 위해, 빛이 되다] 시오미 호타루, SSR [환희와 황홀 속에서] 이즈미 호우카가 새로 등장합니다.",
+      when:"11.29 15:00 ~ 12.09 14:59", end:"2026-12-09T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470578/"}
+    },
+    {
+      g:"bangdream", c:"event", n:"2026-11-26", srv:"KR",
+      t:"격주 아레나 Season 2 · 시즌 미션 패스 Season 2 개막",
+      d:"11/29 15:00 ~ 12/28 14:59. 시즌1 교환소의 시즌1 뽑기 티켓은 11/29 14:59에 교환 종료되고 Season 2 티켓으로 교체됩니다. 아레나 피크는 시즌이 바뀌어도 이월됩니다.",
+      when:"11.29 ~ 12.28", end:"2026-12-28T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470571/"}
+    },
+    {
+      g:"bangdream", c:"update", n:"2026-11-26", srv:"KR",
+      t:"Ver.1.2.0 업데이트 — 라이브 스킵·아레나 매칭 개선",
+      d:"라이브 스킵 보상이 곡 최고 스코어 랭크 기준으로 지급되고, 스냅만 편성해도 밴드 랭크에 반영됩니다. 교환소 연출, 챌린지 라이브 표시, 홈 화면 플레이어 정보, 격주 아레나 매칭도 손봤습니다. 점검 보상 스타 100개는 12/04 23:59까지 선물함에서.",
+      when:"11.27 점검 완료", end:null,
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470570/"}
+    },
+    {
+      g:"bangdream", c:"offline", n:"2026-11-24", srv:"KR",
+      t:"극장판 「아베 무지카 프리마 오로라」 × 메가박스 2주차 특전",
+      d:"11/26~12/02, 관람 당일 티켓 확인 후 일러스트 카드 세트 선착순 증정(1석 1세트, 계정당 2세트 / 메가 매니아 최대 4세트). 11/28~29 응원 리액션 상영회는 대전중앙로·목동·사상·수원AK플라자·코엑스·홍대(아니메) 6개관에서 응원 슬로건을 전원에게 줍니다. 2주차 특전 진행 극장은 27곳.",
+      when:"11.26 ~ 12.02", end:"2026-12-02T23:59:00+09:00",
+      src:{n:"메가박스 이벤트", u:"https://www.cinemagoods.com/goods/megabox/913121"}
+    },
+    {
+      g:"bangdream", c:"offline", n:"2026-11-28", srv:"KR",
+      t:"AGF 2026 참가 — 12/04~12/06 KINTEX",
+      d:"제1전시장 3홀 A34 부스. 현장 이벤트에 참여하면 한정 스티커와 게임 아이템으로 교환되는 「아워 노트 × AGF 2026」 교환 코드를 줍니다(2,000장 한정, 한국 서버 전용). 온라인은 12/04 12:00~12/07 14:59 로그인 시 기념 스티커.",
+      when:"12.04 ~ 12.06", end:"2026-12-06T23:59:00+09:00",
+      src:{n:"공식 X @bangdreamon_KR", u:"https://x.com/bangdreamon_KR"}
+    },
+    {
+      g:"bangdream", c:"coupon", n:"2026-11-28", srv:"JP",
+      t:"점검 연장 보상 — 스타 800개",
+      d:"일본 서버 Ver.1.2.0 업데이트 점검 연장 사과 보상. 스타 800개 외 스타 뽑기 티켓 1장, SSR 멤버 피스 5개, 각종 육성 아이템을 12/06 23:59까지 로그인해 선물함에서 받습니다.",
+      when:"~ 12.06 23:59", end:"2026-12-06T23:59:00+09:00",
+      reward:"스타 800 · 스타 뽑기 티켓 1 · SSR 멤버 피스 5 · 육성 아이템 다수",
+      src:{n:"공식 X @bang_dream_on", u:"https://x.com/bang_dream_on"}
+    },
+    {
+      g:"bangdream", c:"coupon", n:"2026-11-26", srv:"KR",
+      t:"Ver.1.1.0 오류 일괄 보상 — 스타 500개",
+      d:"한국 서버 공지 기준. 일일 갱신 시간 변경·아레나 오류 등 Ver.1.1.0 관련 문제 보상으로 전원에게 스타 500개. 12/04 23:59까지 선물함에서 수령. (일본 서버의 점검 연장 보상 800개와는 별건입니다.)",
+      when:"~ 12.04 23:59", end:"2026-12-04T23:59:00+09:00",
+      reward:"스타 500",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470569/"}
+    },
+    {
+      g:"bangdream", c:"event", n:"2026-11-27", srv:"JP",
+      t:"ガルパ — 드림페스티벌 가챠 & 이벤트 「君が為にベルは鳴る」",
+      d:"일본 가루파는 11/29 15:00 드리페스 개최. ★5 토야마 카스미·★5 파레오(드리페스 한정), ★5 마루야마 아야·★5 추추·★4 미나토 유키나(기간 한정). 같은 시각 이벤트와 「聖夜を飾るプリズムライトガチャ」도 시작합니다.",
+      when:"11.29 15:00 ~", end:null,
+      src:{n:"부시로드 보도자료", u:"https://bushiroad.com/media/423fa9c9e13d4095"}
+    },
+
+    /* ---------------- 프로젝트 세카이 ---------------- */
+    {
+      g:"pjsekai", c:"event", n:"2026-11-25", srv:"JP",
+      t:"총집편 이벤트 「Leo/need Memories」 — 오늘 20:59 종료",
+      d:"메인 스토리 클라이맥스 전, 전 6유닛이 5일씩 도는 총집편의 Leo/need 편. 이벤트는 11/25 15:00~11/29 20:59, 가챠는 11/25 12:00~11/30 11:59. 로그인 캠페인은 11/29 23:59까지 매일 무료 가챠 티켓 5장(티켓은 11/30 11:59까지 사용).",
+      when:"11.25 ~ 11.29 20:59", end:"2026-11-29T20:59:00+09:00",
+      src:{n:"세가 보도자료", u:"https://prtimes.jp/main/html/rd/p/000007855.000005397.html"}
+    },
+    {
+      g:"pjsekai", c:"update", n:"2026-11-25", srv:"JP",
+      t:"「みんなでライブ」 기능 점검 중 — 총집편은 해당 기능 없이 진행",
+      d:"부정 계정의 이상 접근 대응을 위해 みんなでライブ가 기능 점검 상태입니다. 그래서 Leo/need Memories를 포함한 총집편 이벤트는 みんなでライブ를 쓸 수 없는 상태로 열립니다. 업데이트 준비 중이라고만 안내돼 있습니다.",
+      when:"진행 중", end:null,
+      src:{n:"세가 보도자료", u:"https://prtimes.jp/main/html/rd/p/000007855.000005397.html"}
+    },
+
+    /* ---------------- 원신 ---------------- */
+    {
+      g:"genshin", c:"event", n:"2026-11-24", srv:"전체",
+      t:"7.2 후반 픽업 — 자백 · 린네아 복각 + 묶음 기원",
+      d:"11/24~12/15. 자백·린네아 복각과 함께 바레사·차스카·실로닌·말라니·키니치가 들어간 신규 묶음 기원이 열렸습니다. 전반부(미탸·발레리·푸리나)는 11/24에 끝났고, 7.2 전체는 12/15까지입니다.",
+      when:"11.24 ~ 12.15", end:"2026-12-15T15:59:00+09:00",
+      src:{n:"Gacha Tracker (커뮤니티 집계)", u:"https://gacha-tracker.com/ko/genshin/banners"}
+    },
+    {
+      g:"genshin", c:"update", n:"2026-11-04", srv:"전체",
+      t:"7.2 「종말의 서막」 — 스네즈나야 동부 개방",
+      d:"심판의 못에서 시작된 재앙에 일곱 국가가 맞서는 신규 마신 임무. 신 키테시성·구 키테시성을 잇는 탐사 지역과 신규 5성 미탸(번개 법구)·4성 발레리가 추가됐습니다. 마신 임무를 기간 내 완료하면 원석 560개와 미탸 돌파 소재, 「얼음 궁전 칙령」에서는 스네즈나야 테마 바람의 날개를 받습니다.",
+      when:"11.04 업데이트", end:null,
+      src:{n:"플레이포럼", u:"https://www.playforum.net/news/articleView.html?idxno=635682"}
+    },
+
+    /* ---------------- 붕괴: 스타레일 ---------------- */
+    {
+      g:"hsr", c:"update", n:"2026-11-11", srv:"전체",
+      t:"4.7 「지금, 뭇별을 웃음으로」 — 에이언즈★아하 등장",
+      d:"11/11~12/22. 이상 낙원 스토리의 아하가 첫 플레이어블 에이언즈(양자·환락)로 합류하고 전용 광추도 함께 나옵니다. 신규 개척 임무와 필드 스타프로스터, 기존 캐릭터를 강화하는 「기연 성혼」 시스템이 추가됐습니다.",
+      when:"11.11 ~ 12.22", end:"2026-12-22T16:00:00+09:00",
+      src:{n:"게임메카", u:"https://www.gamemeca.com/smart.php?gcode=mobile_androidfree&gid=1782827&rts=board"}
+    },
+    {
+      g:"hsr", c:"event", n:"2026-11-22", srv:"전체",
+      t:"4.7 전반 복각 마감 임박 — 은랑 LV.999 · 스파키 · 효광",
+      d:"전반 복각 픽업이 12/02에 끝나고, 같은 날 후반 복각(아케론·단항·음월·경원)으로 교체됩니다. 아하와 전용 광추 픽업은 4.7이 끝나는 12/22까지 계속됩니다.",
+      when:"~ 12.02 교체 전", end:"2026-12-02T04:00:00+09:00",
+      src:{n:"GamsGo 4.7 정리", u:"https://www.gamsgo.com/ko/blog/honkai-star-rail-4-7-banners"}
+    },
+    {
+      g:"hsr", c:"coupon", n:"2026-11-11", srv:"전체",
+      t:"무료 한정 5성 선택 — 아케론 · 경원 · 단항·음월",
+      d:"개척 레벨 4 이상이면 개막 선물 이벤트에서 마법의 초대장으로 1명을 고르고 Lv.60 육성 재료까지 받습니다. 기연 성혼 1개도 무료 선택. 수령 기간은 12/23 05:59(UTC+8)까지입니다.",
+      when:"~ 12.23 05:59 (UTC+8)", end:"2026-12-23T05:59:00+09:00",
+      reward:"한정 ★5 1명(아케론/경원/단항·음월) + 육성 재료 + 기연 성혼 1개",
+      src:{n:"게임메카", u:"https://www.gamemeca.com/smart.php?gcode=mobile_androidfree&gid=1782827&rts=board"}
+    },
+
+    /* ---------------- 젠레스 존 제로 ---------------- */
+    {
+      g:"zzz", c:"event", n:"2026-11-11", srv:"전체",
+      t:"3.3 후반 픽업 — 세베리안 · 노르마(복각) 12/01 종료",
+      d:"「답은 바람에 실려」에서 신규 S급 세베리안(바람·강공), 「천재 부등식」에서 복각 노르마(불·격파). 두 독점 채널은 천장을 공유하고 W-엔진 채널은 따로 셉니다. 전용 엔진은 「금단의 감옥」·「수석 조수」.",
+      when:"~ 12.01 15:59", end:"2026-12-01T15:59:00+09:00",
+      src:{n:"패치온 3.3 하반기 정리", u:"https://gamepatchkr.com/board/zzz/3-3-p4bte"}
+    },
+    {
+      g:"zzz", c:"update", n:"2026-11-23", srv:"전체",
+      t:"3.4 「긴 나날의 끝자락」 12/02 — 붕괴: 스타레일 콜라보",
+      d:"로스캘리퍼 최후의 결전. 신규 S급 「태양을 가져온 자」(세 명이 한 전투 단위로 싸우는 단조 에이전트)와 붕괴: 스타레일 콜라보 로빈·카프카가 합류합니다. 업데이트 후 로그인만 하면 콜라보 한정 S급 로빈과 40레벨 육성 재료, 디스크 세트를 무료 지급.",
+      when:"12.02 업데이트 예정", end:null,
+      src:{n:"디스이즈게임", u:"https://www.thisisgame.com/articles/433162"}
+    },
+    {
+      g:"zzz", c:"event", n:"2026-11-28", srv:"전체",
+      t:"3.3 막바지 이벤트 — 까마귀 행방록 11/30, 웅나 로그인 12/01",
+      d:"「절름발이 까마귀 행방록」은 11/30 04:59, 「하늘에서 떨어진 웅나」 누적 7일 로그인(Bangboo 티켓 10장)은 12/01 04:59 마감. 세베리안 코스튬 할인은 12/02 06:59까지(모노크롬 1,350).",
+      when:"~ 12.01", end:"2026-12-01T04:59:00+09:00",
+      src:{n:"패치온 3.3 하반기 정리", u:"https://gamepatchkr.com/board/zzz/3-3-p4bte"}
+    },
+
+    /* ---------------- 블루 아카이브 ---------------- */
+    {
+      g:"bluearchive", c:"event", n:"2026-11-24", srv:"KR",
+      t:"복각 픽업 4종 — 세나(사복) · 주리(알바) · 나구사 · 니야",
+      d:"11/24 점검 후 ~ 12/08 10:59. 이벤트 스토리 「팬데믹 해저드 ~기적의 팬케이크~」 복각도 함께 열렸습니다(참여 12/08 10:59, 보상 교환 12/15 10:59까지). 모집 스택은 다음 픽업으로 이월되고, 모집 마일리지는 12/08 11:00에 초기화됩니다.",
+      when:"~ 12.08 10:59", end:"2026-12-08T10:59:00+09:00",
+      src:{n:"패치온 11/24 정리", u:"https://gamepatchkr.com/board/bluearchive/11-24-g7hpe"}
+    },
+    {
+      g:"bluearchive", c:"update", n:"2026-11-10", srv:"KR",
+      t:"5주년 업데이트 — 모집 개편 & 2부 메인 스토리 개막",
+      d:"모집이 「모집 스택」(100회 ★3 확정, 200회 픽업 확정)과 「모집 마일리지」로 바뀌고 상시 모집은 종료됐습니다. 2부 1장 「게헨나를 다시 위대하게!」·2장 「우리는 불꽃이 되어」와 1부 최종편 한국어 더빙이 추가됐습니다.",
+      when:"11.10 점검 후", end:null,
+      src:{n:"루리웹 업데이트 안내", u:"https://m.ruliweb.com/news/board/320108/read/2296904"}
+    },
+    {
+      g:"bluearchive", c:"coupon", n:"2026-11-24", srv:"KR",
+      t:"점검 보상 청휘석 480개",
+      d:"11/24 정기점검 보상. 우편에서 12/01 23:59까지 받을 수 있습니다(우편 보관 7일).",
+      when:"~ 12.01 23:59", end:"2026-12-01T23:59:00+09:00",
+      reward:"청휘석 480",
+      src:{n:"패치온 11/24 정리", u:"https://gamepatchkr.com/board/bluearchive/11-24-g7hpe"}
+    },
+    {
+      g:"bluearchive", c:"coupon", n:"2026-11-10", srv:"KR",
+      t:"5주년 무료 모집 200회 + 페스 ★3 선택권",
+      d:"11/10 점검 후 ~ 12/08 10:59. 접속하면 [특별] 페스 ★3 학생 선택권이 우편으로 오고(12/15 10:59까지 사용), 무료 모집 200회와 5주년 로그인 보너스도 같은 기간입니다.",
+      when:"~ 12.08 10:59", end:"2026-12-08T10:59:00+09:00",
+      reward:"무료 모집 200회 · 페스 ★3 선택권 1장",
+      src:{n:"루리웹 업데이트 안내", u:"https://m.ruliweb.com/news/board/320108/read/2296904"}
+    },
+    {
+      g:"bluearchive", c:"event", n:"2026-11-24", srv:"KR",
+      t:"호위 시험 ~12/01 · 대결전 비나(야전) 12/01~12/08",
+      d:"종합전술시험 호위 시험은 12/01 03:59까지. 대결전 비나(야전)는 12/01 11:00에 열려 12/08 03:59에 끝납니다.",
+      when:"12.01 ~ 12.08", end:"2026-12-08T03:59:00+09:00",
+      src:{n:"패치온 11/24 정리", u:"https://gamepatchkr.com/board/bluearchive/11-24-g7hpe"}
+    },
+
+    /* ---------------- 명일방주: 엔드필드 ---------------- */
+    {
+      g:"endfield", c:"update", n:"2026-11-25", srv:"KR/글로벌",
+      t:"1.7 「뜻밖의 만남, 버섯 동산 대모험」 업데이트",
+      d:"11/25 점검 후 ~ 2027/01/07. 신규 6성 케르(자연·뱅가드)와 5성 미미노, 신규 구역 「무릉 - 옛 댐」, 거대 버섯과 버섯 왕자, 상설 「금지 구역 재건」, 멀티 카드게임이 추가됐습니다. 점검 보상과 오류 복구 보상으로 오로베릴 900개씩 지급.",
+      when:"11.25 ~ 2027.01.07", end:"2027-01-07T12:00:00+09:00",
+      src:{n:"엔드필드 공식 공지", u:"https://endfield.gryphline.com/ko-kr/news/0740"}
+    },
+    {
+      g:"endfield", c:"event", n:"2026-11-24", srv:"KR/글로벌",
+      t:"「모루, 배낭, 그리고 벌꿀」 — 6성 케르 픽업",
+      d:"버전 업데이트 후 ~ 12/23 11:59. 같은 기간 「떠도는 모든 소망에게」 재구축 헤드헌팅으로 질베르타가 12/16 11:59까지 복각하고, 로시는 12/16 12:00부터 나옵니다. 7일 출석으로 들판의 모험 헌팅 허가증 5장.",
+      when:"11.25 ~ 12.23 11:59", end:"2026-12-23T11:59:00+09:00",
+      src:{n:"엔드필드 공식 공지", u:"https://endfield.gryphline.com/ko-kr/news/5204"}
+    },
+    {
+      g:"endfield", c:"coupon", n:"2026-11-25", srv:"KR/글로벌",
+      t:"오로베릴 1,800개 — 점검 900 + 오류 복구 900",
+      d:"업데이트 전에 캐릭터를 만든 계정에 메일함으로 각각 900개씩. 메일은 다음 버전 업데이트 점검 전까지 유효합니다.",
+      when:"~ 다음 버전 점검 전", end:null,
+      reward:"오로베릴 900 + 900",
+      src:{n:"엔드필드 공식 공지", u:"https://endfield.gryphline.com/ko-kr/news/0740"}
+    },
+    {
+      g:"endfield", c:"event", n:"2026-11-25", srv:"KR/글로벌",
+      t:"미미노 · 전용 무기 무료 지급 (12/16~)",
+      d:"「행군 부대의 도착 보고」 이벤트 기간에 접속·참여하면 5성 오퍼레이터 미미노와 5성 무기 「떠오르는 별(권총)」을 최대 잠재 능력으로 받습니다. 이벤트는 12/16 12:00에 열립니다.",
+      when:"12.16 12:00 ~", end:null,
+      src:{n:"엔드필드 공식 공지", u:"https://endfield.gryphline.com/ko-kr/news/0740"}
+    },
+
+    /* ---------------- 명일방주 ---------------- */
+    {
+      g:"arknights", c:"event", n:"2026-11-16", srv:"KR",
+      t:"SideStory 「포영을 뚫는 창뢰」 — 몬스터 헌터 2차 콜라보",
+      d:"11/16~11/30. 신규 6성 염호룡 오키드와 콜라보 한정 5성 진오우S 캐터펄트, 이벤트 보상 1성 로도스 아일랜드 그림자 부대. 스테이지는 11/30까지, 이벤트 상점 교환은 12/07까지 열립니다.",
+      when:"11.16 ~ 11.30", end:"2026-11-30T03:59:00+09:00",
+      src:{n:"GAGETHER 명일방주 일정", u:"https://gagether.wiki/ko/games/arknights"}
+    },
+    {
+      g:"arknights", c:"event", n:"2026-11-16", srv:"KR",
+      t:"콜라보 한정 헤드헌팅 「비경의 사냥꾼」 ~11/30",
+      d:"염호룡 오키드·진오우S 캐터펄트 확률 UP. 이번 콜라보부터 6성 콜라보 한정은 120회 시도마다 최소 1회 등장하도록 바뀌어 천장 1회 제한이 사라졌고, 5성 콜라보 한정은 첫 50회 안에 최소 1회 등장합니다.",
+      when:"~ 11.30", end:"2026-11-30T15:59:00+09:00",
+      src:{n:"나무위키 포영을 뚫는 창뢰", u:"https://namu.wiki/w/%ED%8F%AC%EC%98%81%EC%9D%84%20%EB%9A%AB%EB%8A%94%20%EC%B0%BD%EB%A2%B0"}
+    },
+    {
+      g:"arknights", c:"event", n:"2026-11-27", srv:"KR",
+      t:"「불을 쫓는 낙엽」 재개방 11/30~12/10",
+      d:"몬스터 헌터 1차 콜라보 재개방. 포영을 뚫는 창뢰가 끝나는 11/30에 바로 이어서 열립니다.",
+      when:"11.30 ~ 12.10", end:"2026-12-10T03:59:00+09:00",
+      src:{n:"나무위키 명일방주 2026 이벤트", u:"https://namu.wiki/w/%EB%AA%85%EC%9D%BC%EB%B0%A9%EC%A3%BC/%EC%9D%B4%EB%B2%A4%ED%8A%B8/2026%EB%85%84"}
+    },
+    {
+      g:"arknights", c:"update", n:"2026-10-14", srv:"KR",
+      t:"제17장 「임계 상전이」 상시 개방 · 11/16 리소스 업데이트",
+      d:"메인 스토리 제17장이 상시로 열려 있습니다(신규 6성 켈시 에스페란타·클로저·비이, 5성 크랙본). 11/16에는 무점검 리소스 업데이트로 포영을 뚫는 창뢰와 함께 합성옥 200개가 지급됐습니다.",
+      when:"상시", end:null,
+      src:{n:"나무위키 명일방주", u:"https://namu.wiki/w/%EB%AA%85%EC%9D%BC%EB%B0%A9%EC%A3%BC"}
+    },
+
+    /* ---------------- 림버스 컴퍼니 ---------------- */
+    {
+      g:"limbus", c:"update", n:"2026-11-26", srv:"글로벌",
+      t:"11/26 정기 업데이트 — 신규 인격 2종 & 「도상구축 Beta」",
+      d:"오트쿠튀르::르누아르 B3F 건조장 이상, 오트쿠튀르::르루주 B2F 타래둥지 그레고르(둘 다 3성)가 추가됐습니다. 같은 업데이트로 신규 콘텐츠 「도상구축 Beta」가 열렸고(1.120.0), 11/26 17:00 핫픽스로 보스 전투 진행 불가 문제를 고쳤습니다.",
+      when:"11.26 업데이트", end:null,
+      src:{n:"Steam 공지", u:"https://steamcommunity.com/app/1973530/allnews/?l=koreana"}
+    },
+    {
+      g:"limbus", c:"update", n:"2026-11-27", srv:"글로벌",
+      t:"E.G.O 시너지 방향 선회 — 11/26 공지 철회, 11/30 패치노트",
+      d:"프로젝트문 김지훈 대표가 11/27 사과문에서 「인격 키워드 세분화 및 E.G.O 시너지 업데이트 예정 안내」를 철회한다고 밝혔습니다. E.G.O 시너지는 환상 해석 3단계의 「도상구축 전용 시너지」 중심으로 재정리되고, 전체 내용은 11/30 패치노트로 다시 안내됩니다. 도상구축 1차 설문은 12/03 19:00.",
+      when:"11.30 패치노트 예정", end:null,
+      src:{n:"Steam 공지", u:"https://steamcommunity.com/app/1973530/allnews/?l=koreana"}
+    }
+  ];
+
+  /* ---------------- 쿠폰 코드 ---------------- */
+  var CODES = [
+    /* 원신 */
+    {g:"genshin", code:"PJ2KEBRAYSRM", reward:"원석 60 · 모험가의 경험 5", seen:"10.23 공개", note:"모험 등급 10 이상", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/genshin/codes/"}},
+    {g:"genshin", code:"QYJWFB784MFL", reward:"원석 60 · 모험가의 경험 5", seen:"11.14 공개", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/genshin/codes/"}},
+    {g:"genshin", code:"POYMANSXF877", reward:"원석 20 · 복제의 정동 160", seen:"11.20 공개", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/genshin/codes/"}},
+    {g:"genshin", code:"AZHGG7H2ZQZS", reward:"모라 1만 · 모험가의 경험 10 · 정제용 광물 5 · 절운고추 치킨 5 · 생선 볶음면 5", seen:"11.25 공개", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/genshin/codes/"}},
+    {g:"genshin", code:"CDOF4X83H7X2", reward:"모라 1만 · 모험가의 경험 10 · 정제용 광물 5 · 요리 2종", seen:"11.04 공개", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/genshin/codes/"}},
+
+    /* 붕괴: 스타레일 */
+    {g:"hsr", code:"NS4DU8AAGXBP", reward:"성옥 50 · 신용 포인트 1만", seen:"11.12 공개", note:"만료일은 2차 매체 안내", end:"2026-12-01T23:59:00+09:00",
+     src:{n:"네웨 블로그", u:"https://newehblog.tistory.com/97"}},
+    {g:"hsr", code:"5S6ZHRWTDNJB", reward:"성옥 60", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"4TKSX77Y58QK", reward:"성옥 30 · 여행 가이드 3", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"STARRAILGIFT", reward:"성옥 50 · 가이드 2 · 음료 5", seen:"상시", end:null,
+     src:{n:"네웨 블로그", u:"https://newehblog.tistory.com/97"}},
+    {g:"hsr", code:"IFYOUAREREADINGTHIS", reward:"성옥 60 · 연료 1", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"FAREWELL", reward:"성옥 60 · 연료 1", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"CREATIONNYMPH", reward:"성옥 60 · 연료 1", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"OMEGA", reward:"성옥 60 · 연료 1", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"hsr", code:"AEONAHA", reward:"여행 가이드 3 · 풍선 2", seen:"11.11 공개", end:null,
+     src:{n:"네웨 블로그", u:"https://newehblog.tistory.com/97"}},
+    {g:"hsr", code:"CTK5DRQVT48F", reward:"보상 미공개", seen:"9.24 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+
+    /* 젠레스 존 제로 */
+    {g:"zzz", code:"HOLLOWRUN34", reward:"폴리크롬 20 · 데니 2,222", seen:"11.21 공개", note:"인터노트 Lv.5 이상", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"INKSHIFT34", reward:"폴리크롬 20 · 데니 2,222", seen:"11.21 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"LEVELUP34", reward:"폴리크롬 20 · 데니 2,222", seen:"11.21 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"ZZZHSRCOLLAB", reward:"폴리크롬 50", seen:"11.20 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"ZZZ34SUNBRINGER", reward:"폴리크롬 60 · 데니 6,666", seen:"11.20 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"HOLLOWRUN33", reward:"폴리크롬 20 · 데니 2,222", seen:"10.23 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"INKSHIFT33", reward:"폴리크롬 20 · 데니 2,222", seen:"10.25 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"LEVELUP33", reward:"폴리크롬 20 · 데니 2,222", seen:"10.25 공개", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+    {g:"zzz", code:"ZENLESSGIFT", reward:"폴리크롬 50 · 조사 기록 2 · W-엔진 모듈 3 · 방부 모듈 1", seen:"상시", end:null,
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}}
+  ];
+
+  /* ---------------- helpers ---------------- */
+  function gameById(id){
+    for (var i=0;i<GAMES.length;i++){ if (GAMES[i].id===id) return GAMES[i]; }
+    return {id:id,name:id,sub:"",color:"#fff"};
+  }
+  function catName(id){
+    for (var i=0;i<CATS.length;i++){ if (CATS[i].id===id) return CATS[i].name; }
+    return id;
+  }
+  function kstDay(ts){
+    var d = new Date(ts + 9*3600*1000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  var BASE_DAY = kstDay(BASE.getTime());
+  function fmtEnd(iso){
+    if (!iso) return "";
+    var k = new Date(new Date(iso).getTime() + 9*3600*1000);
+    var mm = ("0" + (k.getUTCMonth()+1)).slice(-2);
+    var dd = ("0" + k.getUTCDate()).slice(-2);
+    var hh = ("0" + k.getUTCHours()).slice(-2);
+    var mi = ("0" + k.getUTCMinutes()).slice(-2);
+    return "~" + mm + "." + dd + " " + hh + ":" + mi;
+  }
+  function dday(end){
+    if (!end) return null;
+    var ts = new Date(end).getTime();
+    if (isNaN(ts)) return null;
+    var diff = Math.round((kstDay(ts) - BASE_DAY) / 86400000);
+    if (diff < 0) return {label:"종료", cls:"soon"};
+    if (diff === 0) return {label:"오늘 마감", cls:"today"};
+    if (diff <= 3) return {label:"D-" + diff, cls:"soon"};
+    return null;
+  }
+
+  var state = {g:"all", c:"all", q:""};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* ---------------- pills ---------------- */
+  function buildPills(){
+    var gp = ["<button class=\"pill\" data-g=\"all\" aria-pressed=\"true\" style=\"--g:#fff\">전체</button>"];
+    GAMES.forEach(function(g){
+      gp.push("<button class=\"pill game\" data-g=\"" + g.id + "\" aria-pressed=\"false\" style=\"--g:" + g.color + "\"><span class=\"swatch\"></span>" + esc(g.name) + "</button>");
+    });
+    $("gamePills").innerHTML = gp.join("");
+
+    var cp = ["<button class=\"pill\" data-c=\"all\" aria-pressed=\"true\">전체</button>"];
+    CATS.forEach(function(c){
+      cp.push("<button class=\"pill\" data-c=\"" + c.id + "\" aria-pressed=\"false\">" + esc(c.name) + "</button>");
+    });
+    $("catPills").innerHTML = cp.join("");
+  }
+
+  /* ---------------- filtering ---------------- */
+  function matchItem(it){
+    if (state.g !== "all" && it.g !== state.g) return false;
+    if (state.c !== "all" && it.c !== state.c) return false;
+    if (state.q){
+      var hay = (gameById(it.g).name + " " + catName(it.c) + " " + it.t + " " + it.d + " " + it.srv).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+  /* 쿠폰 섹션은 게임·검색만 따른다 (분류 필터는 피드용) */
+  function matchCode(cp){
+    if (state.g !== "all" && cp.g !== state.g) return false;
+    if (state.q){
+      var hay = (gameById(cp.g).name + " " + cp.code + " " + cp.reward).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+  function matchReward(it){
+    if (state.g !== "all" && it.g !== state.g) return false;
+    if (state.q){
+      var hay = (gameById(it.g).name + " " + it.t + " " + it.reward).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+
+  /* ---------------- renderers ---------------- */
+  function linkIcon(){
+    return "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 4h6v6\"/><path d=\"M20 4 10 14\"/><path d=\"M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5\"/></svg>";
+  }
+  function copyIcon(){
+    return "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a1 1 0 0 1 1-1h9\"/></svg>";
+  }
+
+  function cardHTML(it){
+    var g = gameById(it.g);
+    var dd = dday(it.end);
+    var out = [];
+    out.push("<article class=\"card\" style=\"--accent:" + g.color + "\" data-g=\"" + it.g + "\">");
+    out.push("<div class=\"c-head\">");
+    out.push("<span class=\"c-game\"><i></i>" + esc(g.name) + "</span>");
+    out.push("<span class=\"tag cat-" + it.c + "\">" + esc(catName(it.c)) + "</span>");
+    if (dd) out.push("<span class=\"dday " + dd.cls + "\">" + dd.label + "</span>");
+    out.push("<span class=\"tag srv\">" + esc(it.srv) + "</span>");
+    out.push("</div>");
+    out.push("<h3>" + esc(it.t) + "</h3>");
+    factorBody(out, it);
+    out.push("<div class=\"c-meta\">");
+    out.push("<span class=\"when\">" + esc(it.when) + "</span>");
+    out.push("<a href=\"" + esc(it.src.u) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(it.src.n) + linkIcon() + "</a>");
+    out.push("</div>");
+    out.push("</article>");
+    return out.join("");
+  }
+  function factorBody(out, it){
+    out.push("<p>" + esc(it.d) + "</p>");
+    if (it.reward && it.c === "coupon"){
+      out.push("<div class=\"reward-box\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12v9H4v-9\"/><path d=\"M2 7h20v5H2z\"/><path d=\"M12 22V7\"/><path d=\"M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z\"/><path d=\"M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z\"/></svg>" + esc(it.reward) + "</div>");
+    }
+  }
+
+  function couponHTML(cp){
+    var g = gameById(cp.g);
+    var dd = dday(cp.end);
+    var out = [];
+    out.push("<article class=\"coupon\" style=\"--accent:" + g.color + "\">");
+    out.push("<div class=\"cp-top\">");
+    out.push("<span class=\"cp-game\"><i></i>" + esc(g.name) + "</span>");
+    out.push("<span class=\"cp-kind\">리딤 코드</span>");
+    if (dd) out.push("<span class=\"dday " + dd.cls + "\" style=\"margin-left:auto\">" + dd.label + "</span>");
+    out.push("</div>");
+    out.push("<div class=\"cp-code\"><code>" + esc(cp.code) + "</code>");
+    out.push("<button class=\"copy-btn\" data-code=\"" + esc(cp.code) + "\" aria-label=\"" + esc(cp.code) + " 복사\">" + copyIcon() + "복사</button></div>");
+    out.push("<div class=\"cp-reward\">" + esc(cp.reward) + "</div>");
+    out.push("<div class=\"cp-foot\"><span>" + esc(cp.seen) + " · " + (cp.end ? fmtEnd(cp.end) : "만료일 미공지") + (cp.note ? " · " + esc(cp.note) : "") + "</span>");
+    out.push("<a href=\"" + esc(cp.src.u) + "\" target=\"_blank\" rel=\"noopener noreferrer\">출처</a>");
+    out.push("</div>");
+    out.push("</article>");
+    return out.join("");
+  }
+
+  function render(){
+    /* feed */
+    var items = ITEMS.filter(matchItem).slice().sort(function(a,b){
+      return (b.n || "").localeCompare(a.n || "");
+    });
+    var feed = $("feed");
+    if (!items.length){
+      feed.innerHTML = "<div class=\"empty\"><b>조건에 맞는 소식이 없어요</b>다른 게임이나 분류를 골라보세요.</div>";
+    } else {
+      feed.innerHTML = items.map(cardHTML).join("");
+    }
+
+    /* coupons */
+    var codes = CODES.filter(matchCode);
+    var rewards = ITEMS.filter(function(it){
+      return it.c === "coupon" && it.reward && matchReward(it);
+    }).sort(function(a,b){ return (a.n||"").localeCompare(b.n||""); });
+    var cg = $("couponGrid");
+    var cHTML = codes.map(couponHTML).join("");
+    cHTML += rewards.map(function(it){
+      var g = gameById(it.g);
+      var dd = dday(it.end);
+      return "<article class=\"coupon reward-only\" style=\"--accent:" + g.color + "\">" +
+        "<div class=\"cp-top\"><span class=\"cp-game\"><i></i>" + esc(g.name) + "</span><span class=\"cp-kind\">게임 내 수령</span>" +
+        (dd ? "<span class=\"dday " + dd.cls + "\" style=\"margin-left:auto\">" + dd.label + "</span>" : "") + "</div>" +
+        "<div class=\"cp-reward\"><b style=\"color:#fff;font-size:13px\">" + esc(it.t) + "</b></div>" +
+        "<div class=\"reward-box\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12v9H4v-9\"/><path d=\"M2 7h20v5H2z\"/><path d=\"M12 22V7\"/></svg>" + esc(it.reward) + "</div>" +
+        "<div class=\"cp-foot\"><span>" + esc(it.when) + "</span>" +
+        "<a href=\"" + esc(it.src.u) + "\" target=\"_blank\" rel=\"noopener noreferrer\">출처</a></div></article>";
+    }).join("");
+    cg.innerHTML = cHTML || "<div class=\"empty\"><b>이 조건에는 쿠폰이 없어요</b>게임 필터를 바꿔보세요.</div>";
+
+    /* counts */
+    $("codeBarNum").textContent = codes.length;
+    $("codeBar").classList.toggle("hide", codes.length === 0);
+    var total = items.length;
+    $("countLine").innerHTML = "필터 결과 <b>" + total + "</b>건 · 코드 <b>" + codes.length + "</b>개 · 보상 <b>" + rewards.length + "</b>건";
+    $("feedHint").textContent = (state.g === "all" ? "9개 게임" : gameById(state.g).name) +
+      (state.c === "all" ? " · 전체 분류" : " · " + catName(state.c)) + " · 최신순";
+
+    /* reset */
+    var active = state.g !== "all" || state.c !== "all" || state.q !== "";
+    $("resetBtn").classList.toggle("on", active);
+  }
+
+  function renderHeadStats(){
+    $("statItems").innerHTML = ITEMS.length + "<em>건 소식</em>";
+    $("statCodes").innerHTML = CODES.length + "<em>개 코드</em>";
+    var soon = ITEMS.filter(function(it){ var d = dday(it.end); return d && d.cls; }).length +
+      CODES.filter(function(cp){ return dday(cp.end); }).length;
+    $("statSoon").innerHTML = soon + "<em>건 임박</em>";
+  }
+
+  function renderRail(){
+    var urgent = ITEMS.filter(function(it){
+      var d = dday(it.end);
+      return d && (d.cls === "today" || d.cls === "soon");
+    }).sort(function(a,b){ return new Date(a.end) - new Date(b.end); }).slice(0,6);
+    $("railList").innerHTML = urgent.map(function(it){
+      var g = gameById(it.g);
+      var d = dday(it.end);
+      return "<a class=\"rail-card\" href=\"#feed\" data-g=\"" + it.g + "\" style=\"--accent:" + g.color + "\">" +
+        "<div class=\"r-top\"><span style=\"color:" + g.color + ";font-weight:700\">" + esc(g.name) + "</span>" +
+        "<span class=\"dday " + d.cls + "\">" + d.label + "</span></div>" +
+        "<b>" + esc(it.t) + "</b><time>" + esc(it.when) + "</time></a>";
+    }).join("") || "<div class=\"rail-card\"><b>마감 임박 항목이 없습니다</b></div>";
+  }
+
+  function renderDrawer(){
+    $("drawerBody").innerHTML = GAMES.map(function(g){
+      var links = (LINKS[g.id] || []).map(function(l){
+        return "<a href=\"" + esc(l.u) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+          linkIcon() + esc(l.n) + "<span>" + esc(l.t) + "</span></a>";
+      }).join("");
+      return "<div class=\"linkgame\" style=\"--accent:" + g.color + "\">" +
+        "<div class=\"lg-head\"><i></i><b>" + esc(g.name) + "</b><span>" + esc(g.sub) + "</span></div>" +
+        "<div class=\"lg-links\">" + links + "</div></div>";
+    }).join("");
+  }
+
+  /* ---------------- interactions ---------------- */
+  function setGame(id){
+    state.g = id;
+    Array.prototype.forEach.call(document.querySelectorAll("#gamePills .pill"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-g") === id ? "true" : "false");
+    });
+    render();
+  }
+  function setCat(id){
+    state.c = id;
+    Array.prototype.forEach.call(document.querySelectorAll("#catPills .pill"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-c") === id ? "true" : "false");
+    });
+    render();
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1700);
+  }
+
+  function copyCode(code, btn){
+    var done = function(){
+      if (btn){
+        btn.classList.add("done");
+        var old = btn.innerHTML;
+        btn.innerHTML = "복사됨 ✓";
+        setTimeout(function(){ btn.classList.remove("done"); btn.innerHTML = old; }, 1600);
+      }
+      toast(code + " 복사했어요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("복사가 안 됐어요. 길게 눌러 선택하세요"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* events */
+  document.addEventListener("click", function(e){
+    var gp = e.target.closest("#gamePills .pill");
+    if (gp){ setGame(gp.getAttribute("data-g")); return; }
+
+    var cp = e.target.closest("#catPills .pill");
+    if (cp){ setCat(cp.getAttribute("data-c")); return; }
+
+    var btn = e.target.closest("[data-code]");
+    if (btn){ e.preventDefault(); copyCode(btn.getAttribute("data-code"), btn); return; }
+
+    if (e.target.closest("#resetBtn")){
+      state = {g:"all", c:"all", q:""};
+      $("q").value = "";
+      Array.prototype.forEach.call(document.querySelectorAll("#gamePills .pill, #catPills .pill"), function(b){
+        var isAll = b.getAttribute("data-g") === "all" || b.getAttribute("data-c") === "all";
+        b.setAttribute("aria-pressed", isAll ? "true" : "false");
+      });
+      render();
+      return;
+    }
+
+    var rail = e.target.closest(".rail-card[data-g]");
+    if (rail){
+      var gid = rail.getAttribute("data-g");
+      setGame(gid);
+      if (window.innerWidth < 721) return;
+      return;
+    }
+  });
+
+  var qTimer = null;
+  $("q").addEventListener("input", function(e){
+    var v = e.target.value.trim().toLowerCase();
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ state.q = v; render(); }, 110);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== $("q")){
+      e.preventDefault();
+      $("q").focus();
+    }
+    if (e.key === "Escape"){
+      $("drawer").classList.remove("on");
+      $("scrim").classList.remove("on");
+      $("openDrawer").setAttribute("aria-expanded","false");
+      $("drawer").setAttribute("aria-hidden","true");
+    }
+  });
+
+  function openDrawer(){
+    $("drawer").classList.add("on");
+    $("scrim").classList.add("on");
+    $("openDrawer").setAttribute("aria-expanded","true");
+    $("drawer").setAttribute("aria-hidden","false");
+  }
+  function closeDrawer(){
+    $("drawer").classList.remove("on");
+    $("scrim").classList.remove("on");
+    $("openDrawer").setAttribute("aria-expanded","false");
+    $("drawer").setAttribute("aria-hidden","true");
+  }
+  $("openDrawer").addEventListener("click", openDrawer);
+  $("closeDrawer").addEventListener("click", closeDrawer);
+  $("scrim").addEventListener("click", closeDrawer);
+
+  /* boot */
+  buildPills();
+  renderHeadStats();
+  renderRail();
+  renderDrawer();
+  render();
+})();
+</script>
+</body>
+</html>
