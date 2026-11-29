@@ -1610,6 +1610,12 @@
     for (var i=0;i<CATS.length;i++){ if (CATS[i].id===id) return CATS[i].name; }
     return id;
   }
+  /* 피드 힌트용 타이틀 요약: 1개는 이름, 2개는 'A · B', 3개 이상은 'A 외 N개'. */
+  function titleSummary(){
+    if (state.g.length === 1) return gameById(state.g[0]).name;
+    if (state.g.length === 2) return gameById(state.g[0]).name + " · " + gameById(state.g[1]).name;
+    return gameById(state.g[0]).name + " 외 " + (state.g.length - 1) + "개";
+  }
   /* srv 문자열 → 적용 서버 집합 */
   function regionSet(srv){
     if (srv === "KR·글로벌") return {KR:true, GLB:true};
@@ -1663,8 +1669,17 @@
     return null;
   }
 
-  var state = {k:"all", g:"all", c:"all", r:"all", q:""};
+  /* 필터는 줄마다 배열이다. 빈 배열 = '전체'.
+     같은 줄 안에서는 OR(선택한 것 중 하나라도 맞으면 표시), 줄과 줄 사이는 AND. */
+  var state = {k:[], g:[], c:[], r:[], q:""};
   var $ = function(id){ return document.getElementById(id); };
+  function hasSel(arr, v){ return arr.indexOf(v) !== -1; }
+  function toggleSel(arr, v){
+    var out = arr.slice();
+    var i = out.indexOf(v);
+    if (i === -1) out.push(v); else out.splice(i, 1);
+    return out;
+  }
 
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1712,17 +1727,24 @@
   function syncTitleRow(){
     Array.prototype.forEach.call(document.querySelectorAll("#gamePills .pill"), function(b){
       var kind = b.getAttribute("data-kind");
-      var show = !kind || state.k === "all" || state.k === kind;
+      var show = !kind || !state.k.length || hasSel(state.k, kind);
       if (show){ b.removeAttribute("hidden"); } else { b.setAttribute("hidden", ""); }
     });
   }
 
   /* ---------------- filtering ---------------- */
+  /* 선택한 서버 중 하나라도 적용되면 통과 (KR·글로벌 항목은 KR과 글로벌 양쪽에 걸린다). */
+  function matchRegion(srv){
+    if (!state.r.length) return true;
+    var set = regionSet(srv);
+    for (var i=0;i<state.r.length;i++){ if (set[state.r[i]]) return true; }
+    return false;
+  }
   function matchItem(it){
-    if (state.k !== "all" && kindOf(it.g) !== state.k) return false;
-    if (state.r !== "all" && !regionSet(it.srv)[state.r]) return false;
-    if (state.g !== "all" && it.g !== state.g) return false;
-    if (state.c !== "all" && it.c !== state.c) return false;
+    if (state.k.length && !hasSel(state.k, kindOf(it.g))) return false;
+    if (!matchRegion(it.srv)) return false;
+    if (state.g.length && !hasSel(state.g, it.g)) return false;
+    if (state.c.length && !hasSel(state.c, it.c)) return false;
     if (state.q){
       var hay = (gameById(it.g).name + " " + catName(it.c) + " " + it.t + " " + it.d + " " + it.srv).toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -1731,9 +1753,9 @@
   }
   /* 쿠폰 섹션은 게임·검색만 따른다 (분류 필터는 피드용) */
   function matchCode(cp){
-    if (state.k !== "all" && kindOf(cp.g) !== state.k) return false;
-    if (state.r !== "all" && !regionSet(cp.srv)[state.r]) return false;
-    if (state.g !== "all" && cp.g !== state.g) return false;
+    if (state.k.length && !hasSel(state.k, kindOf(cp.g))) return false;
+    if (!matchRegion(cp.srv)) return false;
+    if (state.g.length && !hasSel(state.g, cp.g)) return false;
     if (state.q){
       var hay = (gameById(cp.g).name + " " + cp.code + " " + cp.reward).toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -1741,9 +1763,9 @@
     return true;
   }
   function matchReward(it){
-    if (state.k !== "all" && kindOf(it.g) !== state.k) return false;
-    if (state.r !== "all" && !regionSet(it.srv)[state.r]) return false;
-    if (state.g !== "all" && it.g !== state.g) return false;
+    if (state.k.length && !hasSel(state.k, kindOf(it.g))) return false;
+    if (!matchRegion(it.srv)) return false;
+    if (state.g.length && !hasSel(state.g, it.g)) return false;
     if (state.q){
       var hay = (gameById(it.g).name + " " + it.t + " " + it.reward).toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -1815,7 +1837,7 @@
     });
     var feed = $("feed");
     if (!items.length){
-      feed.innerHTML = "<div class=\"empty\"><b>조건에 맞는 소식이 없어요</b>서버(KR·글로벌·JP)나 다른 타이틀을 골라보세요.</div>";
+      feed.innerHTML = "<div class=\"empty\"><b>조건에 맞는 소식이 없어요</b>서버·타이틀·분류 필터를 풀거나 다른 조합을 골라보세요.</div>";
     } else {
       feed.innerHTML = items.map(cardHTML).join("");
     }
@@ -1839,22 +1861,26 @@
         "<div class=\"cp-foot\"><span>" + esc(it.when) + "</span>" +
         "<a href=\"" + esc(it.src.u) + "\" target=\"_blank\" rel=\"noopener noreferrer\">출처</a></div></article>";
     }).join("");
-    cg.innerHTML = cHTML || "<div class=\"empty\"><b>이 조건에는 쿠폰이 없어요</b>서버나 게임 필터를 바꿔보세요.</div>";
+    cg.innerHTML = cHTML || "<div class=\"empty\"><b>이 조건에는 쿠폰이 없어요</b>서버나 타이틀 필터를 바꿔보세요.</div>";
 
     /* counts */
     $("codeBarNum").textContent = codes.length;
     $("codeBar").classList.toggle("hide", codes.length === 0);
     var total = items.length;
     $("countLine").innerHTML = "필터 결과 <b>" + total + "</b>건 · 코드 <b>" + codes.length + "</b>개 · 보상 <b>" + rewards.length + "</b>건";
-    var scope = state.g !== "all" ? gameById(state.g).name :
-      (state.k === "anime" ? "애니 " + ANIME.length + "작품" :
-       state.k === "game" ? "게임 " + GAMES.length + "종" : "게임 " + GAMES.length + " · 애니 " + ANIME.length);
-    $("feedHint").textContent = scope +
-      (state.r === "all" ? "" : " · " + regionName(state.r)) +
-      (state.c === "all" ? " · 전체 분류" : " · " + catName(state.c)) + " · 최신순";
+    var parts = [];
+    if (state.g.length) parts.push(titleSummary());
+    else if (state.k.length === 1 && state.k[0] === "anime") parts.push("애니 " + ANIME.length + "작품");
+    else if (state.k.length === 1 && state.k[0] === "game") parts.push("게임 " + GAMES.length + "종");
+    else parts.push("게임 " + GAMES.length + " · 애니 " + ANIME.length);
+    if (state.r.length) parts.push(state.r.map(regionName).join("·"));
+    parts.push(state.c.length
+      ? (state.c.length === 1 ? catName(state.c[0]) : catName(state.c[0]) + " 외 " + (state.c.length - 1) + "개")
+      : "전체 분류");
+    $("feedHint").textContent = parts.join(" · ") + " · 최신순";
 
     /* reset */
-    var active = state.k !== "all" || state.g !== "all" || state.c !== "all" || state.r !== "all" || state.q !== "";
+    var active = state.k.length || state.g.length || state.c.length || state.r.length || state.q !== "";
     $("resetBtn").classList.toggle("on", active);
   }
 
@@ -1913,41 +1939,62 @@
   /* ---------------- interactions ---------------- */
   function paintPills(){
     Array.prototype.forEach.call(document.querySelectorAll("#regionPills .pill"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-r") === state.r ? "true" : "false");
+      var v = b.getAttribute("data-r");
+      b.setAttribute("aria-pressed", (v === "all" ? !state.r.length : hasSel(state.r, v)) ? "true" : "false");
     });
     Array.prototype.forEach.call(document.querySelectorAll("#kindPills .pill"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-k") === state.k ? "true" : "false");
+      var v = b.getAttribute("data-k");
+      b.setAttribute("aria-pressed", (v === "all" ? !state.k.length : hasSel(state.k, v)) ? "true" : "false");
     });
     Array.prototype.forEach.call(document.querySelectorAll("#gamePills .pill"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-g") === state.g ? "true" : "false");
+      var v = b.getAttribute("data-g");
+      b.setAttribute("aria-pressed", (v === "all" ? !state.g.length : hasSel(state.g, v)) ? "true" : "false");
     });
     Array.prototype.forEach.call(document.querySelectorAll("#catPills .pill"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-c") === state.c ? "true" : "false");
+      var v = b.getAttribute("data-c");
+      b.setAttribute("aria-pressed", (v === "all" ? !state.c.length : hasSel(state.c, v)) ? "true" : "false");
     });
     syncTitleRow();
   }
+  /* 구분에서 빠진 타이틀·분류 선택을 함께 풀어, 안 보이는 필터가 남지 않게 한다. */
+  function pruneByKind(){
+    if (!state.k.length) return;
+    state.g = state.g.filter(function(id){ return hasSel(state.k, kindOf(id)); });
+    if (!hasSel(state.k, "anime")) state.c = state.c.filter(function(id){ return id !== "anime"; });
+  }
   function setKind(id){
-    state.k = id;
-    /* 다른 구분의 타이틀이 선택돼 있었으면 타이틀을 '전체'로 풀어 빈 피드가 되지 않게 한다. */
-    if (id !== "all" && state.g !== "all" && kindOf(state.g) !== id) state.g = "all";
-    /* '애니 공식' 분류는 애니에만 있으니, 게임으로 좁히면 분류를 풀어 준다. */
-    if (id === "game" && state.c === "anime") state.c = "all";
+    if (id === "all"){
+      state.k = [];
+    } else {
+      state.k = toggleSel(state.k, id);
+      /* 게임+애니를 둘 다 고르면 결과가 '전체'와 같으니 깔끔하게 '전체'로 정리한다. */
+      if (state.k.length === 2) state.k = [];
+    }
+    pruneByKind();
     paintPills();
     render();
   }
   function setRegion(id){
-    state.r = id;
+    state.r = (id === "all") ? [] : toggleSel(state.r, id);
     paintPills();
     render();
   }
   function setGame(id){
-    state.g = id;
-    if (id !== "all") state.k = kindOf(id);
+    state.g = (id === "all") ? [] : toggleSel(state.g, id);
     paintPills();
     render();
   }
   function setCat(id){
-    state.c = id;
+    if (id === "all"){
+      state.c = [];
+    } else {
+      state.c = toggleSel(state.c, id);
+      /* '애니 공식' 분류는 애니 작품에만 있다. 게임만 보고 있으면 구분에 애니를 더한다. */
+      if (id === "anime" && hasSel(state.c, "anime") && state.k.length && !hasSel(state.k, "anime")){
+        state.k = toggleSel(state.k, "anime");
+        if (state.k.length === 2) state.k = [];
+      }
+    }
     paintPills();
     render();
   }
@@ -2007,7 +2054,7 @@
     if (btn){ e.preventDefault(); copyCode(btn.getAttribute("data-code"), btn); return; }
 
     if (e.target.closest("#resetBtn")){
-      state = {k:"all", g:"all", c:"all", r:"all", q:""};
+      state = {k:[], g:[], c:[], r:[], q:""};
       $("q").value = "";
       paintPills();
       render();
@@ -2016,9 +2063,16 @@
 
     var rail = e.target.closest(".rail-card[data-g]");
     if (rail){
-      /* 레일에서 고른 카드를 바로 보여주기 위해 서버 필터는 풀어 둔다. */
-      state.r = "all";
-      setGame(rail.getAttribute("data-g"));
+      /* 레일에서 고른 카드를 바로 보여주기 위해 서버·분류·검색은 풀고 그 타이틀만 남긴다. */
+      var gid = rail.getAttribute("data-g");
+      state.r = [];
+      state.c = [];
+      state.g = [gid];
+      state.q = "";
+      $("q").value = "";
+      if (state.k.length && !hasSel(state.k, kindOf(gid))) state.k = [];
+      paintPills();
+      render();
       return;
     }
   });
