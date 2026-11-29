@@ -63,7 +63,7 @@
 
   /* ---------- header ---------- */
   header.site{padding:34px 0 10px}
-  .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .toprow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 16px}
   .brand{display:flex;align-items:center;gap:12px;min-width:0}
   .mark{
     width:42px;height:42px;border-radius:13px;flex:0 0 auto;
@@ -90,6 +90,14 @@
   }
   .ghost-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
   .ghost-btn svg{width:15px;height:15px}
+  .menu-btn{
+    display:inline-grid;place-items:center;flex:0 0 auto;
+    width:40px;height:40px;border-radius:12px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+    transition:.18s ease;
+  }
+  .menu-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
+  .menu-btn svg{width:18px;height:18px}
 
   .hero{padding:38px 0 22px}
   .kicker{
@@ -419,6 +427,67 @@
   }
   .xbtn:hover{background:rgba(255,255,255,.12)}
   .drawer-body{overflow:auto;padding:8px 20px 28px}
+
+  /* ---------- site menu drawer (서브컬쳐 라운지 ↔ Library) ---------- */
+  .site-drawer{
+    position:fixed;top:0;left:0;bottom:0;width:min(360px,86vw);z-index:75;
+    background:linear-gradient(180deg,#15161b,#0b0c10 62%);
+    border-right:1px solid var(--line);
+    box-shadow:28px 0 70px -34px rgba(0,0,0,.95);
+    transform:translateX(-102%);transition:transform .28s cubic-bezier(.22,.9,.28,1);
+    display:flex;flex-direction:column;
+  }
+  .site-drawer.on{transform:none}
+  .sd-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:26px 20px 16px;
+  }
+  .sd-head b{display:block;font-size:22px;letter-spacing:-.035em;font-weight:800}
+  .sd-head span{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+  .sd-body{flex:1;min-height:0;overflow:auto;padding:6px 12px 18px}
+  .sd-label{
+    margin:0;padding:12px 10px 8px;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
+  }
+  .sd-item{
+    display:flex;align-items:center;gap:13px;
+    padding:11px 12px;border-radius:15px;border:1px solid transparent;
+    transition:background .16s ease,border-color .16s ease;
+  }
+  .sd-item + .sd-item{margin-top:3px}
+  .sd-item:hover{background:rgba(255,255,255,.055)}
+  .sd-item .ic{
+    width:40px;height:40px;border-radius:13px;flex:0 0 auto;
+    display:grid;place-items:center;font-size:18px;line-height:1;
+    background:rgba(255,255,255,.055);border:1px solid var(--line-soft);
+  }
+  .sd-item .tx{min-width:0}
+  .sd-item .tx b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#e9ecf3}
+  .sd-item .tx i{
+    display:block;margin-top:2px;font-style:normal;
+    font-size:11.5px;line-height:1.45;color:var(--muted);
+  }
+  .sd-item .tag{
+    margin-left:auto;flex:0 0 auto;padding:3px 7px;border-radius:999px;
+    font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.08em;
+    color:#0a0b0f;background:linear-gradient(135deg,#ff4f8b,#8b7bff);
+  }
+  .sd-item.is-active{background:rgba(255,255,255,.085);border-color:var(--line)}
+  .sd-item.is-active .tx b{color:#fff}
+  .sd-item.is-active .ic{background:linear-gradient(140deg,rgba(255,79,139,.3),rgba(139,123,255,.22));border-color:rgba(255,255,255,.14)}
+  .sd-foot{
+    margin:0;padding:15px 22px 22px;border-top:1px solid var(--line-soft);
+    font-size:11.5px;line-height:1.6;color:var(--muted);
+  }
+  @media (max-width:380px){
+    .site-drawer{width:90vw}
+    .sd-head{padding:22px 16px 14px}
+    .sd-item{padding:10px 10px;gap:11px}
+    .sd-item .ic{width:36px;height:36px;font-size:16px}
+  }
+  @media (max-width:360px){
+    .sd-item .tag{display:none}
+  }
   .lg-section{
     display:flex;align-items:center;gap:8px;
     padding:13px 0 8px;border-bottom:1px solid var(--line);
@@ -469,6 +538,11 @@
     .toolbar{position:static}
     #feed,#coupons{scroll-margin-top:16px}
     header.site{padding-top:24px}
+    .toprow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "actions actions";gap:10px 12px}
+    .brand{grid-area:brand}
+    .menu-btn{grid-area:menu;justify-self:end;width:38px;height:38px}
+    .topactions{grid-area:actions;justify-self:end}
+    .chip-date{font-size:12px;padding:7px 11px}
     .hero{padding:22px 0 16px}
     .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .stat{padding:12px 13px}
@@ -510,6 +584,9 @@
           공식 채널
         </button>
       </div>
+      <button class="menu-btn" id="openSiteMenu" aria-label="사이트 메뉴 열기" aria-controls="siteDrawer" aria-expanded="false" title="사이트 메뉴">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.2 8.4 4.7 5.6 4.7c-.6 0-1.1.5-1.1 1.1v11.5c0 .6.5 1 1.1 1 2.8 0 4.8.5 6.4 1.8 1.6-1.3 3.6-1.8 6.4-1.8.6 0 1.1-.4 1.1-1V5.8c0-.6-.5-1.1-1.1-1.1-2.8 0-4.8.5-6.4 1.9Z"/><path d="M12 6.6v13.5"/></svg>
+      </button>
     </div>
 
     <div class="hero">
@@ -643,6 +720,32 @@
     </button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="scrim" id="siteScrim"></div>
+<aside class="site-drawer" id="siteDrawer" aria-hidden="true" aria-label="사이트 메뉴" inert>
+  <div class="sd-head">
+    <div>
+      <b>서브컬쳐</b>
+      <span>Subculture project</span>
+    </div>
+    <button class="xbtn" id="closeSiteDrawer" aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="sd-body" aria-label="사이트 이동">
+    <p class="sd-label">Sites</p>
+    <a class="sd-item is-active" href="./" aria-current="page">
+      <span class="ic" aria-hidden="true">🎮</span>
+      <span class="tx"><b>서브컬쳐 라운지</b><i>실시간 공식 소식 · 리딤 코드 · 캘린더</i></span>
+      <span class="tag">NOW</span>
+    </a>
+    <a class="sd-item" href="https://timoris-ave.github.io/subculture-lounge/library/">
+      <span class="ic" aria-hidden="true">📚</span>
+      <span class="tx"><b>Library of Subculture</b><i>서브컬쳐 세계관·스토리 아카이브</i></span>
+    </a>
+  </nav>
+  <p class="sd-foot">두 사이트는 하나의 프로젝트예요. 오른쪽 위 책 아이콘으로 언제든 오갈 수 있어요.</p>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
@@ -2387,6 +2490,7 @@
       $("q").focus();
     }
     if (e.key === "Escape"){
+      closeSiteMenu();
       $("drawer").classList.remove("on");
       $("scrim").classList.remove("on");
       $("openDrawer").setAttribute("aria-expanded","false");
@@ -2409,6 +2513,45 @@
   $("openDrawer").addEventListener("click", openDrawer);
   $("closeDrawer").addEventListener("click", closeDrawer);
   $("scrim").addEventListener("click", closeDrawer);
+
+  /* ---------------- 사이트 메뉴 드로어 (서브컬쳐 라운지 ↔ Library) ---------------- */
+  var siteDrawer = $("siteDrawer"), siteScrim = $("siteScrim"), siteMenuBtn = $("openSiteMenu");
+  var siteReturnFocus = null;
+  function openSiteMenu(){
+    if ($("drawer").classList.contains("on")) closeDrawer();
+    siteReturnFocus = document.activeElement;
+    siteDrawer.classList.add("on");
+    siteScrim.classList.add("on");
+    siteMenuBtn.setAttribute("aria-expanded","true");
+    siteDrawer.setAttribute("aria-hidden","false");
+    siteDrawer.removeAttribute("inert");
+    document.body.style.overflow = "hidden";
+    $("closeSiteDrawer").focus({preventScroll:true});
+  }
+  function closeSiteMenu(){
+    if (!siteDrawer.classList.contains("on")) return;
+    siteDrawer.classList.remove("on");
+    siteScrim.classList.remove("on");
+    siteMenuBtn.setAttribute("aria-expanded","false");
+    siteDrawer.setAttribute("aria-hidden","true");
+    siteDrawer.setAttribute("inert","");
+    document.body.style.overflow = "";
+    if (siteReturnFocus && siteReturnFocus.focus) siteReturnFocus.focus({preventScroll:true});
+  }
+  siteMenuBtn.addEventListener("click", openSiteMenu);
+  $("closeSiteDrawer").addEventListener("click", closeSiteMenu);
+  siteScrim.addEventListener("click", closeSiteMenu);
+  Array.prototype.forEach.call(siteDrawer.querySelectorAll("a"), function(a){
+    a.addEventListener("click", closeSiteMenu);
+  });
+  siteDrawer.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = siteDrawer.querySelectorAll("a[href], button:not([disabled])");
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
 
   /* ---------------- 다음 자동 점검까지 남은 시간 (KST 고정) ---------------- */
   /* 방문자 시간대와 무관하게 UTC+9(Asia/Seoul)로 계산한다. 한국은 서머타임이 없다. */
