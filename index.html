@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0b0f">
-<title>서브컬쳐 라운지 — 9개 게임 소식·쿠폰 한 화면</title>
-<meta name="description" content="뱅드림부터 림버스 컴퍼니까지, 9개 서브컬쳐 게임의 업데이트·이벤트·쿠폰·오프라인 특전을 2026년 11월 29일 기준으로 모은 라운지.">
+<title>서브컬쳐 라운지 — 11개 게임 소식·쿠폰 한 화면</title>
+<meta name="description" content="뱅드림!·아워 노트·니케부터 림버스 컴퍼니까지, 11개 서브컬쳐 게임의 업데이트·이벤트·쿠폰·오프라인 특전을 2026년 11월 29일 기준으로 모은 라운지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서브컬쳐 라운지 — 11개 게임 소식·쿠폰 한 화면">
+<meta property="og:description" content="뱅드림!·아워 노트·니케부터 림버스 컴퍼니까지, 11개 서브컬쳐 게임의 업데이트·이벤트·쿠폰·오프라인 특전을 한 화면에. 오늘·내일 마감과 리딤 코드부터 확인하세요.">
+<meta property="og:site_name" content="서브컬쳐 라운지">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
 <style>
   :root{
     --bg:#0a0b0f;
@@ -267,6 +273,7 @@
   }
   .dday.today{color:#0a0b0f;background:#ff7aa8}
   .dday.soon{color:#ffdca8;background:rgba(255,170,60,.16);border:1px solid rgba(255,170,60,.3)}
+  .dday.past{color:var(--muted-2);background:rgba(255,255,255,.05);border:1px solid var(--line-soft)}
   .card h3{margin:0;font-size:16.5px;line-height:1.42;letter-spacing:-.03em;font-weight:750;color:#fff}
   .card p{margin:0;font-size:13.2px;line-height:1.68;color:#aab1c0}
   .c-meta{
@@ -459,15 +466,15 @@
     </div>
 
     <div class="hero">
-      <span class="kicker"><i></i>9 games · one lounge</span>
+      <span class="kicker"><i></i>11 games · one lounge</span>
       <h1><span class="grad">서브컬쳐<br>라운지</span></h1>
       <p class="lede">
-        뱅드림부터 <b>림버스 컴퍼니</b>까지, 지금 돌아가는 9개 게임의 업데이트·픽업·쿠폰·극장 특전을
-        한 화면에 모았습니다. 모든 항목은 <b>2026년 11월 29일</b> 기준 공식 공지로 확인한 것만 담았고,
+        뱅드림!·아워 노트·니케부터 <b>림버스 컴퍼니</b>까지, 지금 돌아가는 11개 타이틀의 업데이트·픽업·쿠폰·극장 특전을
+        한 화면에 모았습니다. <b>2026년 11월 29일</b> 기준 공식 공지와 주요 게임 정보를 정리했고,
         출처 링크는 카드마다 붙어 있습니다.
       </p>
       <div class="statrow">
-        <div class="stat"><span>Games</span><b>9<em>개 타이틀</em></b></div>
+        <div class="stat"><span>Games</span><b>11<em>개 타이틀</em></b></div>
         <div class="stat"><span>Live items</span><b id="statItems">0<em>건 소식</em></b></div>
         <div class="stat"><span>Codes</span><b id="statCodes">0<em>개 코드</em></b></div>
         <div class="stat"><span>Closing soon</span><b id="statSoon">0<em>건 임박</em></b></div>
@@ -481,7 +488,7 @@
   <section class="rail" aria-labelledby="railTitle">
     <div class="rail-head">
       <h2 id="railTitle"><i>●</i> 오늘·내일 마감</h2>
-      <span>놓치면 그냥 사라지는 것들</span>
+      <span id="railCount">놓치면 그냥 사라지는 것들</span>
     </div>
     <div class="rail-list" id="railList"></div>
   </section>
@@ -527,8 +534,8 @@
     <div class="coupon-note">
       <span>🎟️</span>
       <div>
-        <b>만료일이 적혀 있지 않은 코드가 많습니다.</b> 호요버스 코드는 공식 공지에 기한을 안 밝히는 경우가 대부분이라,
-        확인일(2026-11-28~29)과 함께 표기했습니다. 계정당 1회만 사용할 수 있고, 원신은 모험 등급 10, 젠레스 존 제로는
+        <b>만료일이 적혀 있지 않은 코드가 많습니다.</b> 게임사가 공식 공지에 기한을 안 밝히거나 2차 집계 사이트에만
+        정보가 있는 경우가 있어, 확인일(2026-11-28~29)과 함께 표기했습니다. 호요버스와 니케 코드는 계정당 1회만 사용할 수 있고, 원신은 모험 등급 10, 젠레스 존 제로는
         인터노트 레벨 5 이상이어야 보상이 들어옵니다. 보상은 게임 내 우편함에서 직접 받아야 합니다.
       </div>
     </div>
@@ -546,10 +553,11 @@
           <small>팬 메이드 프로토타입 · 비공식</small>
         </div>
       </div>
-      <div class="updated">마지막 업데이트 <b>2026-11-29</b><br>출처: 각 게임 공식 공지·보도자료</div>
+      <div class="updated">마지막 업데이트 <b>2026-11-29</b><br>출처: 각 게임 공식 공지 · 주요 게임 미디어</div>
     </div>
     <p class="disclaim">
-      <b>읽어주세요.</b> 이 페이지의 일정·보상·코드는 2026년 11월 29일까지 확인한 공식 공지와 보도자료만 옮겼습니다.
+      <b>읽어주세요.</b> 이 페이지의 일정·보상·코드는 2026년 11월 29일까지 확인한 공식 공지와 주요 게임 정보를 정리한 것입니다.
+      일부 리딤 코드와 만료일은 공식 공지와 2차 집계 사이트를 함께 참고했으므로, 실제 사용 가능 여부는 게임 내에서 확인해 주세요.
       서버(한국/일본/글로벌)에 따라 내용이 다르므로 카드의 서버 표기를 확인해 주세요. 쿠폰 코드는 예고 없이 만료될 수 있고,
       일정은 운영 상황에 따라 바뀔 수 있습니다. 결제·교환·예매 전에는 반드시 게임 내 공지나 공식 채널을 다시 확인하세요.
       이 사이트는 특정 게임사와 무관한 팬 프로토타입입니다.
@@ -577,10 +585,10 @@
 (function(){
   "use strict";
 
-  var BASE = new Date("2026-11-29T11:15:00+09:00");
-
+  /* 방문자 브라우저의 현재 시각 기준으로 D-day를 계산한다. */
   var GAMES = [
-    {id:"bangdream", name:"뱅드림!", sub:"BanG Dream! Our Notes", color:"#ff4f8b"},
+    {id:"bangdream", name:"뱅드림!", sub:"BanG Dream! Project", color:"#ff4f8b"},
+    {id:"ournotes", name:"아워 노트", sub:"BanG Dream! Our Notes", color:"#ff9f43"},
     {id:"pjsekai",  name:"프로젝트 세카이", sub:"Project SEKAI", color:"#2fd8c4"},
     {id:"genshin",  name:"원신", sub:"Genshin Impact", color:"#d9a94c"},
     {id:"hsr",      name:"붕괴: 스타레일", sub:"Honkai: Star Rail", color:"#8b7bff"},
@@ -588,6 +596,7 @@
     {id:"bluearchive", name:"블루 아카이브", sub:"Blue Archive", color:"#4fb3ff"},
     {id:"endfield", name:"명일방주: 엔드필드", sub:"Arknights: Endfield", color:"#7ed957"},
     {id:"arknights", name:"명일방주", sub:"Arknights", color:"#aab4c0"},
+    {id:"nikke",    name:"승리의 여신: 니케", sub:"Goddess of Victory: Nikke", color:"#b16cff"},
     {id:"limbus",   name:"림버스 컴퍼니", sub:"Limbus Company", color:"#e0472f"}
   ];
 
@@ -600,10 +609,14 @@
 
   var LINKS = {
     bangdream:[
+      {n:"バンドリ！ 공식 사이트 (JP)", u:"https://bang-dream.com/", t:"site"},
+      {n:"ガルパ 공식 뉴스 (JP)", u:"https://bang-dream.com/news/", t:"site"}
+    ],
+    ournotes:[
       {n:"아워 노트 공식 사이트 (KR)", u:"https://bdon.biligames.com/?lang=ko-kr", t:"site"},
       {n:"공식 X @bangdreamon_KR", u:"https://x.com/bangdreamon_KR", t:"x"},
       {n:"네이버 라운지", u:"https://game.naver.com/lounge/BanG_Dream_Our_Notes", t:"com"},
-      {n:"ガルパ 공식 사이트 (JP)", u:"https://bang-dream.com/news/", t:"site"}
+      {n:"공식 X @bang_dream_on (JP)", u:"https://x.com/bang_dream_on", t:"x"}
     ],
     pjsekai:[
       {n:"공식 사이트", u:"https://pjsekai.sega.jp/", t:"site"},
@@ -638,6 +651,12 @@
       {n:"공식 네이버 카페", u:"https://cafe.naver.com/arknightskor", t:"com"},
       {n:"공식 X @ArknightsKorea", u:"https://x.com/ArknightsKorea", t:"x"}
     ],
+    nikke:[
+      {n:"공식 사이트 (KR)", u:"https://www.nikke-kr.com/", t:"site"},
+      {n:"공식 X @NIKKE_kr", u:"https://x.com/NIKKE_kr", t:"x"},
+      {n:"네이버 라운지", u:"https://game.naver.com/lounge/nikke", t:"com"},
+      {n:"교환 코드 입력 (Blablalink)", u:"https://www.blablalink.com/cdk", t:"com"}
+    ],
     limbus:[
       {n:"공식 사이트 (KR)", u:"https://limbuscompany.kr/", t:"site"},
       {n:"Steam 공지", u:"https://steamcommunity.com/app/1973530/allnews/?l=koreana", t:"com"},
@@ -647,35 +666,7 @@
 
   /* c: update|event|coupon|offline / n: 소식 날짜 / srv: 서버 표기 */
   var ITEMS = [
-    /* ---------------- 뱅드림 ---------------- */
-    {
-      g:"bangdream", c:"event", n:"2026-11-27", srv:"KR",
-      t:"챌린지 라이브 「빛, 손가락 사이로」 — 11/29 15:00 개막",
-      d:"혜성 라이징 1차 심사를 앞두고 곡을 녹음하는 millsage 이야기. 누적 이벤트 pt 보상으로 SR 하마사키 마호로, 이벤트 배지 교환소에서 SR 스냅 나기&마호로를 받습니다. 챌린지 라이브 과제곡으로 millsage 신곡이 들어옵니다.",
-      when:"11.29 15:00 ~ 12.08 14:59", end:"2026-12-08T14:59:00+09:00",
-      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470579/"}
-    },
-    {
-      g:"bangdream", c:"event", n:"2026-11-27", srv:"KR",
-      t:"「누군가를 위한 희생」 뽑기 — SSR 호우카 · 호타루",
-      d:"11/29 15:00부터 12/09 14:59까지. SSR [끝을 선사하는 빛] 이즈미 호우카, SSR [소원을 위해, 빛이 되다] 시오미 호타루, SSR [환희와 황홀 속에서] 이즈미 호우카가 새로 등장합니다.",
-      when:"11.29 15:00 ~ 12.09 14:59", end:"2026-12-09T14:59:00+09:00",
-      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470578/"}
-    },
-    {
-      g:"bangdream", c:"event", n:"2026-11-26", srv:"KR",
-      t:"격주 아레나 Season 2 · 시즌 미션 패스 Season 2 개막",
-      d:"11/29 15:00 ~ 12/28 14:59. 시즌1 교환소의 시즌1 뽑기 티켓은 11/29 14:59에 교환 종료되고 Season 2 티켓으로 교체됩니다. 아레나 피크는 시즌이 바뀌어도 이월됩니다.",
-      when:"11.29 ~ 12.28", end:"2026-12-28T14:59:00+09:00",
-      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470571/"}
-    },
-    {
-      g:"bangdream", c:"update", n:"2026-11-26", srv:"KR",
-      t:"Ver.1.2.0 업데이트 — 라이브 스킵·아레나 매칭 개선",
-      d:"라이브 스킵 보상이 곡 최고 스코어 랭크 기준으로 지급되고, 스냅만 편성해도 밴드 랭크에 반영됩니다. 교환소 연출, 챌린지 라이브 표시, 홈 화면 플레이어 정보, 격주 아레나 매칭도 손봤습니다. 점검 보상 스타 100개는 12/04 23:59까지 선물함에서.",
-      when:"11.27 점검 완료", end:null,
-      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470570/"}
-    },
+    /* ---------------- 뱅드림! (프로젝트·가루파·애니·극장판) ---------------- */
     {
       g:"bangdream", c:"offline", n:"2026-11-24", srv:"KR",
       t:"극장판 「아베 무지카 프리마 오로라」 × 메가박스 2주차 특전",
@@ -691,7 +682,44 @@
       src:{n:"공식 X @bangdreamon_KR", u:"https://x.com/bangdreamon_KR"}
     },
     {
-      g:"bangdream", c:"coupon", n:"2026-11-28", srv:"JP",
+      g:"bangdream", c:"event", n:"2026-11-27", srv:"JP",
+      t:"ガルパ — 드림페스티벌 가챠 & 이벤트 「君が為にベルは鳴る」",
+      d:"일본 가루파는 11/29 15:00 드리페스 개최. ★5 토야마 카스미·★5 파레오(드리페스 한정), ★5 마루야마 아야·★5 추추·★4 미나토 유키나(기간 한정). 같은 시각 이벤트와 「聖夜を飾るプリズムライトガチャ」도 시작합니다.",
+      when:"11.29 15:00 ~", end:null,
+      src:{n:"부시로드 보도자료", u:"https://bushiroad.com/media/423fa9c9e13d4095"}
+    },
+
+    /* ---------------- 아워 노트 (BanG Dream! Our Notes) ---------------- */
+    {
+      g:"ournotes", c:"event", n:"2026-11-27", srv:"KR",
+      t:"챌린지 라이브 「빛, 손가락 사이로」 — 11/29 15:00 개막",
+      d:"혜성 라이징 1차 심사를 앞두고 곡을 녹음하는 millsage 이야기. 누적 이벤트 pt 보상으로 SR 하마사키 마호로, 이벤트 배지 교환소에서 SR 스냅 나기&마호로를 받습니다. 챌린지 라이브 과제곡으로 millsage 신곡이 들어옵니다.",
+      when:"11.29 15:00 ~ 12.08 14:59", end:"2026-12-08T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470579/"}
+    },
+    {
+      g:"ournotes", c:"event", n:"2026-11-27", srv:"KR",
+      t:"「누군가를 위한 희생」 뽑기 — SSR 호우카 · 호타루",
+      d:"11/29 15:00부터 12/09 14:59까지. SSR [끝을 선사하는 빛] 이즈미 호우카, SSR [소원을 위해, 빛이 되다] 시오미 호타루, SSR [환희와 황홀 속에서] 이즈미 호우카가 새로 등장합니다.",
+      when:"11.29 15:00 ~ 12.09 14:59", end:"2026-12-09T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470578/"}
+    },
+    {
+      g:"ournotes", c:"event", n:"2026-11-26", srv:"KR",
+      t:"격주 아레나 Season 2 · 시즌 미션 패스 Season 2 개막",
+      d:"11/29 15:00 ~ 12/28 14:59. 시즌1 교환소의 시즌1 뽑기 티켓은 11/29 14:59에 교환 종료되고 Season 2 티켓으로 교체됩니다. 아레나 피크는 시즌이 바뀌어도 이월됩니다.",
+      when:"11.29 ~ 12.28", end:"2026-12-28T14:59:00+09:00",
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470571/"}
+    },
+    {
+      g:"ournotes", c:"update", n:"2026-11-26", srv:"KR",
+      t:"Ver.1.2.0 업데이트 — 라이브 스킵·아레나 매칭 개선",
+      d:"라이브 스킵 보상이 곡 최고 스코어 랭크 기준으로 지급되고, 스냅만 편성해도 밴드 랭크에 반영됩니다. 교환소 연출, 챌린지 라이브 표시, 홈 화면 플레이어 정보, 격주 아레나 매칭도 손봤습니다. 점검 보상 스타 100개는 12/04 23:59까지 선물함에서.",
+      when:"11.27 점검 완료", end:null,
+      src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470570/"}
+    },
+    {
+      g:"ournotes", c:"coupon", n:"2026-11-28", srv:"JP",
       t:"점검 연장 보상 — 스타 800개",
       d:"일본 서버 Ver.1.2.0 업데이트 점검 연장 사과 보상. 스타 800개 외 스타 뽑기 티켓 1장, SSR 멤버 피스 5개, 각종 육성 아이템을 12/06 23:59까지 로그인해 선물함에서 받습니다.",
       when:"~ 12.06 23:59", end:"2026-12-06T23:59:00+09:00",
@@ -699,19 +727,64 @@
       src:{n:"공식 X @bang_dream_on", u:"https://x.com/bang_dream_on"}
     },
     {
-      g:"bangdream", c:"coupon", n:"2026-11-26", srv:"KR",
+      g:"ournotes", c:"coupon", n:"2026-11-26", srv:"KR",
       t:"Ver.1.1.0 오류 일괄 보상 — 스타 500개",
       d:"한국 서버 공지 기준. 일일 갱신 시간 변경·아레나 오류 등 Ver.1.1.0 관련 문제 보상으로 전원에게 스타 500개. 12/04 23:59까지 선물함에서 수령. (일본 서버의 점검 연장 보상 800개와는 별건입니다.)",
       when:"~ 12.04 23:59", end:"2026-12-04T23:59:00+09:00",
       reward:"스타 500",
       src:{n:"아워 노트 공지", u:"https://haneoka.org/intl/ko/announcements/4503599627470569/"}
     },
+
+    /* ---------------- 승리의 여신: 니케 ---------------- */
     {
-      g:"bangdream", c:"event", n:"2026-11-27", srv:"JP",
-      t:"ガルパ — 드림페스티벌 가챠 & 이벤트 「君が為にベルは鳴る」",
-      d:"일본 가루파는 11/29 15:00 드리페스 개최. ★5 토야마 카스미·★5 파레오(드리페스 한정), ★5 마루야마 아야·★5 추추·★4 미나토 유키나(기간 한정). 같은 시각 이벤트와 「聖夜を飾るプリズムライトガチャ」도 시작합니다.",
-      when:"11.29 15:00 ~", end:null,
-      src:{n:"부시로드 보도자료", u:"https://bushiroad.com/media/423fa9c9e13d4095"}
+      g:"nikke", c:"event", n:"2026-11-19", srv:"KR/글로벌",
+      t:"신규 SSR '스카이' 특수 모집 — 12/03 04:59까지",
+      d:"엘리시온 오버 더 호라이즌 소속, 철갑 코드 1버스트 지원형(저격소총 '제트 스트림'). 풀 버스트마다 아군 공격력을 올리고, 자신이 버스트를 쓰는 턴에는 아군 관통 대미지를 35초간 15% 높입니다. SSR 4% 중 스카이 2%, 골드 마일리지 200개로 교환. 모집 종료 뒤에는 일반·소셜 포인트·몰드 모집으로 편입됩니다.",
+      when:"11.19 ~ 12.03 04:59", end:"2026-12-03T04:59:59+09:00",
+      src:{n:"11/19 패치노트 (nikke.gg)", u:"https://nikke.gg/november-19-patch-notes/"}
+    },
+    {
+      g:"nikke", c:"event", n:"2026-11-19", srv:"KR/글로벌",
+      t:"스토리 이벤트 「SKY ON THE ROCK」 + 챌린지 스테이지",
+      d:"열기구를 타고 싶어 오버 더 호라이즌 사무소를 찾아온 소녀와 스카이의 이야기. 이벤트 스테이지에서 모은 재화로 상점에서 모집 티켓·스킬 육성 재료를 교환합니다. 상점 교환도 12/03 04:59에 함께 닫히고, 지난 이벤트 「GO! NINJA THIEF!」가 아카이브에 추가됐습니다.",
+      when:"11.19 ~ 12.03 04:59", end:"2026-12-03T04:59:59+09:00",
+      src:{n:"인벤 11/19 업데이트", u:"https://www.inven.co.kr/webzine/news/?news=323594&site=nikke"}
+    },
+    {
+      g:"nikke", c:"coupon", n:"2026-11-19", srv:"KR/글로벌",
+      t:"7일 출석 「FLIGHT D-DAY」 — 모집 티켓·육성 재화",
+      d:"이벤트 기간 중 누적 7일 접속하면 모집 티켓과 육성 재화를 줍니다. 같은 기간 크라운 '네이키드 킹'·모데니아 '세컨드 어펙션' 한정 코스튬이 코스튬 픽으로 재판매되고, 각 픽 상점에서 왕관 6개를 무료로 받을 수 있습니다.",
+      when:"11.19 ~ 12.03 04:59", end:"2026-12-03T04:59:59+09:00",
+      reward:"모집 티켓 · 육성 재화 (7일 누적)",
+      src:{n:"11/19 패치노트 (nikke.gg)", u:"https://nikke.gg/november-19-patch-notes/"}
+    },
+    {
+      g:"nikke", c:"event", n:"2026-11-19", srv:"KR/글로벌",
+      t:"챔피언 아레나 정규 시즌 2 개막",
+      d:"스페셜 아레나 포인트 랭킹 8위 이내 지휘관이 출전하는 정규 시즌 2. 조별 리그전 → 진급전 → 챔피언 대항전 순으로 진행되고, 진급전부터는 관전하는 지휘관도 승자를 예측해 응원에 참여할 수 있습니다.",
+      when:"11.19 개막", end:null,
+      src:{n:"11/19 패치노트 (nikke.gg)", u:"https://nikke.gg/november-19-patch-notes/"}
+    },
+    {
+      g:"nikke", c:"event", n:"2026-11-29", srv:"KR/글로벌",
+      t:"12월 미션 패스 「델타 : 닌자 시프 — 언더커버 산타」",
+      d:"12월 프리미엄 미션 패스를 구매하고 일일 미션으로 패스 레벨을 올리면 모집 티켓 등을 받고, 최대 레벨에서 한정 코스튬을 획득합니다.",
+      when:"12.01 ~ 12.31", end:"2026-12-31T23:59:59+09:00",
+      src:{n:"11/19 패치노트 (nikke.gg)", u:"https://nikke.gg/november-19-patch-notes/"}
+    },
+    {
+      g:"nikke", c:"update", n:"2026-11-29", srv:"KR/글로벌",
+      t:"12/03 겨울 이벤트 「A.C.P.U. HO HO HOLD IT!」 예고 — 한정 니케 2종",
+      d:"A.C.P.U. 스쿼드가 주인공인 3주 분량 대형 스토리 이벤트로, 12/03 시작 예정입니다. 한정 픽업은 '브레디 : 산타 슈톨렌'(1주차)과 '키리 : 블라인드 루돌프'(2주차), 코스튬 픽은 '로산나 : 베일드 피오니'(12/03~12/31)입니다. 12/27 공식 방송에서 신년 이벤트가 공개되고, 2027년부터 메인 스토리 시즌 2와 EX 레이드가 예정돼 있습니다.",
+      when:"12.03 예정", end:null,
+      src:{n:"디스이즈게임 12월 전망", u:"https://www.thisisgame.com/articles/433511"}
+    },
+    {
+      g:"nikke", c:"offline", n:"2026-11-29", srv:"KR",
+      t:"AGF 2026 참가 예고 — 12/04 ~ 12/06 KINTEX",
+      d:"12월 초 AGF 2026에 참가해 유저들을 만날 계획이라고 밝혔습니다. 부스 위치·현장 이벤트·특전 내용은 아직 공개되지 않았습니다.",
+      when:"12.04 ~ 12.06 예정", end:"2026-12-06T23:59:00+09:00",
+      src:{n:"디스이즈게임 12월 전망", u:"https://www.thisisgame.com/articles/433511"}
     },
 
     /* ---------------- 프로젝트 세카이 ---------------- */
@@ -818,11 +891,11 @@
     },
     {
       g:"bluearchive", c:"coupon", n:"2026-11-10", srv:"KR",
-      t:"5주년 무료 모집 200회 + 페스 ★3 선택권",
-      d:"11/10 점검 후 ~ 12/08 10:59. 접속하면 [특별] 페스 ★3 학생 선택권이 우편으로 오고(12/15 10:59까지 사용), 무료 모집 200회와 5주년 로그인 보너스도 같은 기간입니다.",
-      when:"~ 12.08 10:59", end:"2026-12-08T10:59:00+09:00",
-      reward:"무료 모집 200회 · 페스 ★3 선택권 1장",
-      src:{n:"루리웹 업데이트 안내", u:"https://m.ruliweb.com/news/board/320108/read/2296904"}
+      t:"5주년 [특별] 페스 ★3 선택권 — 12/08까지 접속 지급",
+      d:"글로벌 5주년 기념 보상. 12/08 10:59까지 접속하면 [특별] 페스 ★3 학생 선택권이 우편으로 오고(보관 7일), 아리스(무장)·케이·리오·미카 등 페스 학생 13명 중 1명을 골라 영입합니다. 선택권은 12/15 10:59까지 사용해야 하고 선택 후에는 바꿀 수 없습니다. 5주년 로그인 보너스도 같은 기간입니다. 무료 모집 200회는 11/17 10:59에 이미 종료됐습니다.",
+      when:"접속 ~ 12.08 10:59 / 사용 ~ 12.15 10:59", end:"2026-12-08T10:59:00+09:00",
+      reward:"페스 ★3 선택권 1장(13명 중 1명) · 5주년 로그인 보너스",
+      src:{n:"게임인 11/17 페스 정리", u:"http://www.gameinn.co.kr/news/articleView.html?idxno=14763"}
     },
     {
       g:"bluearchive", c:"event", n:"2026-11-24", srv:"KR",
@@ -964,7 +1037,17 @@
     {g:"zzz", code:"LEVELUP33", reward:"폴리크롬 20 · 데니 2,222", seen:"10.25 공개", end:null,
      src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
     {g:"zzz", code:"ZENLESSGIFT", reward:"폴리크롬 50 · 조사 기록 2 · W-엔진 모듈 3 · 방부 모듈 1", seen:"상시", end:null,
-     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}}
+     src:{n:"게임스킴", u:"https://gameskim.com/ko/codes"}},
+
+    /* 승리의 여신: 니케 */
+    {g:"nikke", code:"NIKKENOWAND4EVER", reward:"우편함 지급 (공지에 상세 미표기)", seen:"11.17 공개", note:"KR 서버 전용", end:"2026-11-30T23:59:00+09:00",
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/nikke/codes/"}},
+    {g:"nikke", code:"TOMONICHIJOUE", reward:"우편함 지급 (공지에 상세 미표기)", seen:"11.01 공개", note:"만료 신고 있음", end:"2026-11-30T23:59:00+09:00",
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/nikke/codes/"}},
+    {g:"nikke", code:"4ANNIVVICTORY", reward:"우편함 지급 (공지에 상세 미표기)", seen:"11.02 공개", end:"2026-12-01T23:59:00+09:00",
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/nikke/codes/"}},
+    {g:"nikke", code:"MEMORIESWITHYOU", reward:"우편함 지급 (공지에 상세 미표기)", seen:"10.31 공개", note:"만료일 미공지", end:null,
+     src:{n:"Gachafeed", u:"https://gachafeed.moe/ko/nikke/codes/"}}
   ];
 
   /* ---------------- helpers ---------------- */
@@ -976,11 +1059,14 @@
     for (var i=0;i<CATS.length;i++){ if (CATS[i].id===id) return CATS[i].name; }
     return id;
   }
+  /* 서버가 아니라 방문자 브라우저의 현재 시각(KST)을 기준으로 한다. */
   function kstDay(ts){
     var d = new Date(ts + 9*3600*1000);
     return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   }
-  var BASE_DAY = kstDay(BASE.getTime());
+  function todayDay(){
+    return kstDay(Date.now());
+  }
   function fmtEnd(iso){
     if (!iso) return "";
     var k = new Date(new Date(iso).getTime() + 9*3600*1000);
@@ -994,8 +1080,8 @@
     if (!end) return null;
     var ts = new Date(end).getTime();
     if (isNaN(ts)) return null;
-    var diff = Math.round((kstDay(ts) - BASE_DAY) / 86400000);
-    if (diff < 0) return {label:"종료", cls:"soon"};
+    var diff = Math.round((kstDay(ts) - todayDay()) / 86400000);
+    if (diff < 0) return {label:"종료", cls:"past"};
     if (diff === 0) return {label:"오늘 마감", cls:"today"};
     if (diff <= 3) return {label:"D-" + diff, cls:"soon"};
     return null;
@@ -1143,7 +1229,7 @@
     $("codeBar").classList.toggle("hide", codes.length === 0);
     var total = items.length;
     $("countLine").innerHTML = "필터 결과 <b>" + total + "</b>건 · 코드 <b>" + codes.length + "</b>개 · 보상 <b>" + rewards.length + "</b>건";
-    $("feedHint").textContent = (state.g === "all" ? "9개 게임" : gameById(state.g).name) +
+    $("feedHint").textContent = (state.g === "all" ? "11개 게임" : gameById(state.g).name) +
       (state.c === "all" ? " · 전체 분류" : " · " + catName(state.c)) + " · 최신순";
 
     /* reset */
@@ -1154,8 +1240,8 @@
   function renderHeadStats(){
     $("statItems").innerHTML = ITEMS.length + "<em>건 소식</em>";
     $("statCodes").innerHTML = CODES.length + "<em>개 코드</em>";
-    var soon = ITEMS.filter(function(it){ var d = dday(it.end); return d && d.cls; }).length +
-      CODES.filter(function(cp){ return dday(cp.end); }).length;
+    var soon = ITEMS.filter(function(it){ var d = dday(it.end); return d && (d.cls === "today" || d.cls === "soon"); }).length +
+      CODES.filter(function(cp){ var d = dday(cp.end); return d && (d.cls === "today" || d.cls === "soon"); }).length;
     $("statSoon").innerHTML = soon + "<em>건 임박</em>";
   }
 
@@ -1163,11 +1249,19 @@
     var urgent = ITEMS.filter(function(it){
       var d = dday(it.end);
       return d && (d.cls === "today" || d.cls === "soon");
-    }).sort(function(a,b){ return new Date(a.end) - new Date(b.end); }).slice(0,6);
+    }).map(function(it){
+      return {g:it.g, t:it.t, when:it.when, end:it.end, href:"#feed"};
+    }).concat(CODES.filter(function(cp){
+      var d = dday(cp.end);
+      return d && (d.cls === "today" || d.cls === "soon");
+    }).map(function(cp){
+      return {g:cp.g, t:"리딤 코드 " + cp.code, when:cp.reward || "게임 내 교환", end:cp.end, href:"#coupons"};
+    })).sort(function(a,b){ return new Date(a.end) - new Date(b.end); });
+    $("railCount").textContent = urgent.length + "건 · 놓치면 그냥 사라지는 것들";
     $("railList").innerHTML = urgent.map(function(it){
       var g = gameById(it.g);
       var d = dday(it.end);
-      return "<a class=\"rail-card\" href=\"#feed\" data-g=\"" + it.g + "\" style=\"--accent:" + g.color + "\">" +
+      return "<a class=\"rail-card\" href=\"" + it.href + "\" data-g=\"" + it.g + "\" style=\"--accent:" + g.color + "\">" +
         "<div class=\"r-top\"><span style=\"color:" + g.color + ";font-weight:700\">" + esc(g.name) + "</span>" +
         "<span class=\"dday " + d.cls + "\">" + d.label + "</span></div>" +
         "<b>" + esc(it.t) + "</b><time>" + esc(it.when) + "</time></a>";
