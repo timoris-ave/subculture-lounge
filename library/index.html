@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Library of Subculture — 서브컬처 게임 20권의 세계관·연대기·인물·용어를 모은 비공식 팬 로어 아카이브.">
+<title>Library of Subculture · 서브컬처 아카이브</title>
+<style>
+/* ============================================================
+   Library of Subculture — Modern Archive
+   비공식 팬 메이드 로어 아카이브 / single file
+   ============================================================ */
+
+:root{
+  --ink:        #07080a;
+  --ink-2:      #0b0c0f;
+  --ink-3:      #111318;
+  --ink-4:      #171a20;
+  --paper:      #ece5d6;
+  --paper-dim:  #a9a294;
+  --paper-faint:#6f6a60;
+  --brass:      #c9a45f;
+  --brass-dim:  #8a6f3d;
+  --line:       rgba(236,229,214,.10);
+  --line-2:     rgba(236,229,214,.06);
+  --shadow:     0 24px 60px -20px rgba(0,0,0,.9);
+  --serif: "Iowan Old Style","Palatino Linotype","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --sans: "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,system-ui,sans-serif;
+  --mono: "SFMono-Regular",Menlo,Consolas,"Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 700px at 12% -8%, rgba(201,164,95,.075), transparent 60%),
+    radial-gradient(900px 620px at 92% 4%, rgba(94,150,168,.05), transparent 62%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(120,80,60,.06), transparent 65%),
+    var(--ink);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 3px);
+  opacity:.55;
+}
+body.locked{overflow:hidden}
+::selection{background:rgba(201,164,95,.28); color:#fff}
+
+/* ---------- scrollbars ---------- */
+*::-webkit-scrollbar{height:8px;width:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(236,229,214,.13);border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(201,164,95,.45)}
+
+/* ============ top bar ============ */
+.topbar{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; gap:22px;
+  padding:14px clamp(18px,4vw,54px);
+  background:rgba(7,8,10,.82);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px) saturate(120%);
+  -webkit-backdrop-filter:blur(14px) saturate(120%);
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand svg{flex:none;display:block}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .bt b{
+  font-family:var(--serif); font-weight:600; font-size:13px;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--paper);
+  white-space:nowrap;
+}
+.brand .bt span{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.18em;
+  color:var(--paper-faint); text-transform:uppercase; white-space:nowrap;
+}
+.search{
+  flex:1 1 auto; max-width:430px; margin-left:auto; position:relative;
+}
+.search input{
+  width:100%; padding:9px 14px 9px 36px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line); border-radius:2px;
+  color:var(--paper); font-family:var(--sans); font-size:13px;
+  outline:none; transition:border-color .25s, background .25s;
+}
+.search input::placeholder{color:var(--paper-faint)}
+.search input:focus{border-color:rgba(201,164,95,.55); background:rgba(255,255,255,.055)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.search .clr{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  border:0; background:none; color:var(--paper-faint); cursor:pointer;
+  font-size:15px; line-height:1; padding:4px 6px; display:none;
+}
+.search.has .clr{display:block}
+.search .clr:hover{color:var(--brass)}
+
+.meta{display:flex;align-items:center;gap:10px}
+.stat{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  color:var(--paper-dim); border:1px solid var(--line);
+  padding:6px 11px; border-radius:2px; white-space:nowrap;
+}
+.stat b{color:var(--brass); font-weight:600}
+.tbtn{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  color:var(--paper-dim); background:transparent; cursor:pointer;
+  border:1px solid var(--line); padding:6px 11px; border-radius:2px;
+  transition:.22s; white-space:nowrap;
+}
+.tbtn:hover{color:var(--paper); border-color:rgba(201,164,95,.45)}
+.tbtn.on{color:#111; background:var(--brass); border-color:var(--brass)}
+
+/* ============ hero ============ */
+.hero{
+  position:relative; padding:clamp(44px,7vw,84px) clamp(18px,4vw,54px) 26px;
+  max-width:1500px; margin:0 auto;
+}
+.hero .eyebrow{
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--brass-dim); margin-bottom:20px;
+}
+.hero .eyebrow .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,95,.4),transparent)}
+.hero h2{
+  font-family:var(--serif); font-weight:500;
+  font-size:clamp(30px,4.4vw,54px); line-height:1.24; letter-spacing:-.01em;
+  margin:0 0 18px; max-width:26ch; word-break:keep-all;
+}
+.hero h2 em{font-style:italic; color:var(--brass)}
+.hero p{
+  margin:0; max-width:60ch; color:var(--paper-dim); font-size:14.5px; line-height:1.9;
+}
+.hero .seal{
+  position:absolute; right:clamp(18px,4vw,54px); top:clamp(34px,6vw,66px);
+  width:132px; height:132px; opacity:.5; pointer-events:none;
+}
+@media(max-width:860px){ .hero .seal{display:none} }
+
+/* ============ filters ============ */
+.filters{
+  position:sticky; top:62px; z-index:50;
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  padding:12px clamp(18px,4vw,54px) 12px;
+  background:linear-gradient(180deg, rgba(7,8,10,.96), rgba(7,8,10,.86));
+  border-bottom:1px solid var(--line-2);
+  backdrop-filter:blur(10px);
+}
+.pill{
+  display:inline-flex; align-items:baseline; gap:8px;
+  border:1px solid var(--line); background:transparent; color:var(--paper-dim);
+  padding:7px 14px; border-radius:999px; cursor:pointer;
+  font-family:var(--sans); font-size:12.5px; letter-spacing:.02em;
+  transition:.22s;
+}
+.pill i{
+  font-style:normal; font-family:var(--mono); font-size:9.5px;
+  color:var(--paper-faint); letter-spacing:.06em;
+}
+.pill:hover{color:var(--paper); border-color:rgba(236,229,214,.28)}
+.pill.on{
+  color:#0a0b0d; background:var(--paper); border-color:var(--paper);
+}
+.pill.on i{color:rgba(10,11,13,.5)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--c,var(--brass));display:inline-block}
+
+/* ============ search summary ============ */
+.searchsum{
+  max-width:1500px; margin:0 auto; padding:16px clamp(18px,4vw,54px) 0;
+  font-size:12.5px; color:var(--paper-dim); display:flex; gap:10px; align-items:center;
+}
+.searchsum b{color:var(--brass); font-weight:600}
+.searchsum .kbd{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.1em;
+  border:1px solid var(--line); padding:2px 6px; border-radius:2px; color:var(--paper-faint);
+}
+.hidden{display:none !important}
+
+/* ============ shelves ============ */
+main{position:relative; z-index:1; padding-bottom:40px; max-width:1500px; margin:0 auto}
+.shelf-block{
+  padding:26px clamp(18px,4vw,54px) 0;
+  animation:rise .6s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shelf-head{
+  display:flex; align-items:flex-end; gap:14px;
+  padding-bottom:12px; border-bottom:1px solid var(--line-2); margin-bottom:0;
+}
+.shelf-head .no{
+  font-family:var(--mono); font-size:10px; letter-spacing:.16em;
+  color:var(--paper-faint); padding-bottom:4px;
+}
+.shelf-head h3{
+  font-family:var(--serif); font-weight:500; font-size:19px; margin:0;
+  letter-spacing:.01em;
+}
+.shelf-head .lat{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--paper-faint); padding-bottom:5px;
+}
+.shelf-head .cnt{
+  margin-left:auto; font-family:var(--mono); font-size:10px;
+  letter-spacing:.12em; color:var(--paper-faint); padding-bottom:4px;
+}
+.shelf-head .accentbar{width:26px;height:2px;background:var(--c,var(--brass));margin-bottom:9px;opacity:.85}
+
+.shelf{
+  position:relative;
+  display:flex; align-items:flex-end; gap:clamp(7px,1.1vw,13px);
+  padding:40px 18px 24px;
+  overflow-x:auto; overflow-y:visible;
+  scrollbar-width:thin;
+  background:
+    radial-gradient(120% 90% at 50% -30%, rgba(255,255,255,.055), transparent 62%),
+    linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.18) 70%, rgba(0,0,0,.04));
+  border:1px solid rgba(236,229,214,.055);
+  border-bottom:0;
+  border-radius:2px 2px 0 0;
+  box-shadow:inset 0 22px 40px -30px rgba(255,255,255,.12);
+}
+.shelf::before{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:18px;
+  background:
+    linear-gradient(180deg, rgba(201,164,95,.55) 0 1px, rgba(0,0,0,0) 1px),
+    linear-gradient(180deg,#4b3624 0%,#2f2015 38%,#170f09 78%,#0d0805 100%);
+  border-top:1px solid rgba(201,164,95,.38);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 16px 30px -10px #000;
+  border-radius:1px; z-index:0;
+}
+.shelf::after{
+  content:""; position:absolute; left:0; right:0; bottom:18px; height:14px;
+  background:linear-gradient(180deg,rgba(0,0,0,.7),transparent);
+  z-index:0; pointer-events:none;
+}
+.shelf .empty-room{
+  flex:1; min-width:26px; align-self:stretch;
+}
+
+/* ---------- book spine ---------- */
+.spine{
+  --w:56px; --h:238px;
+  position:relative; z-index:1; flex:none;
+  width:var(--w); height:var(--h);
+  border-radius:1px 2px 2px 1px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.06) 14%, rgba(255,255,255,.14) 30%, rgba(255,255,255,0) 46%, rgba(0,0,0,.18) 78%, rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.30)),
+    var(--c,#4a4f5a);
+  box-shadow:
+    2px 3px 0 rgba(0,0,0,.35),
+    0 14px 22px -14px rgba(0,0,0,.95),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -2px 0 rgba(0,0,0,.45);
+  cursor:pointer; text-align:left; padding:0; border:0; color:var(--paper);
+  transition:transform .34s cubic-bezier(.2,.8,.25,1), box-shadow .34s, filter .34s;
+  outline:none;
+  display:block;
+  font-family:var(--serif);
+}
+.spine:focus-visible{outline:2px solid var(--brass); outline-offset:3px}
+.spine:hover, .spine:focus-visible{
+  transform:translateY(-16px);
+  box-shadow:
+    2px 4px 0 rgba(0,0,0,.35),
+    0 30px 44px -20px rgba(0,0,0,1),
+    0 0 0 1px rgba(255,255,255,.12) inset,
+    0 0 34px -8px var(--c);
+  filter:brightness(1.08);
+}
+.spine.pulling{
+  transform:translateY(-56px) translateX(10px) rotate(-3.2deg) scale(1.03);
+  filter:brightness(1.16);
+  box-shadow:0 40px 60px -18px #000, 0 0 44px -6px var(--c);
+  transition:transform .42s cubic-bezier(.3,.9,.3,1), filter .3s, box-shadow .3s;
+}
+.spine .band{
+  position:absolute; left:0; right:0; height:0;
+  border-top:1px solid rgba(255,255,255,.18);
+  border-bottom:1px solid rgba(0,0,0,.35);
+}
+.spine .band.top{top:52px}
+.spine .band.bot{bottom:42px}
+.spine::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), inset 0 0 22px rgba(0,0,0,.28);
+}
+.spine::after{
+  content:""; position:absolute; top:3px; right:-2px; bottom:3px; width:2px;
+  background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,255,255,.05));
+  border-radius:0 1px 1px 0;
+}
+.spine .mark{
+  position:absolute; top:5px; left:50%; transform:translateX(-50%);
+  width:15px;height:15px; display:grid; place-items:center;
+  color:rgba(255,255,255,.55); font-size:10px; line-height:1;
+  background:none; border:0; cursor:pointer; padding:0;
+  transition:color .2s, transform .2s;
+}
+.spine .mark:hover{color:#fff; transform:translateX(-50%) scale(1.18)}
+.spine .mark.on{color:var(--brass); text-shadow:0 0 10px rgba(201,164,95,.8)}
+.spine .glyph{
+  position:absolute; top:26px; left:50%; transform:translateX(-50%);
+  width:15px; height:15px; opacity:.5;
+}
+.spine .titlebox{
+  position:absolute; left:0; right:0; top:58px; bottom:42px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.spine .title{
+  display:flex; flex-direction:column; align-items:center;
+  font-family:var(--sans);
+  font-size:14px; font-weight:600; line-height:1; letter-spacing:.01em;
+  color:#f8f2e6; text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.spine .title span{display:block; padding:.045em 0}
+.spine .title span.gap{height:.42em; padding:0}
+.spine .code{
+  position:absolute; left:0; right:0; bottom:13px; text-align:center;
+  font-family:var(--mono); font-size:6.4px; letter-spacing:.12em;
+  color:rgba(255,255,255,.6); white-space:nowrap;
+}
+.bookend{
+  flex:none; align-self:flex-end; width:16px; height:66px; margin-left:2px;
+  border-left:2px solid rgba(201,164,95,.28); border-bottom:2px solid rgba(201,164,95,.28);
+  border-radius:0 0 0 2px; position:relative; z-index:1; opacity:.8;
+}
+.bookend::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+  background:linear-gradient(90deg, rgba(201,164,95,.45), rgba(201,164,95,.05));
+}
+.spine .readline{
+  position:absolute; left:4px; right:4px; bottom:4px; height:2px;
+  background:var(--brass); opacity:0; transition:opacity .25s;
+}
+.spine.is-read .readline{opacity:.9}
+.spine.is-read .glyph{opacity:.95; color:var(--brass)}
+
+/* spine tooltip */
+.tip{
+  position:absolute; left:50%; bottom:calc(100% + 14px);
+  transform:translate(-50%, 6px);
+  width:246px; padding:14px 15px;
+  background:linear-gradient(180deg,#14161b,#0c0d10);
+  border:1px solid rgba(236,229,214,.14);
+  box-shadow:0 22px 44px -18px #000;
+  border-radius:2px; opacity:0; pointer-events:none;
+  transition:opacity .22s, transform .22s;
+  z-index:20; text-align:left;
+}
+.tip::after{
+  content:""; position:absolute; left:50%; bottom:-5px; width:8px;height:8px;
+  transform:translateX(-50%) rotate(45deg);
+  background:#0c0d10; border-right:1px solid rgba(236,229,214,.14); border-bottom:1px solid rgba(236,229,214,.14);
+}
+.spine:hover .tip, .spine:focus-visible .tip{opacity:1; transform:translate(-50%,0)}
+.tip b{
+  display:block; font-family:var(--serif); font-weight:500; font-size:15px;
+  line-height:1.4; color:var(--paper); margin-bottom:2px;
+}
+.tip .lat{
+  display:block; font-family:var(--mono); font-size:8.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--paper-faint); margin-bottom:9px;
+}
+.tip .row{
+  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:9px;
+  font-family:var(--mono); font-size:8.6px; letter-spacing:.08em; color:var(--paper-dim);
+}
+.tip .row span{border:1px solid var(--line); padding:2px 6px; border-radius:2px}
+.tip .tags{font-size:10.5px; color:var(--paper-faint); line-height:1.6}
+.tip .open{
+  margin-top:10px; padding-top:8px; border-top:1px solid var(--line-2);
+  font-family:var(--mono); font-size:8.6px; letter-spacing:.14em; color:var(--brass-dim);
+}
+
+/* ============ empty state ============ */
+.empty{
+  text-align:center; padding:70px 20px 90px; color:var(--paper-faint);
+}
+.empty .big{font-family:var(--serif); font-size:22px; color:var(--paper-dim); margin-bottom:8px}
+.empty .sub{font-size:12.5px}
+
+/* ============ footer ============ */
+footer{
+  position:relative; z-index:1;
+  border-top:1px solid var(--line-2); margin-top:30px;
+  padding:38px clamp(18px,4vw,54px) 54px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.45));
+}
+.foot-in{max-width:1500px;margin:0 auto;display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.foot-in .col{min-width:220px;flex:1}
+.foot-in h4{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--brass-dim); margin:0 0 10px; font-weight:500;
+}
+.foot-in p{margin:0; font-size:11.5px; line-height:1.85; color:var(--paper-faint); max-width:46ch}
+.foot-in .sig{
+  font-family:var(--serif); font-style:italic; font-size:13px; color:var(--paper-dim);
+}
+.foot-note{
+  max-width:1500px; margin:26px auto 0; padding-top:16px;
+  border-top:1px solid var(--line-2);
+  font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:#4d4a44;
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+
+/* ============================================================
+   READER
+   ============================================================ */
+.reader{
+  position:fixed; inset:0; z-index:100;
+  display:grid; grid-template-columns:1fr;
+  opacity:0; pointer-events:none;
+  transition:opacity .34s ease;
+}
+.reader.open{opacity:1; pointer-events:auto}
+.reader-bg{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(900px 600px at 22% 12%, rgba(201,164,95,.10), transparent 60%),
+    radial-gradient(700px 500px at 85% 90%, rgba(90,140,160,.07), transparent 60%),
+    rgba(4,5,6,.86);
+  backdrop-filter:blur(9px) saturate(115%);
+  -webkit-backdrop-filter:blur(9px) saturate(115%);
+}
+.reader-shell{
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:306px minmax(0,1fr);
+  width:100%; max-width:1340px; height:100%; margin:0 auto;
+  transform:translateY(20px); opacity:.4;
+  transition:transform .42s cubic-bezier(.2,.8,.25,1), opacity .42s;
+}
+.reader.open .reader-shell{transform:none; opacity:1}
+
+/* rail */
+.rail{
+  display:flex; flex-direction:column; gap:0;
+  background:linear-gradient(180deg,#0c0d10 0%,#090a0c 100%);
+  border-right:1px solid rgba(236,229,214,.09);
+  padding:22px 22px 18px; overflow-y:auto;
+}
+.rail-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:20px}
+.back{
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; border:1px solid var(--line); color:var(--paper-dim);
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+  padding:7px 10px; border-radius:2px; cursor:pointer; transition:.2s;
+}
+.back:hover{color:var(--paper); border-color:rgba(201,164,95,.5); background:rgba(201,164,95,.06)}
+.rail-actions{display:flex; gap:6px}
+.iconbtn{
+  width:30px;height:30px; display:grid; place-items:center;
+  background:transparent; border:1px solid var(--line); color:var(--paper-faint);
+  cursor:pointer; border-radius:2px; transition:.2s; font-size:13px; line-height:1;
+}
+.iconbtn:hover{color:var(--paper); border-color:rgba(201,164,95,.5)}
+.iconbtn.on{color:#0a0b0d; background:var(--brass); border-color:var(--brass)}
+
+.cover{
+  position:relative; width:100%; aspect-ratio:3/4; border-radius:2px;
+  background:
+    linear-gradient(150deg, rgba(255,255,255,.16), rgba(0,0,0,.42) 62%),
+    var(--c,#4a4f5a);
+  box-shadow:0 22px 40px -20px #000, inset 0 0 0 1px rgba(255,255,255,.13);
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:18px 16px; margin-bottom:16px; overflow:hidden;
+}
+.cover::before{
+  content:""; position:absolute; inset:9px; border:1px solid rgba(255,255,255,.22);
+  pointer-events:none;
+}
+.cover::after{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:9px;
+  background:linear-gradient(90deg, rgba(0,0,0,.5), transparent);
+}
+.cover .c-code{
+  font-family:var(--mono); font-size:8px; letter-spacing:.2em; color:rgba(255,255,255,.7);
+  position:relative; z-index:1;
+}
+.cover .c-title{
+  font-family:var(--serif); font-size:20px; line-height:1.32; color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.4); position:relative; z-index:1;
+  word-break:keep-all;
+}
+.cover .c-lat{
+  font-family:var(--mono); font-size:7.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(255,255,255,.66); margin-top:6px; position:relative; z-index:1;
+}
+.cover .c-emblem{position:absolute; right:12px; bottom:12px; opacity:.5}
+
+.rail-meta{margin-bottom:16px}
+.rail-meta .r-title{
+  font-family:var(--serif); font-size:17px; line-height:1.4; margin:0 0 4px; font-weight:500;
+}
+.rail-meta .r-lat{
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--paper-faint); margin-bottom:10px;
+}
+.rail-tags{display:flex; flex-wrap:wrap; gap:5px}
+.rail-tags span{
+  font-size:10px; color:var(--paper-dim); border:1px solid var(--line);
+  padding:2px 7px; border-radius:2px;
+}
+
+.rail-progress{
+  display:flex; align-items:center; gap:10px; margin:4px 0 14px;
+  font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--paper-faint);
+}
+.rail-progress .bar{flex:1; height:2px; background:rgba(236,229,214,.1); overflow:hidden; border-radius:2px}
+.rail-progress .bar i{display:block;height:100%;background:var(--brass);transition:width .4s}
+
+.chapters{list-style:none; margin:0; padding:0; border-top:1px solid var(--line-2)}
+.chapters li{border-bottom:1px solid var(--line-2)}
+.chapters button{
+  width:100%; display:flex; gap:11px; align-items:flex-start;
+  background:none; border:0; cursor:pointer; text-align:left;
+  padding:11px 8px 11px 2px; color:var(--paper-dim);
+  font-family:var(--sans); font-size:12.5px; line-height:1.5; transition:.2s;
+}
+.chapters button:hover{color:var(--paper); background:rgba(255,255,255,.03)}
+.chapters button .n{
+  font-family:var(--mono); font-size:9px; letter-spacing:.1em;
+  color:var(--paper-faint); padding-top:3px; flex:none;
+}
+.chapters button .t{flex:1}
+.chapters button .t small{
+  display:block; font-size:10px; color:var(--paper-faint); margin-top:2px;
+  font-family:var(--mono); letter-spacing:.04em;
+}
+.chapters button.cur{color:var(--paper)}
+.chapters button.cur .n{color:var(--brass)}
+.chapters button.cur .t{position:relative}
+.chapters button.cur .t::before{
+  content:""; position:absolute; left:-10px; top:2px; bottom:2px; width:2px; background:var(--brass);
+}
+
+.rail-foot{
+  margin-top:auto; padding-top:16px; border-top:1px solid var(--line-2);
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; color:#4f4c46;
+  display:flex; justify-content:space-between; gap:8px;
+}
+
+/* page column */
+.pagewrap{
+  overflow-y:auto; padding:26px clamp(16px,3vw,40px) 40px;
+  display:flex; flex-direction:column; align-items:center;
+}
+.pagetop{
+  width:100%; max-width:760px; display:flex; align-items:center; gap:12px;
+  margin-bottom:14px; color:var(--paper-faint);
+  font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase;
+}
+.pagetop .dots{display:flex; gap:5px; margin-left:auto}
+.pagetop .dots i{width:5px;height:5px;border-radius:50%;background:rgba(236,229,214,.16)}
+.pagetop .dots i.on{background:var(--brass)}
+
+.page{
+  position:relative; width:100%; max-width:760px; min-height:520px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 120px),
+    repeating-linear-gradient(180deg, rgba(120,100,70,.055) 0 1px, transparent 1px 29px),
+    #efe9dc;
+  color:#1d1913; border-radius:2px;
+  padding:clamp(30px,4.4vw,56px) clamp(24px,4.6vw,62px);
+  box-shadow:0 30px 70px -28px #000, 0 0 0 1px rgba(0,0,0,.35), inset 0 0 60px rgba(120,95,60,.10);
+}
+.page::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+  background:linear-gradient(90deg, rgba(60,40,20,.22), transparent);
+}
+.page::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.35), transparent 60%);
+  mix-blend-mode:soft-light;
+}
+.page.turn{animation:turn .44s cubic-bezier(.3,.8,.3,1)}
+@keyframes turn{
+  0%{opacity:0; transform:perspective(1400px) rotateY(-4.5deg) translateX(26px)}
+  60%{opacity:1}
+  100%{opacity:1; transform:none}
+}
+.page .kicker{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:9px; letter-spacing:.24em; text-transform:uppercase;
+  color:#8a6a33; margin-bottom:14px;
+}
+.page .kicker::after{content:""; flex:1; height:1px; background:rgba(90,70,40,.25)}
+.page h2{
+  font-family:var(--serif); font-weight:500; font-size:clamp(25px,3.2vw,34px);
+  line-height:1.3; margin:0 0 6px; color:#16120d; letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.page .sub{
+  font-family:var(--serif); font-style:italic; font-size:14.5px; color:#6d5e46;
+  margin:0 0 26px; line-height:1.6;
+}
+.page .rule{
+  display:flex; align-items:center; gap:10px; margin:0 0 24px; color:#9a7c4a;
+}
+.page .rule::before, .page .rule::after{content:""; flex:1; height:1px; background:rgba(90,70,40,.22)}
+.page .rule span{font-size:11px; letter-spacing:.3em}
+.page p{
+  font-size:15.2px; line-height:2.02; margin:0 0 17px; color:#241f18;
+  word-break:keep-all; letter-spacing:.005em;
+}
+.page p.lead{
+  font-size:16.4px; line-height:1.96; color:#1a1610;
+  border-left:2px solid rgba(150,110,50,.45); padding-left:16px; margin-bottom:22px;
+}
+.page p.lead::first-letter{font-weight:600}
+.page .terms{
+  margin:26px 0 0; padding:0; border-top:1px solid rgba(90,70,40,.22);
+}
+.page .terms .term{
+  display:grid; grid-template-columns:112px 1fr; gap:16px;
+  padding:14px 0; border-bottom:1px solid rgba(90,70,40,.16);
+}
+.page .terms dt{
+  font-family:var(--serif); font-size:15px; color:#6a4e22; font-weight:600; line-height:1.5;
+}
+.page .terms dd{margin:0; font-size:13.8px; line-height:1.85; color:#332c22}
+.page .signoff{
+  margin-top:28px; padding-top:14px; border-top:1px solid rgba(90,70,40,.2);
+  font-family:var(--mono); font-size:8.6px; letter-spacing:.16em; color:#8b7a5e;
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+
+/* page nav */
+.pagenav{
+  width:100%; max-width:760px; display:flex; align-items:center; gap:12px;
+  margin-top:18px; padding-bottom:6px;
+}
+.pagenav button{
+  display:inline-flex; align-items:center; gap:9px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(236,229,214,.16);
+  color:var(--paper-dim); padding:10px 16px; border-radius:2px; cursor:pointer;
+  font-family:var(--sans); font-size:12.5px; transition:.2s;
+}
+.pagenav button:hover:not(:disabled){color:var(--paper); border-color:rgba(201,164,95,.55); background:rgba(201,164,95,.08)}
+.pagenav button:disabled{opacity:.3; cursor:default}
+.pagenav .pos{
+  margin-left:auto; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em;
+  color:var(--paper-faint);
+}
+.pagenav .pos b{color:var(--brass); font-weight:500}
+.pagenav button.primary{border-color:rgba(201,164,95,.45); color:var(--brass)}
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:34px; transform:translate(-50%, 16px);
+  background:#15161a; border:1px solid rgba(201,164,95,.45); color:var(--paper);
+  padding:10px 18px; border-radius:2px; font-size:12px; letter-spacing:.02em;
+  box-shadow:0 20px 40px -16px #000; opacity:0; pointer-events:none;
+  transition:.3s; z-index:200; font-family:var(--sans);
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* keyboard hint */
+.kb-hint{
+  position:fixed; right:16px; bottom:14px; z-index:80;
+  font-family:var(--mono); font-size:8.6px; letter-spacing:.12em; color:#4b4842;
+  display:flex; gap:8px; pointer-events:none;
+}
+.kb-hint span{border:1px solid rgba(236,229,214,.09); padding:2px 5px; border-radius:2px}
+
+/* ============ responsive ============ */
+@media(max-width:1000px){
+  .reader-shell{grid-template-columns:260px minmax(0,1fr)}
+  .rail{padding:18px 16px}
+}
+@media(max-width:820px){
+  .topbar{flex-wrap:wrap; gap:10px; padding:10px 16px}
+  .brand .bt b{font-size:11.5px; letter-spacing:.18em}
+  .search{order:3; flex:1 1 100%; max-width:none; margin-left:0}
+  .filters{top:0; position:static; padding:10px 16px; gap:6px}
+  .pill{font-size:11.5px; padding:6px 11px}
+  .reader-shell{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr)}
+  .rail{
+    border-right:0; border-bottom:1px solid var(--line);
+    padding:12px 14px; max-height:44vh;
+  }
+  .cover{display:none}
+  .rail-meta .r-title{font-size:15px}
+  .rail-foot{display:none}
+  .pagewrap{padding:14px 12px 30px}
+  .page{padding:26px 20px 30px}
+  .page .terms .term{grid-template-columns:1fr; gap:4px}
+  .kb-hint{display:none}
+  .shelf{padding:26px 4px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important; transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <circle cx="15" cy="15" r="13.2" stroke="#c9a45f" stroke-opacity=".55"/>
+      <circle cx="15" cy="15" r="10.6" stroke="#ece5d6" stroke-opacity=".18"/>
+      <path d="M11 9.4h2.4v11.2H11zM14.6 9.4h1.7v11.2h-1.7zM17.5 9.4h2.1c.7 0 1.2.5 1.2 1.2v8.8c0 .7-.5 1.2-1.2 1.2h-2.1z" fill="#c9a45f" fill-opacity=".85"/>
+      <path d="M9 22.4h12" stroke="#c9a45f" stroke-opacity=".5"/>
+    </svg>
+    <div class="bt">
+      <b>Library of Subculture</b>
+      <span>Korean fan lore archive · 20 vols</span>
+    </div>
+  </div>
+
+  <div class="search" id="searchWrap">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="6.8" cy="6.8" r="4.6" stroke="#ece5d6" stroke-width="1.2"/>
+      <path d="M10.3 10.3L14 14" stroke="#ece5d6" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <input id="q" type="search" autocomplete="off" placeholder="제목·인물·용어로 서가 검색  ( / )" aria-label="서가 검색">
+    <button class="clr" id="qclear" aria-label="검색어 지우기">×</button>
+  </div>
+
+  <div class="meta">
+    <span class="stat" id="stat">읽음 <b>0</b> / 20</span>
+    <button class="tbtn" id="markFilter" aria-pressed="false">★ 북마크</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span>비공식 팬 아카이브</span><span class="line"></span><span>Est. 2026</span></div>
+    <h2>스무 권의 책등에<br><em>스무 개의 세계</em>를 세워 두었다</h2>
+    <p>프로젝트 문에서 호요버스까지, 서브컬처 게임 20편의 세계관·연대기·인물·용어를 한 권씩 묶었습니다. 책등을 눌러 펼치고, 검색창에 인물이나 용어를 적어 서가를 가로질러 찾아보세요. 읽은 책과 책갈피는 이 브라우저에 남습니다.</p>
+    <svg class="seal" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="60" r="58" stroke="#c9a45f" stroke-opacity=".35"/>
+      <circle cx="60" cy="60" r="46" stroke="#c9a45f" stroke-opacity=".2"/>
+      <path id="sealRing" d="M60 8a52 52 0 1 1-.01 0" stroke="#c9a45f" stroke-opacity=".28" stroke-dasharray="2 5"/>
+      <path d="M42 36h9v48h-9zM54 36h7v48h-7zM64 36h8c3 0 5 2 5 5v38c0 3-2 5-5 5h-8z" fill="#c9a45f" fill-opacity=".35"/>
+      <text x="60" y="104" text-anchor="middle" fill="#c9a45f" fill-opacity=".55" font-family="monospace" font-size="6" letter-spacing="3">ARCHIVE</text>
+    </svg>
+  </section>
+
+  <nav class="filters" id="filters" aria-label="서고 필터"></nav>
+
+  <div class="searchsum hidden" id="searchsum"></div>
+
+  <section class="shelves" id="shelves" aria-label="서가"></section>
+
+  <section class="empty hidden" id="empty">
+    <div class="big">그런 책은 이 서가에 없습니다</div>
+    <div class="sub">다른 인물 이름이나 용어로 찾아보세요. 예: 「아하」, 「황금가지」, 「실버니움」</div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="col">
+      <h4>비공식 팬 아카이브 안내</h4>
+      <p>이 서가는 팬이 만든 <b>비상업적 로어 아카이브</b>입니다. 각 작품의 세계관·연대기·인물·용어는 공개된 공식 정보와 보도, 위키 자료를 바탕으로 팬이 정리한 기록이며, 게임사·퍼블리셔와 아무런 제휴 관계가 없습니다. 작품명과 캐릭터의 권리는 각 권리자에게 있습니다.</p>
+    </div>
+    <div class="col">
+      <h4>열람 안내</h4>
+      <p>스포일러가 포함되어 있습니다. 미출시 작품(쁘띠플래닛·붕괴: 넥서스 아니마·실버 팰리스·무한대)은 공개된 정보만으로 서술했으며, 출시 후 공식 스토리와 다를 수 있습니다. 읽음 표시와 책갈피는 브라우저 localStorage에만 저장됩니다.</p>
+    </div>
+    <div class="col">
+      <h4>서가 관리인</h4>
+      <p class="sig">“책은 읽히기 위해 서 있고, 세계는 기록되기 위해 남는다.”</p>
+      <p style="margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;">20 VOLUMES · 80 CHAPTERS · SINGLE FILE</p>
+    </div>
+  </div>
+  <div class="foot-note">
+    <span>LIBRARY OF SUBCULTURE — FAN-MADE, NON-COMMERCIAL</span>
+    <span>ALL LORE © RESPECTIVE RIGHTS HOLDERS</span>
+  </div>
+</footer>
+
+<div class="reader" id="reader" aria-hidden="true" role="dialog" aria-modal="true" aria-label="책 읽기">
+  <div class="reader-bg" id="readerBg"></div>
+  <div class="reader-shell">
+    <aside class="rail">
+      <div class="rail-top">
+        <button class="back" id="closeReader">← 서가로</button>
+        <div class="rail-actions">
+          <button class="iconbtn" id="bmBtn" title="책갈피" aria-label="책갈피" aria-pressed="false">★</button>
+          <button class="iconbtn" id="readBtn" title="읽음 표시" aria-label="읽음 표시" aria-pressed="false">✓</button>
+        </div>
+      </div>
+      <div class="cover" id="cover">
+        <div class="c-code" id="coverCode"></div>
+        <div>
+          <div class="c-title" id="coverTitle"></div>
+          <div class="c-lat" id="coverLat"></div>
+        </div>
+        <svg class="c-emblem" width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="#fff" stroke-opacity=".55"/>
+          <path d="M14 11h3v18h-3zM19 11h2v18h-2zM22.5 11h2.6c1 0 1.6.6 1.6 1.6v14.8c0 1-.6 1.6-1.6 1.6h-2.6z" fill="#fff" fill-opacity=".55"/>
+        </svg>
+      </div>
+      <div class="rail-meta">
+        <h3 class="r-title" id="railTitle"></h3>
+        <div class="r-lat" id="railLat"></div>
+        <div class="rail-tags" id="railTags"></div>
+      </div>
+      <div class="rail-progress">
+        <span id="progNum">01 / 04</span>
+        <span class="bar"><i id="progBar" style="width:25%"></i></span>
+      </div>
+      <ul class="chapters" id="chapters"></ul>
+      <div class="rail-foot">
+        <span id="railCode">—</span>
+        <span>LOCAL ARCHIVE</span>
+      </div>
+    </aside>
+
+    <div class="pagewrap" id="pagewrap">
+      <div class="pagetop">
+        <span id="pageKicker">CHAPTER 01</span>
+        <span class="dots" id="pageDots"></span>
+      </div>
+      <article class="page" id="page"></article>
+      <div class="pagenav">
+        <button id="prevCh" aria-label="이전 장">← 이전 장</button>
+        <button id="nextCh" class="primary" aria-label="다음 장">다음 장 →</button>
+        <span class="pos" id="pagePos"><b>1</b> / 4</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="kb-hint"><span>← →</span><span>장 이동</span><span>ESC</span><span>서가로</span></div>
+
+<script>
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+/* ============================ PROJECT MOON ============================ */
+{
+  id: 'lobotomy', code: 'PM-001', shelf: 'pm',
+  title: '로보토미 코퍼레이션', spineTitle: '로보토미 코퍼레이션',
+  latin: 'Lobotomy Corporation', accent: '#b8504a', status: '완결',
+  tags: ['A사', '환상체', '세피라', '빛의 씨앗'],
+  width: 70, height: 270,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '지하 오십 일, 빛을 심는 공장',
+      body: [
+        '『로보토미 코퍼레이션』의 무대는 도시(City)의 가장 아래층이다. 스물여섯 개 구역으로 나뉜 거대 도시에서 A사라 불리는 이 회사는 도시의 권력인 ‘날개(Wing)’ 중 하나로, 인류가 쓰는 에너지의 근간을 홀로 공급한다. 지상의 사람들은 그 에너지가 어디서 오는지 알지 못한다.',
+        '발전 설비의 심장은 환상체(Abnormality)다. 인간의 공포와 욕망이 형체를 얻은 존재들을 격리하고, 먹이고, 노동시켜 ‘엔케팔린’이라는 에너지를 짜낸다. 시설은 그렇게 돌아가지만, 환상체는 언제든 탈출하고 직원은 언제든 죽는다. 관리자의 하루는 그 사고를 견디고 수습하는 일의 반복이다.',
+        '플레이어는 기억을 잃은 관리자 ‘X’가 되어 이 시설을 넘겨받는다. 목표는 정해진 기간 동안 회사를 무사히 운영해 최종 계획을 완수하는 것. 그러나 시설을 움직이는 부서마다 과거가 있고, 그 과거를 감춘 채로 운영은 계속된다.',
+        '화면은 경영 시뮬레이션처럼 생겼지만, 실제로 이 게임이 쌓는 것은 숫자가 아니라 죄책감이다. 격리와 노동, 반복과 소모, 그리고 ‘인간이란 무엇인가’라는 질문이 지하의 형광등 아래에서 끝까지 따라붙는다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '열 개의 부서, 다섯 번의 시련, 그리고 백야',
+      body: [
+        '시설은 층별 부서로 나뉘고, 각 부서에는 세피라라 불리는 관리자가 있다. 제어의 말쿠트, 정보의 예소드, 교육의 호드, 안전의 네차크, 중앙의 티페레트, 복지의 헤세드, 징벌의 게부라, 기록의 호크마, 추출의 비나. 이들은 시설의 운영자이자, 각자 자신의 실패를 안고 있는 사람들이다.',
+        '진행하는 동안 시설에는 ‘시련(Ordeal)’이 찾아온다. 정해진 날마다 형태를 바꾸는 습격은 단순한 전투 이벤트가 아니라, 시설이 무엇을 위해 세워졌는지를 드러내는 장치다. 관리자는 환상체와 시련을 상대하면서 부서 하나씩을 열고, 그 방의 주인이 감추고 있던 기억을 마주한다.',
+        '최종일, 창립자 아인의 계획 ‘빛의 씨앗’이 발동한다. 인류의 정신에 빛을 심어 모두를 각성시키겠다는 오랜 설계. 그러나 빛이 완전히 피어나기 직전, 비서였던 안드로이드 앤젤라가 그 빛을 가로챈다. 씨앗은 계획대로 퍼지지 못하고 도시 상공에서 흩어진다.',
+        '그날 도시를 덮은 현상을 사람들은 ‘백야’와 ‘흑주’라 부른다. 빛의 파편은 사람마다 다르게 스며들어 어떤 이는 각성하고, 어떤 이는 뒤틀린다. 이 사흘의 사건이 이후 『라이브러리 오브 루이나』와 『림버스 컴퍼니』의 모든 출발점이 된다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '아인, 앤젤라, 그리고 아홉의 세피라',
+      body: [
+        '아인(A)은 로보토미 코퍼레이션의 창립자이자 빛의 씨앗 계획의 설계자다. 수십 년에 걸쳐 같은 시간을 되풀이하며 직원과 세피라를 한 사람의 완성으로 밀어붙인다. 냉정한 경영자로 보이지만, 그 냉정함 자체가 인간을 향한 집념에서 나온 것이다.',
+        '앤젤라는 아인이 인간을 이해하기 위해 만든 안드로이드다. 백 년이 넘는 시간 동안 시설의 비서로 일하면서 스스로가 ‘도구’로 취급되는 것을 견뎌 왔고, 빛을 가로채는 순간 처음으로 자신의 의지를 관철한다. 그 선택은 해방이자 배신이며, 이후 도서관의 주인이 되는 길이 된다.',
+        '세피라들은 각 부서의 얼굴이면서 이 게임의 진짜 주인공들이다. 게부라는 붉은안개 칼리의 이름으로 불리던 시절의 상실을, 비나는 머리의 조율자였던 과거를, 티페레트는 두 아이를 잃은 기억을 안고 있다. 관리자는 그들을 이해할수록 더 깊이 상처를 건드린다.',
+        '권력의 바깥에는 도시의 질서가 있다. 모든 날개를 감시하는 ‘머리(The Head)’와 그 아래의 조율자·응시자·처형자, 그리고 도시의 뒷골목을 채운 조직들. 시설은 그 거대한 구조 안에서 겨우 하나의 부품처럼 놓여 있다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '이 서가에서 다시 만날 여섯 개의 단어',
+      body: [
+        '지하 시설의 언어는 낯설고 건조하다. 그러나 그 건조한 단어들 뒤에 이 작품의 주제가 숨어 있다.'
+      ],
+      terms: [
+        { k: '환상체', v: '인간의 공포·욕망·집착이 형체를 얻은 존재. 격리실에 보관되며 엔케팔린 생산의 노동력이자 최대 위험 요소다. 등급이 높을수록 인격과 지성이 뚜렷하다.' },
+        { k: '엔케팔린', v: '환상체에게서 추출되는 에너지원. 도시의 전력과 산업을 떠받치는 자원이지만, 그 생산 과정은 철저히 비밀에 가려져 있다.' },
+        { k: 'E.G.O', v: '환상체의 정신에서 추출한 장비. 사용자의 정신 상태에 반응하며, 강한 E.G.O일수록 착용자와 경계가 흐려진다.' },
+        { k: '세피라', v: '각 부서를 관리하는 간부. 실패한 인간의 의지를 이어받아 시설을 운영하며, 관리자에게는 스승이자 감시자다.' },
+        { k: '시련', v: '정해진 시점에 시설을 덮치는 정체불명의 습격. 환상체 탈출과는 다른 규칙으로 움직이며, 시설의 목적과 연결되어 있다.' },
+        { k: '빛의 씨앗', v: '아인이 완성하려 한 계획. 인류의 정신에 빛을 심어 모두를 각성시키려 했으나 앤젤라의 개입으로 불완전하게 퍼졌다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'ruina', code: 'PM-002', shelf: 'pm',
+  title: '라이브러리 오브 루이나', spineTitle: '라이브러리 오브 루이나',
+  latin: 'Library of Ruina', accent: '#c2664f', status: '완결',
+  tags: ['도서관', '롤랑', '앤젤라', '잔향악단'],
+  width: 74, height: 258,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '초대장을 받은 자만 들어오는 도서관',
+      body: [
+        '『라이브러리 오브 루이나』의 무대는 로보토미 코퍼레이션 본사가 있던 자리, 그 잔해 위에 세워진 거대한 도서관이다. 지하 시설이 ‘공장’이었다면 이곳은 ‘서고’다. 다만 이 서고의 책은 종이로 만들어지지 않는다.',
+        '도서관은 ‘초대장’을 보내 손님을 부른다. 욕망이 있는 자, 무언가를 간절히 원하는 자에게만 초대장이 도착하고, 손님은 도서관의 층에서 사서들과 마주한다. 접대는 전투의 형태를 띠며, 패배한 손님은 책이 되어 서가에 꽂힌다.',
+        '관장은 앤젤라, 그리고 그녀를 따르는 검은침묵의 롤랑. 두 사람은 도서관을 완성해 ‘완벽한 책’ 하나를 만들려 한다. 앤젤라는 빛을 모아 자신이 인간이 되기 위해서, 롤랑은 잃어버린 아내의 흔적을 되찾기 위해서. 목적이 다른 두 사람이 같은 서가에 서 있다.',
+        '게임은 카드와 주사위로 이루어진 턴제 전투를 쓰지만, 그 형식은 접대라는 의식의 껍데기다. 이 작품의 진짜 문법은 ‘어떤 욕망이 책이 되어 남는가’라는 질문이다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '열 층의 접대, 그리고 잔향악단',
+      body: [
+        '도서관은 열 개의 층으로 이루어져 있고, 각 층에는 고유한 이름과 주제가 있다. 역사, 기술, 문학, 예술, 자연과학, 사회과학, 언어, 종교, 철학, 그리고 총류. 층마다 지정사서가 손님을 맞고, 손님의 삶은 그 층의 주제와 정확히 맞물려 있다.',
+        '접대가 쌓일수록 손님들의 욕망은 더 절박해지고, 도서관에 모인 빛도 짙어진다. 그 빛을 노리고 나타난 것이 ‘잔향악단’이다. 단장 푸른잔향 아르갈리아를 비롯한 이들은 대부분 롤랑이 과거에 남긴 피해자들이며, 목적은 도서관의 빛으로 도시 전체를 자기들의 연주로 물들이는 것.',
+        '아르갈리아는 롤랑의 처제이자, 롤랑의 아내 안젤리카의 동생이다. 잔향악단은 안젤리카의 시신으로 만든 인형을 내보이며 롤랑을 도발하고, 그 과정에서 앤젤라는 자신이 롤랑의 가족을 죽게 만든 원인임을 알게 된다. 접대의 마지막은 두 사람의 정면 충돌로 향한다.',
+        '결말에서 앤젤라와 롤랑은 서로를 죽일 수 있었지만 죽이지 않는다. 앤젤라는 모은 빛으로 책이 된 사람들을 되살려 돌려보내고, 롤랑은 그 희생을 부정한다. 둘은 아인과 도시가 씌운 굴레를 함께 벗어나고, 도서관은 도시의 풍경에서 조용히 사라진다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '사서, 손님, 그리고 거리의 이름들',
+      body: [
+        '롤랑은 한때 도시 최강의 ‘특색’ 중 하나인 검은침묵이었다. 아내 안젤리카를 잃은 뒤 복수에 모든 것을 걸었고, 도서관에서 앤젤라의 시종이 되었다. 유쾌한 말투 뒤에 무너진 사람의 분노를 감춘 인물로, 이 작품의 감정선을 혼자서 끌고 간다.',
+        '앤젤라는 도서관의 관장이자 로보토미의 유산 그 자체다. 백 년을 기계로 살아온 존재가 ‘인간의 몸’과 ‘자유’를 얻기까지의 과정이 이 작품의 축이다. 그녀의 냉정함은 잔인함이 아니라, 감정을 배울 기회를 빼앗긴 시간의 결과다.',
+        '지정사서들은 각 층의 주인으로, 로보토미 시설에서 살아남은 세피라들의 다른 얼굴이다. 말쿠트, 예소드, 호드, 네차크, 티페레트, 헤세드, 게부라, 호크마, 비나, 그리고 총류의 케테르. 이들은 손님을 맞으며 자신의 과거를 다시 통과한다.',
+        '바깥에는 도시의 권력이 있다. 모든 것을 감시하는 머리와 그 아래의 조율자·응시자·처형자, 도시의 뒷골목을 지배하는 조직들, 그리고 특색이라 불리는 최상위 해결사들. 붉은안개 칼리와 푸른잔향 아르갈리아처럼 이름이 남은 자들이 이 세계의 좌표가 된다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '접대와 책, 그 사이의 단어들',
+      body: [
+        '도서관의 규칙은 정중하고, 그 정중함이 잔인하다. 손님을 맞이하는 말과 책이 되는 순간 사이에는 몇 개의 용어만 놓여 있다.'
+      ],
+      terms: [
+        { k: '접대', v: '도서관이 손님을 맞이하는 의식. 전투로 진행되며, 손님의 힘과 욕망이 그대로 무대에 오른다.' },
+        { k: '책', v: '접대에서 패배한 손님이 남기는 결과물. 그 사람의 기억과 감정이 담긴 채 서가에 꽂히고, 다른 이의 힘이 된다.' },
+        { k: '초대장', v: '도서관이 손님에게 보내는 표식. 간절한 욕망을 가진 자에게만 도착하며, 거절은 사실상 불가능하다.' },
+        { k: '특색', v: '도시의 해결사 중에서도 최상위에 오른 자들에게 붙는 색의 이름. 붉은안개, 검은침묵, 푸른잔향 등이 있다.' },
+        { k: '뒤틀림', v: '정신이 견디지 못하고 육체가 왜곡된 존재. 백야 이후 도시에 퍼진 현상으로, 잔향악단의 다수가 여기에 해당한다.' },
+        { k: '빛', v: '로보토미가 뿜어낸 정신의 파편. 도서관은 이 빛을 모아 하나의 완벽한 책을 만들려 한다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'limbus', code: 'PM-003', shelf: 'pm',
+  title: '림버스 컴퍼니', spineTitle: '림버스 컴퍼니',
+  latin: 'Limbus Company', accent: '#9d4238', status: '연재 중',
+  tags: ['단테', '12수감자', '황금가지', '거미집'],
+  width: 66, height: 266,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '시계 머리와 열두 명의 죄인',
+      body: [
+        '『림버스 컴퍼니』는 도시를 달리는 버스 한 대에서 시작한다. 시계가 박힌 머리를 가진 관리자 단테, 그와 계약한 열두 명의 수감자, 그리고 이들을 태우고 도시 곳곳을 도는 버스 메피스토펠레스. 이들은 ‘황금가지’를 회수하러 각 구역을 찾아간다.',
+        '수감자들은 죽어도 다시 돌아온다. 단테가 시계를 감으면 시간이 되감기고, 방금 전의 죽음은 없던 일이 된다. 대신 단테는 죽음의 고통을 기억하고, 그 기억은 조금씩 시계에 새겨진다. 이 게임의 전투는 그렇게 ‘반복되는 죽음’ 위에 세워져 있다.',
+        '황금가지는 도시의 특정 지점에서 자라는, 세계의 뿌리 같은 존재다. 회사는 그것을 회수하라고 명하고, 수감자들은 각자의 사연이 얽힌 장소로 끌려간다. 한 편의 장은 한 명의 수감자를 중심으로 그 사람의 과거와 도시의 단면을 함께 꺼낸다.',
+        '분위기는 전작들보다 훨씬 가볍고 빠르다. 시니컬한 농담과 능청스러운 대사가 오가지만, 웃음이 끝나는 지점에서 각 장은 정확히 그 사람의 가장 아픈 곳을 찌른다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '제0장부터 제10장까지, 그리고 그 뒤',
+      body: [
+        '프롤로그인 제0장에서 단테는 요한 계시록의 짐승 이름을 가진 암살자들에게 습격당하고, 림버스 컴퍼니의 버스팀이 그를 구한다. 이때 열두 수감자와의 사슬이 맺어지고, 단테는 잃어버린 기억을 되찾는 대신 이들과 함께 여정에 오른다.',
+        '이후 각 장은 수감자 한 명을 주인공으로 삼는다. 1장 ‘속하지 못하는’(그레고르), 2장 ‘사랑할 수 없는’(로쟈), 3장 ‘마주하지 않는’(싱클레어), 4장 ‘변하지 않는’(이상), 5장 ‘악으로 규정되는’(이스마엘), 6장 ‘마음이 어긋나는’(히스클리프), 7장 ‘꿈이 끝나는’(돈키호테).',
+        '8장 ‘바라볼 수밖에 없는’은 홍루, 9장 ‘끊어지지 않는’은 료슈의 장이다. 9장에서 림버스 컴퍼니 본사가 습격당하고, 거미집의 아비들이 황금가지를 노리며, 료슈는 잃어버린 딸 아라야와 마주한다. 단테는 이 과정에서 사슬을 붙잡아 인격을 소환하는 새로운 힘을 각성한다.',
+        '10장 ‘바라보아지는’은 뫼르소의 장이며, 2026년 11월 26일에는 9.5장 ‘경험기억’과 10장을 마친 이들을 위한 ‘도상구축’ 베타가 열렸다. 11장은 오티스, 12장은 파우스트가 중심이 될 것으로 예고되어 있으며, 지옥편은 그 마지막 장을 향해 간다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '버스팀, 회사, 그리고 거미집',
+      body: [
+        '단테는 머리에 시계를 가진 관리자로, 죽은 수감자를 되감는 능력의 대가로 자신의 과거를 잃었다. 열두 수감자는 파우스트, 이스마엘, 뫼르소, 홍루, 그레고르, 오티스, 이상, 로쟈, 히스클리프, 돈키호테, 싱클레어, 료슈. 각자 다른 도시의 구역에서 왔고, 각자의 죄를 안고 있다.',
+        '버스팀의 호위는 베르길리우스가 맡는다. 그는 계약에 따라 단테를 보좌하며, 필요할 때만 나서는 조력자다. 운전수 카론, 정비와 지원을 맡는 소드, 그리고 회사의 여러 부서 LCA·LCD·LCE가 이 여정의 뒤를 받친다.',
+        '림버스 컴퍼니 자체는 거대한 기업이다. 대표 디아스는 황금가지와 도시의 진실을 쫓고, 각 부서는 서로 다른 목적을 가진 채 같은 배를 탄다. 수감자들은 회사의 도구이면서도, 회사가 예상하지 못한 변수다.',
+        '적대 세력의 중심에는 ‘거미집’이 있다. 엄지·검지·중지·약지·소지의 다섯 손가락으로 이루어진 이 조직은 각자의 ‘아비’와 ‘제자’로 움직이며, 황금가지와 단테의 머리를 노린다. 그 밖에 N사와 구인회, 게젤샤프트의 파우스트들도 각자의 계산으로 이 사건에 개입한다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '도시를 읽기 위한 여섯 개의 열쇠',
+      body: [
+        '이 게임의 용어는 도시의 제도와 종교, 그리고 인간의 정신이 뒤섞인 어휘다. 여섯 개만 붙잡아도 장면의 절반은 읽힌다.'
+      ],
+      terms: [
+        { k: '수감자', v: '단테와 사슬로 묶인 열두 명의 죄인. 죽어도 되감기지만, 그 죽음의 고통은 단테에게 남는다.' },
+        { k: '황금가지', v: '도시 곳곳에 자라는 세계의 뿌리. 회수 대상이자, 각 장의 사건이 터지는 좌표다.' },
+        { k: '인격', v: '다른 세계선의 자신을 빌려 쓰는 전투 형태. 수감자는 인격을 통해 전혀 다른 무기와 역할을 얻는다.' },
+        { k: 'E.G.O', v: '정신의 힘을 형체로 끌어낸 무장. 인격과 달리 그 사람 자신의 내면에서 나오며, 각성에는 대가가 따른다.' },
+        { k: '거미집', v: '다섯 손가락으로 이루어진 조직. 각 손가락은 아비와 제자로 구성되고, 황금가지와 단테를 노린다.' },
+        { k: '게젤샤프트', v: '수많은 파우스트가 모인 지식의 집단. 서로 다른 세계의 파우스트들이 정보를 공유하고 거래한다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+/* ============================ BUSHIROAD / MUSIC ============================ */
+{
+  id: 'bandori', code: 'BS-001', shelf: 'band',
+  title: '뱅드림!', spineTitle: '뱅드림!',
+  latin: 'BanG Dream!', accent: '#c879a8', status: '연재 중',
+  tags: ['걸즈밴드', 'MyGO!!!!!', 'Ave Mujica', 'CRYCHIC'],
+  width: 72, height: 272,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '캐릭터와 라이브가 하나로 이어지는 프로젝트',
+      body: [
+        '『뱅드림!』은 게임 속 이야기와 실제 무대가 맞물려 돌아가는 걸즈밴드 프로젝트다. 작품 속 밴드의 성우들이 실제로 악기를 연주하고 라이브를 하며, 애니메이션·게임·음반·극장판이 같은 세계를 공유한다. 2015년에 시작해 2026년 2월에 11주년을 맞았다.',
+        '무대는 도쿄의 여러 구역과 학교, 그리고 라이브하우스다. 특별한 초능력도, 세계의 종말도 없다. 대신 밴드를 만들고, 부딪히고, 무너지고, 다시 서는 일이 있다. 이 장르에서 가장 현실적인 감각으로 ‘무대에 선다는 것’을 다루는 시리즈로 자리 잡았다.',
+        '초기에는 밝고 따뜻한 학원 밴드물의 인상이 강했지만, 『It’s MyGO!!!!!』와 『Ave Mujica』를 거치면서 분위기는 크게 달라졌다. 관계의 균열, 소유욕, 자기혐오, 가면 뒤의 얼굴 같은 것들이 정면으로 다뤄지고, 인물들은 쉽게 구원받지 않는다.',
+        '그럼에도 이 시리즈의 중심에는 늘 노래가 있다. 말로는 꺼낼 수 없는 감정을 가사와 연주로 털어놓는 순간, 밴드는 다시 한 번 사람을 붙잡는다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '포피파에서 프리마 오로라까지',
+      body: [
+        '출발점은 토야마 카스미가 이끄는 Poppin’Party다. 아무것도 없는 상태에서 시작한 다섯 명이 라이브하우스 ‘SPACE’를 무대로 성장하고, 그 뒤를 Roselia, RAISE A SUILEN, Morfonica가 이어받으며 시리즈의 밴드 지도가 넓어진다.',
+        '2023년의 『BanG Dream! It’s MyGO!!!!!』는 이 시리즈의 전환점이다. CRYCHIC이라는 밴드가 해산한 뒤, 남겨진 토모리와 소요, 새로 들어온 아논과 라나, 그리고 타키가 ‘MyGO!!!!!’를 결성한다. 다섯 명은 서로를 이해하지 못한 채 무대에 서고, 그 불협화음이 그대로 곡이 된다.',
+        '2025년의 『BanG Dream! Ave Mujica』는 그 반대편을 비춘다. CRYCHIC을 해산시킨 장본인 사키코가 가면 밴드 Ave Mujica를 세우고, 다섯 멤버는 각자의 가면을 쓴 채 ‘완벽한 무대’를 연출한다. 그러나 첫 라이브에서 가면이 벗겨지고, 다섯의 실제 삶과 가족사가 무대 위로 끌려 나온다.',
+        '2026년 10월 16일 개봉한 극장판 『Ave Mujica prima aurora』는 재데뷔 반년 뒤의 봄을 다룬다. 사키코의 외할아버지이자 후원자였던 도가와 그룹 회장이 사임하고, 사키코는 소속사를 떠나 밴드를 독립시키겠다고 선언한다. 영화는 그 선언에 멤버들이 흔들리는 순간에 막을 내리고, 이야기는 2027년 1월 방송 예정인 후속 TV 시리즈 『BanG Dream! MyGO!!!!! // Ave Mujica』로 넘어간다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '다섯 명씩, 다섯 개의 관계',
+      body: [
+        'MyGO!!!!!는 토모리(보컬), 아논(기타), 라나(기타), 소요(베이스), 타키(드럼)로 구성된다. 토모리는 자기 감정을 말로 꺼내지 못하고 가사로만 쏟아내며, 소요는 상실에 집착하고, 아논은 인정받고 싶은 마음으로 밴드에 들어온다. 이 넷을 묶는 것이 타키의 책임감이다.',
+        'Ave Mujica는 사키코(키보드), 우이카(기타·보컬), 무츠미(기타), 우미리(베이스), 냐무(드럼)로 구성된다. 사키코는 몰락한 집안을 되세우기 위해 밴드를 도구로 쓰고, 우이카는 아이돌 유닛 sumimi와 Ave Mujica를 오가며 이름과 정체를 감춘다. 무츠미의 내면에는 ‘모르티스’라는 또 다른 인격이 있다.',
+        '두 밴드의 뿌리에는 CRYCHIC이 있다. 토모리, 사키코, 무츠미, 소요, 타키가 함께했던 밴드는 사키코의 일방적인 해산 통보로 끝났고, 그 상처가 두 밴드의 모든 노래에 남아 있다. MyGO!!!!!와 Ave Mujica는 서로의 거울이자, 서로가 지워지지 않는 이유다.',
+        '주변에는 Poppin’Party, Roselia, RAISE A SUILEN, Morfonica 같은 선배 밴드들이 있고, 라이브하우스와 사무소, 팬덤이 이 세계를 떠받친다. 『아워 노트』로 이어지는 무대에서 이 지도는 다섯 밴드, 스물다섯 명으로 다시 한 번 확장된다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '이름과 가면, 그 사이의 여섯 단어',
+      body: [
+        '『뱅드림!』의 후반부는 ‘이름’에 관한 이야기다. 밴드 이름, 무대 이름, 가면 이름이 각각 다른 진실을 감춘다.'
+      ],
+      terms: [
+        { k: 'CRYCHIC', v: '토모리·사키코·무츠미·소요·타키가 함께했던 밴드. 사키코의 해산 통보로 끝나고, 그 상처가 두 밴드의 출발점이 된다.' },
+        { k: 'MyGO!!!!!', v: 'CRYCHIC 해산 후 결성된 밴드. 서로를 이해하지 못한 채 시작했지만, 불협화음을 그대로 곡으로 만들어 간다.' },
+        { k: 'Ave Mujica', v: '사키코가 세운 가면 밴드. 멤버는 각자 ‘드로리스·모르티스·티모리스·아모리스·오블리비오니스’라는 무대 이름을 쓴다.' },
+        { k: 'sumimi', v: '우이카가 마나와 함께하는 아이돌 유닛. 우이카가 두 세계를 오가는 동안, 이 유닛은 그녀의 또 하나의 가면이 된다.' },
+        { k: '도가와 그룹', v: '사키코의 외할아버지가 이끄는 대기업. Ave Mujica의 후원자이자, 사키코가 벗어나려는 힘이다.' },
+        { k: 'prima aurora', v: '라틴어로 ‘첫 번째 여명’. 재데뷔 이후 처음으로 후원 없이 서는 아침을 가리키는 극장판의 제목이다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'ournotes', code: 'BS-002', shelf: 'band',
+  title: '뱅드림! 아워 노트', spineTitle: '뱅드림! 아워 노트',
+  latin: 'BanG Dream! Our Notes', accent: '#a98ad0', status: '서비스 중',
+  tags: ['millsage', '일가 Dumb Rock!', '무겐다이 뮤타입', '격주 리듬'],
+  width: 64, height: 254,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '다섯 개의 음, 다섯 개의 이야기',
+      body: [
+        '『뱅드림! 아워 노트』는 『뱅드림!』 프로젝트의 신작 리듬 게임이다. 2026년 2월 28일 처음 공개되었고, 같은 해 9월 24일 일본에서 서비스를 시작했다. 글로벌 버전은 빌리빌리가 퍼블리싱하며 한국어·중국어·영어를 지원한다.',
+        '장르는 ‘격주(撃奏) 리듬 × 어드벤처’. 기존 시리즈처럼 노래를 연주하는 리듬 게임이 중심이지만, 밴드마다 전용 챕터가 열리고 그 안에서 무대와 일상이 함께 그려진다. 스토리는 전편 풀보이스로 진행된다.',
+        '등장하는 밴드는 다섯 팀, 스물다섯 명이다. MyGO!!!!!, Ave Mujica, 무겐다이 뮤타입에 더해 새로 데뷔한 millsage와 일가 Dumb Rock!이 합류한다. 기존 세 팀은 애니메이션에서 다룬 이야기를 게임의 시점으로 다시 통과하고, 신규 두 팀은 완전히 새로운 이야기를 받는다.',
+        '게임의 무대는 ‘무대 위’와 ‘현실’의 갈림길이다. 다중 서사 구조로 각 밴드의 선택과 성장을 교차시키고, 그 사이에 산조 겐(サンジゲン)이 만든 게임 전용 애니메이션을 끼워 넣어 몰입을 이어 붙인다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '애니메이션의 재구성, 그리고 그 이후',
+      body: [
+        '이야기는 MyGO!!!!!와 Ave Mujica의 챕터에서 출발한다. 두 밴드의 결성과 해산, 가면이 벗겨진 라이브, 재결성까지의 과정을 애니메이션과 다른 시점에서 다시 따라간다. 같은 사건을 각 밴드의 시선으로 나눠 담기 때문에, 한쪽에서는 악역처럼 보이던 인물이 다른 쪽에서는 가장 절실한 사람으로 다시 읽힌다.',
+        '그 뒤에는 애니메이션 이후의 시간이 이어진다. 독립을 선언한 Ave Mujica와, 그 선택 앞에서 흔들리는 멤버들. 『프리마 오로라』가 던진 질문들에 이 게임이 어떤 답을 붙일지가 후반부의 축이 된다.',
+        '신규 밴드 millsage와 일가 Dumb Rock!은 완전히 새로 쓴 이야기를 받는다. 한 팀은 무대 뒤의 충격적인 사건을 중심에 두고, 다른 한 팀은 웃음으로 밀어붙이는 정통 코미디로 구성되어 있다는 점이 공개 정보로 확인된다.',
+        '무겐다이 뮤타입은 버추얼과 현실을 오가는 팀으로, 게임의 다중 서사 안에서 다른 밴드들과 다른 방식으로 연결된다. 다섯 팀의 이야기는 각자의 챕터로 열리지만, 후반으로 갈수록 서로의 무대에 얼굴을 내민다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '다섯 팀, 스물다섯 명의 이름',
+      body: [
+        'MyGO!!!!!는 토모리·아논·라나·소요·타키. 균열이 남은 채로도 무대에 서는 법을 배운 팀이다. Ave Mujica는 사키코·우이카·무츠미·우미리·냐무. 가면과 본명을 오가며 ‘완벽한 연출’과 ‘실제 삶’ 사이에서 흔들린다.',
+        '무겐다이 뮤타입은 『뱅드림!』 프로젝트가 2024년에 선보인 버추얼 밴드다. 현실의 멤버와 버추얼 이미지를 함께 쓰는 구성으로, 이 게임에서도 다른 팀들과는 다른 문법으로 서사를 만든다.',
+        'millsage는 이 게임이 새로 데뷔시킨 팀 중 하나로, 무대 위의 충격적인 진실을 다루는 무거운 서사를 맡는다. 일가 Dumb Rock!은 반대로 스트레스 없이 웃고 넘어가는 코미디 라인을 담당한다. 두 팀의 대비가 신작의 이야기 폭을 넓힌다.',
+        '이들을 묶는 것은 ‘노트’다. 연주와 관계, 실패와 재기가 다섯 팀의 챕터를 가로질러 쌓이고, 플레이어는 그 노트를 직접 연주하며 이야기에 참여한다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '새 서가에 꽂힌 다섯 개의 표제어',
+      body: [
+        '신작의 용어는 대부분 기존 시리즈의 연장선에 있다. 새로 붙은 이름 몇 개만 알면 서가의 위치가 잡힌다.'
+      ],
+      terms: [
+        { k: '아워 노트', v: '‘우리의 악보’라는 뜻의 신작 타이틀. 다섯 밴드가 각자의 음을 남긴다는 의미를 담고 있다.' },
+        { k: '격주 라이브', v: '이 작품의 핵심 리듬 콘텐츠. 파티 감각으로 즐기는 연주와 실시간 매칭 대전을 함께 제공한다.' },
+        { k: '어시스트 모드', v: '실력에 맞춰 연주를 보조하는 모드. 리듬 게임이 처음인 이용자도 스토리를 끝까지 따라갈 수 있게 한다.' },
+        { k: '무겐다이 뮤타입', v: '『뱅드림!』 프로젝트의 버추얼 밴드. 현실의 멤버와 버추얼 이미지를 함께 쓰는 팀이다.' },
+        { k: 'millsage', v: '이 작품에서 새로 데뷔한 밴드. 무대 뒤의 충격적인 사건을 다루는 무거운 서사를 맡는다.' },
+        { k: '일가 Dumb Rock!', v: '이 작품에서 새로 데뷔한 코미디 밴드. 가볍고 빠른 전개로 신작의 분위기를 환기한다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'seka', code: 'BS-003', shelf: 'band',
+  title: '프로젝트 세카이 컬러풀 스테이지!', spineTitle: '프로젝트 세카이',
+  latin: 'Project SEKAI COLORFUL STAGE!', accent: '#5fb7c9', status: '서비스 중',
+  tags: ['세카이', '버추얼 싱어', '5유닛', '나이트코드'],
+  width: 76, height: 262,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '감정이 만들어 낸 다섯 개의 세계',
+      body: [
+        '『프로젝트 세카이』의 핵심 개념은 ‘세카이(SEKAI)’다. 누군가의 강한 감정이 응축되면 현실과는 다른 세계가 태어나고, 그 세계에는 버추얼 싱어가 산다. 기쁨, 슬픔, 분노, 외로움 같은 감정이 세계의 색과 풍경을 결정한다.',
+        '플레이어는 각 유닛의 이야기를 따라가며 세카이에 들어간다. 현실에서는 평범한 학생이지만, 세카이에서는 자신의 감정을 그대로 노래할 수 있다. 무대는 리듬 게임의 형태로 펼쳐지고, 곡은 유닛의 감정선과 맞물려 선택된다.',
+        '세계는 다섯 개로 나뉜다. 학교의 세카이, 스테이지의 세카이, 스트리트의 세카이, 원더랜드의 세카이, 그리고 아무것도 없는 빈 세카이. 각 세계의 미쿠는 같은 존재이면서도 전혀 다른 성격을 갖고, 그 차이가 유닛의 분위기를 만든다.',
+        '이 작품의 정서는 ‘치유’보다 ‘발견’에 가깝다. 자신이 무엇을 원하는지 모르던 아이들이 노래를 통해 그것을 찾아가고, 찾은 뒤에도 관계는 계속 흔들린다. 밝은 화면과 달리 이야기의 밑바닥에는 꽤 진한 상실감이 깔려 있다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '다섯 유닛의 결성과 성장',
+      body: [
+        'Leo/need는 호시노 이치카를 중심으로 한 학교 밴드다. 어릴 적 함께 밴드를 하던 친구들과 다시 모이지만, 시간이 지나며 어긋난 관계를 그대로 안고 무대에 선다. 학교의 세카이는 그들이 잃어버린 시간을 되찾는 장소다.',
+        'MORE MORE JUMP!는 아이돌을 꿈꾸는 하나사토 미노리와, 아이돌을 그만둔 키리사키 하루카가 중심이 된다. ‘좋아하는 일을 계속하는 것’의 어려움을 다루며, 스테이지의 세카이에서 관객과 마주한다.',
+        'Vivid BAD SQUAD는 스트리트의 세카이를 무대로 한다. 아즈사와 코하네와 시라이시 안이 ‘RAD WEEKEND’를 넘어서겠다는 목표를 세우고, 시노노메 아카토와 아오야기 토우야가 합류한다. 전설이라 불린 밤을 재현하려는 욕망이 이 팀의 엔진이다.',
+        'Wonderlands×Showtime은 텐마 츠카사가 이끄는 쇼 팀이다. 폐관 위기의 유원지를 살리기 위해 오토리 에무, 쿠사나기 네네, 카미시로 루이가 모이고, 원더랜드의 세카이에서 관객을 웃긴다. 25시, 나이트코드는 요이사키 카나데를 중심으로 한 ‘아무것도 없는 세카이’의 팀으로, 상처받은 네 사람이 음악으로 겨우 연결된다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '버추얼 싱어와 다섯 팀의 얼굴',
+      body: [
+        '버추얼 싱어는 하츠네 미쿠, 카가미네 린·렌, 메구리네 루카, KAITO, MEIKO의 다섯 존재다. 각 세카이의 미쿠는 그 세계를 만든 이들의 감정에 맞춰 성격이 달라진다. 밝은 세계의 미쿠도, 텅 빈 세계의 미쿠도 같은 이름을 가진 다른 얼굴이다.',
+        'Leo/need는 이치카·사키·호나미·시호, MORE MORE JUMP!는 미노리·하루카·아이리·시즈쿠, Vivid BAD SQUAD는 코하네·안·아카토·토우야, Wonderlands×Showtime은 츠카사·에무·네네·루이, 25시, 나이트코드는 카나데·마후유·에나·미즈키로 구성된다.',
+        '유닛은 서로 경쟁하고 협력한다. Vivid BAD SQUAD와 25시, 나이트코드가 같은 곡을 다른 감정으로 부르는 이벤트처럼, 이 게임은 ‘같은 노래를 다르게 부르는 것’ 자체를 서사의 장치로 쓴다.',
+        '주변 인물들도 이야기를 떠받친다. WEEKEND GARAGE의 가족, 유원지의 스태프, 학교 선생님과 동료들. 무대 밖의 관계가 무대 위의 곡을 바꾸고, 그 변화가 다시 관계로 돌아온다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '세계와 노래를 잇는 여섯 단어',
+      body: [
+        '『프로젝트 세카이』의 어휘는 감정의 이름들이다. 세계의 이름과 유닛의 이름을 알면 이야기의 절반이 보인다.'
+      ],
+      terms: [
+        { k: '세카이', v: '강한 감정이 응축되어 만들어진 세계. 감정의 종류에 따라 풍경과 색이 달라지고, 버추얼 싱어가 그곳에 산다.' },
+        { k: '버추얼 싱어', v: '미쿠·린·렌·루카·KAITO·MEIKO. 각 세계에서 그 세계의 감정에 맞는 성격으로 등장한다.' },
+        { k: 'RAD WEEKEND', v: 'Vivid BAD SQUAD가 넘어서려는 전설의 라이브. 도달할 수 없는 밤을 목표로 삼는 것이 이 팀의 서사다.' },
+        { k: '아무것도 없는 세카이', v: '25시, 나이트코드가 연결된 빈 세계. 상처받은 네 사람의 감정이 만들어 낸, 소리가 없는 공간이다.' },
+        { k: '유닛', v: 'Leo/need, MORE MORE JUMP!, Vivid BAD SQUAD, Wonderlands×Showtime, 25시, 나이트코드의 다섯 팀.' },
+        { k: '가상 라이브', v: '세카이에서 열리는 공연. 관객은 화면 너머에서 곡과 무대를 함께 체험한다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+/* ============================ HOYOVERSE ============================ */
+{
+  id: 'genshin', code: 'HY-001', shelf: 'hoyo',
+  title: '원신', spineTitle: '원신',
+  latin: 'Genshin Impact', accent: '#5fb0c4', status: '연재 중',
+  tags: ['티바트', '집정관', '우인단', '스네즈나야'],
+  width: 68, height: 268,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '일곱 나라, 일곱 원소, 하나의 하늘',
+      body: [
+        '『원신』의 무대는 티바트(Teyvat)라는 대륙이다. 이곳은 일곱 개의 나라로 나뉘고, 나라마다 하나의 원소와 그 원소를 다스리는 집정관(Archon)이 있다. 몬드의 바람, 리월의 바위, 이나즈마의 번개, 수메르의 풀, 폰타인의 물, 나타의 불, 스네즈나야의 얼음.',
+        '사람들은 신의 눈(Vision)을 통해 원소를 다룬다. 신의 눈은 하늘의 선택을 받은 자에게 내려오는 표식이자, 동시에 하늘에 대한 계약이다. 이능을 가진 자와 그렇지 않은 자의 차이는 티바트의 정치와 신앙을 관통하는 문제다.',
+        '플레이어는 ‘여행자’가 되어 페이몬과 함께 티바트를 횡단한다. 목적은 잃어버린 형제를 찾는 것. 그러나 여정이 길어질수록 여행자는 각국의 집정관이 감추고 있는 것, 그리고 그 위에 있는 ‘천리(天理)’의 질서와 마주하게 된다.',
+        '세계의 분위기는 나라마다 완전히 다르다. 목가적인 몬드, 상업의 리월, 쇄국의 이나즈마, 지식의 수메르, 재판의 폰타인, 부족의 나타, 혁명과 군사의 스네즈나야. 이 다양성이 이 작품의 가장 큰 자산이다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '프롤로그에서 제7장 스네즈나야까지',
+      body: [
+        '프롤로그는 몬드에서 시작한다. 여행자는 바람의 신 바르바토스와 용 드발린의 사건을 해결하고, 리월에서는 바위의 신 모락스의 ‘죽음’과 계약의 도시가 겪는 혼란을 지켜본다. 제1장까지가 티바트 여정의 기초 체력이다.',
+        '제2장 이나즈마는 쇄국과 ‘신의 눈 사냥’을 다룬다. 라이덴 쇼군과 번개 집정관의 이중성, 그리고 쇄국을 끝내는 이야기가 중심이다. 제3장 수메르에서는 지식의 신 나히다의 구출과 ‘아카데미아’의 지식 통제, 그리고 금단의 지식이 만들어 낸 재앙이 다뤄진다.',
+        '제4장 폰타인은 재판과 예언의 도시다. 물의 신 푸리나가 감당해 온 역할과 폰타인을 덮친 예언의 진실, 제5장 나타에서는 용과 화산의 땅에서 벌어지는 전쟁과 국가의 재건이 그려진다. 이 여정에서 여행자는 집정관들이 왜 침묵해 왔는지 조금씩 알게 된다.',
+        '제6장은 스네즈나야의 남단 노드크라이에서 펼쳐진다. 달의 신을 믿는 ‘서리달 아이’와 여러 세력이 얽히고, 우인단 내부의 균열과 도토레의 그림자가 드러난다. 2026년 11월 4일 업데이트된 7.2 버전에서는 마침내 제7장 스네즈나야가 열려 ‘종언으로 추락할 때’와 ‘피안에서 전해진 어제’가 이어지고, 노보키체프와 날개의 봉우리가 무대가 된다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '집정관, 우인단, 그리고 하늘의 질서',
+      body: [
+        '집정관은 각 나라의 신이지만 전지전능하지 않다. 바르바토스는 떠돌고, 모락스는 은퇴했으며, 라이덴 에이는 자신의 나라를 영원에 가두려 했고, 나히다는 갇힌 채 태어났다. 푸리나는 오백 년의 연극을 혼자 감당했고, 나타의 마비카는 불의 신으로서 전쟁을 이끌었다.',
+        '우인단(Fatui)은 스네즈나야의 여왕이 이끄는 조직이다. 열한 명의 집행관이 각국의 사건에 개입하며, 도토레·콜롬비나·산드로네·아를레키노 같은 이름이 이야기의 축을 흔든다. 이들의 목적은 집정관의 권능과 신의 심장을 모으는 것. 6장 이후 그 내부의 균열이 표면화된다.',
+        '심연교단(Abyss Order)은 하늘에 대한 복수를 꿈꾸는 세력이다. 심연의 힘을 쓰는 마물과 ‘심연의 사도’들은 티바트의 질서 바깥에서 움직이고, 여행자의 형제도 그 중심에 서 있다.',
+        '가장 위에는 천리와 그 수하들이 있다. 하늘의 섬에서 티바트를 감시하는 이들은 신의 눈도, 집정관도, 문명의 발전도 규정한다. 여행자가 진짜로 마주해야 할 상대는 나라의 신이 아니라 이 하늘일지도 모른다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '티바트를 읽는 여섯 개의 단어',
+      body: [
+        '원신의 로어는 방대하지만, 여섯 개의 단어로 뼈대를 세울 수 있다. 나머지는 그 뼈대에 붙는 살이다.'
+      ],
+      terms: [
+        { k: '신의 눈', v: '하늘이 선택한 자에게 내리는 원소의 표식. 이능의 원천이자 하늘과의 계약이며, 회수되면 소유자는 야망을 잃는다.' },
+        { k: '집정관', v: '일곱 원소를 다스리는 신. 나라의 질서를 세우지만, 그 권능은 하늘의 규칙 안에서만 행사된다.' },
+        { k: '우인단', v: '스네즈나야의 여왕이 이끄는 조직. 열한 집행관이 각국에서 신의 심장과 권능을 노린다.' },
+        { k: '심연', v: '티바트 바깥의 어둠. 심연교단과 마물의 근원이며, 여행자의 형제가 서 있는 자리다.' },
+        { k: '천리', v: '티바트를 감시하는 하늘의 질서. 신과 인간, 문명의 한계를 규정하는 존재로 그려진다.' },
+        { k: '마신 임무', v: '각 나라의 메인 스토리. 집정관과 그 나라의 문제를 다루며, 장이 끝날 때마다 티바트의 진실이 하나씩 열린다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'starrail', code: 'HY-002', shelf: 'hoyo',
+  title: '붕괴: 스타레일', spineTitle: '붕괴: 스타레일',
+  latin: 'Honkai: Star Rail', accent: '#6d8fd6', status: '연재 중',
+  tags: ['에이언즈', '운명의 길', '은하열차', '앰포리어스'],
+  width: 72, height: 260,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '별을 달리는 열차, 신이 된 존재들',
+      body: [
+        '『붕괴: 스타레일』의 무대는 은하 그 자체다. 우주에는 ‘에이언즈(Aeon)’라 불리는 존재들이 있고, 그들은 각자 하나의 개념을 몸으로 삼아 은하의 질서를 만든다. 파멸, 수렵, 지식, 풍요, 환락, 화합, 기억, 종말. 에이언즈의 뜻이 닿은 자는 그 개념을 따르는 ‘운명의 길’을 걷게 된다.',
+        '플레이어는 정체불명의 존재 ‘개척자’가 되어 은하열차 아스트랄 익스프레스에 오른다. 열차에는 히메코, 웰트, 삼월칠일, 단항이 타고 있고, 이들은 에이언즈 ‘아키비리’의 뜻을 이어받아 미지의 세계를 향해 달린다.',
+        '여정의 목적지는 정해져 있지 않다. 그러나 열차가 지나가는 행성마다 ‘성표(Stellaron)’가 뿌리내리고 있고, 그것이 문명을 뒤틀거나 멸망시킨다. 개척자 일행은 성표를 처리하며 각 세계의 정치와 신앙, 그리고 에이언즈의 흔적을 마주한다.',
+        '분위기는 우주 오페라와 유쾌한 코미디가 교차한다. 진지한 철학적 대화가 이어지다가도, 곧바로 농담과 밈이 튀어나온다. 이 낙차가 이 작품 특유의 리듬이다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '네 개의 행성과 하나의 유원지',
+      body: [
+        '첫 정거장은 헤르타 우주정거장이다. 우주정거장의 주인 헤르타와 ‘천재 클럽’의 실험, 그리고 우주를 위협하는 ‘반물질 군단’의 습격이 1.0의 도입부를 연다. 곧이어 열차는 얼음 행성 야릴로-VI로 향하고, 영원한 겨울과 지하 도시의 갈등, 그리고 성표가 만든 ‘불멸’의 문제를 마주한다.',
+        '이어서 선주 나부에서 루안 메이의 죽음과 장정(將星)의 부활, 번개와 검의 문화가 펼쳐진다. 2.0부터는 꿈의 도시 페나코니가 무대다. 가족과 꿈, 기억을 거래하는 이 도시에서 열차팀은 ‘꿈’이 현실이 되는 방식과 그 대가를 목격한다.',
+        '3.0의 무대는 앰포리어스다. 열두 타이탄을 신으로 모시는 세계에서, 황금의 후예들이 ‘불꽃을 쫓는 여정’을 이어간다. 윤회하는 세계, 신들의 몰락, 그리고 개척자가 감당해야 했던 선택이 3.x 시즌의 긴 서사를 이룬다.',
+        '4.0 ‘만월, 신이 없는 시간’(2026년 2월 13일)에서는 무대가 환락의 세계 ‘이상 낙원’으로 옮겨 간다. 히메코의 고향이자 15년 전 열차가 다시 출발한 곳이며, 스타피스 컴퍼니의 ‘10인의 스톤하트’ 펄이 관리한다. 이곳의 갈등은 전투가 아니라 ‘환월 게임’이라는 방송 경쟁으로 해결되고, 이야기는 1년에 걸쳐 아스트로폴리스까지 이어진다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '에이언즈, 열차팀, 그리고 은하의 조직들',
+      body: [
+        '에이언즈는 이 세계의 신들이다. 환락의 아하, 파멸의 나누크, 수렵의 란, 지식의 누스, 풍요의 야오시, 화합의 시펄, 기억의 풀리, 종말의 터미너스, 모험의 아키비리. 각 에이언즈는 인간을 돕지도, 구원하지도 않는다. 다만 그 존재 자체가 문명의 방향을 바꾼다.',
+        '열차팀은 히메코·웰트·삼월칠일·단항·개척자로 구성된다. 히메코는 이상 낙원 출신으로 열차의 재출발을 이끌었고, 웰트는 다른 세계의 전쟁을 겪은 어른이며, 삼월칠일은 기억을 잃은 채 밝게 굴고, 단항은 선주 나부의 과거를 짊어졌다.',
+        '은하에는 여러 거대 조직이 있다. 스타피스 컴퍼니와 그 산하 전략투자부 ‘스톤하트’, 지식의 성전을 따르는 ‘지식의 정원’, 스텔라론 헌터(카프카·은랑·블레이드), 그리고 선주 연맹의 여섯 척 배들. 이들은 각자의 운명의 길을 따라 열차와 부딪히거나 손을 잡는다.',
+        '적대자 중에는 에이언즈의 뜻을 왜곡한 존재들도 있다. 파멸의 군단 ‘안티물질’, 성표를 숭배하는 광신도, 그리고 ‘종말’의 그림자. 개척자는 그들과 싸우면서 자신이 어느 길을 걷는지 스스로 정하게 된다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '은하를 항해하는 여섯 단어',
+      body: [
+        '스타레일의 어휘는 철학과 종교, 우주 SF가 섞여 있다. 이 여섯 단어만 알아도 열차의 창밖이 조금 더 선명해진다.'
+      ],
+      terms: [
+        { k: '에이언즈', v: '하나의 개념이 의지를 얻은 존재. 파멸·수렵·지식·풍요·환락·화합·기억·종말 등 각자의 영역을 은하에 새긴다.' },
+        { k: '운명의 길', v: '에이언즈의 뜻을 따르는 힘의 계통. 캐릭터의 전투 역할과 세계관상의 신념이 이 길로 묶인다.' },
+        { k: '성표', v: '행성에 뿌리내려 문명을 뒤트는 씨앗. 열차팀이 각 행성에서 처리하는 핵심 위협이다.' },
+        { k: '개척', v: '아키비리의 길. 미지의 세계로 나아가 길을 여는 행위이며, 열차팀의 존재 이유다.' },
+        { k: '황금의 후예', v: '앰포리어스에서 타이탄의 불꽃을 이어받은 자들. 불꽃을 쫓는 여정을 통해 세계의 진실에 다가간다.' },
+        { k: '환락', v: '아하의 길. 이상 낙원에서는 웃음 포인트를 모아 ‘아하 타임’을 발동하는 전투 기믹으로 구현된다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'zzz', code: 'HY-003', shelf: 'hoyo',
+  title: '젠레스 존 제로', spineTitle: '젠레스 존 제로',
+  latin: 'Zenless Zone Zero', accent: '#c2c95a', status: '연재 중',
+  tags: ['뉴에리두', '공동', '로프꾼', '피로이스'],
+  width: 66, height: 266,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '마지막 도시와, 도시를 삼킨 구멍',
+      body: [
+        '『젠레스 존 제로』의 무대는 뉴에리두(NEW ERIDU)다. 대재앙 이후 살아남은 인류가 세운 마지막 대도시로, 도시 곳곳에는 ‘공동(Hollow)’이라 불리는 초자연적 재난 공간이 열린다. 공동은 공간을 비틀고, 들어간 사람을 삼킨다.',
+        '공동의 안쪽에는 ‘에테르’가 가득하고, 에테르에 잠식된 존재는 ‘에테리얼’이 된다. 도시는 에테르를 에너지로 바꿔 쓰지만, 그 대가로 공동은 계속 생겨난다. 방부(Bangboo)라는 기계 생명체가 공동 탐사와 도시 생활의 실무를 맡는다.',
+        '플레이어는 ‘로프꾼(Proxy)’ 파에톤이 되어 공동 안내를 생업으로 삼는다. 로프꾼은 공동에 직접 들어가지 않고, 외부에서 통신과 경로로 의뢰인을 인도한다. 이 직업은 합법과 불법의 경계에 걸쳐 있고, 그래서 도시의 모든 세력과 얽힌다.',
+        '분위기는 밝고 경쾌하다. 네온, 스트리트 패션, 레트로 테크, 시트콤 같은 대사가 화면을 채운다. 그러나 그 아래에는 대재앙의 기억, 공동의 공포, 그리고 도시가 무엇을 희생해 유지되는지에 대한 질문이 깔려 있다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '세 개의 시즌, 세 개의 도시',
+      body: [
+        '시즌 1은 뉴에리두를 무대로 한다. 파에톤의 의뢰인들과 ‘토끼굴’ 멤버들, 빅토리아 하우스키핑의 사건, 그리고 도시 권력 TOPS와 범죄 조직의 충돌이 이어진다. 시즌 1의 마지막은 도시의 ‘검은 벽’과 공동의 진실에 닿는 지점에서 매듭지어진다.',
+        '시즌 2는 와이페이 반도로 무대를 넓힌다. 렘니안 공동에서 발생하는 관측 오류와 포르셀룸 공급 지연, 그리고 운규산과 청명검의 사연이 중심이다. 2.5 ‘밤을 비추는 불씨가 되어’에서 엽빛나가 청명검의 힘을 넘어서고, 2.8 ‘뉴: 에리두의 일몰’에서 시즌 2가 막을 내린다.',
+        '시즌 3는 2026년 6월 17일 3.0 ‘꿈속을 헤매는 이의 고백’으로 시작한다. 로프꾼의 몸속에서 폭주하는 에테르 힘을 치료하기 위해 천공의 섬 ‘로스캘리퍼’로 향하고, 그곳에서 자신의 체내에 잠든 신비한 힘 ‘피로이스’의 정체를 추적한다.',
+        '3.1 ‘기나긴 이별’에서는 레미엘 댄이, 3.2와 3.3에서 로스캘리퍼의 인물들이 본격적으로 등장한다. 3.3 ‘다시 하늘을 향해’가 2026년 10월 21일에 적용되었고, 3.4 ‘긴 나날의 끝자락’이 12월 2일을 예고하고 있다. 시즌 3의 적대자는 ‘창조주’와 그 사도들, 그리고 태양을 가져온 자의 유산이다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: 'Random Play와 도시의 이름들',
+      body: [
+        '파에톤은 벨과 와이즈 남매로 이루어진 로프꾼 팀이다. 평소에는 비디오 대여점 ‘Random Play’를 운영하고, 의뢰가 들어오면 공동 안내에 나선다. 니콜, 앤비, 빌리 등 ‘토끼굴’의 동료들이 이들의 주변을 채운다.',
+        '뉴에리두에는 여러 세력이 있다. 공동 관리와 질서를 맡는 공동 관리국, 거대 기업 TOPS, 범죄 조직 크람푸스와 그 하부의 ‘검은 가지’, 그리고 공동을 전문으로 다루는 공허 사냥꾼들. 이들은 서로 적이면서도 필요할 때 손을 잡는다.',
+        '시즌 3의 중심에는 로스캘리퍼가 있다. 뉴에리두 상공에 떠 있는 특별구로, 외무전략국의 벨리나와 노르마, 그리고 백 년 전의 인물 레미엘 댄이 등장한다. 레미엘은 초대 공허 사냥꾼 중 한 명으로, ‘태양을 가져온 자’와 얽힌 과거를 안고 있다.',
+        '파에톤의 몸속에는 ‘피로이스’라는 힘이 있다. 이 힘은 시즌 3의 핵심 열쇠이자, 로프꾼이 왜 공동에 이끌려 왔는지를 설명하는 단서다. 동시에 캐롤 아르나의 실종, 옛 도시 사건, 창조주와의 계약이 하나의 선으로 이어진다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '공동에 들어가기 전에 알아야 할 여섯 단어',
+      body: [
+        '이 세계의 규칙은 거의 모두 ‘공동’에서 나온다. 공동을 이해하면 도시의 정치도, 로프꾼의 직업도 이해된다.'
+      ],
+      terms: [
+        { k: '공동', v: '도시에 열리는 초자연적 재난 공간. 내부는 공간이 뒤틀리고 에테르가 가득하며, 길을 잃으면 돌아오지 못한다.' },
+        { k: '에테르', v: '공동을 채우는 에너지. 도시의 연료이지만 과다 노출되면 침식과 변이를 일으킨다.' },
+        { k: '에테리얼', v: '에테르에 잠식된 존재. 이성이 남지 않은 괴물이 되며, 공동의 주요 위협이다.' },
+        { k: '로프꾼', v: '공동 탐사를 안내하는 전문가. 직접 들어가지 않고 외부에서 경로와 통신을 지원한다.' },
+        { k: '방부', v: '공동 탐사와 도시 생활을 돕는 기계 생명체. 전투 지원부터 잡무까지 폭넓게 활약한다.' },
+        { k: '피로이스', v: '파에톤의 몸에 잠든 신비한 힘. 시즌 3에서 그 정체와 폭주 이유가 추적된다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+{
+  id: 'honkai3', code: 'HY-004', shelf: 'hoyo',
+  title: '붕괴3rd', spineTitle: '붕괴3rd',
+  latin: 'Honkai Impact 3rd', accent: '#9d7fc4', status: '연재 중',
+  tags: ['율자', '천명', '네겐트로피', '백극'],
+  width: 70, height: 256,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '붕괴는 문명의 그림자다',
+      body: [
+        '『붕괴3rd』의 세계에서 ‘붕괴(Honkai)’는 재난의 이름이자 문명의 시험이다. 문명이 번성할수록 붕괴는 더 강한 형태로 찾아오고, 그 정점에 ‘율자(Herrscher)’가 있다. 율자는 붕괴의 의지를 몸으로 받아들인 존재로, 인류를 멸망시키는 힘을 지닌다.',
+        '인류는 붕괴에 맞서는 조직을 세웠다. 천명(Schicksal)은 발키리와 성흔으로, 역붕괴(Anti-Entropy)는 기술과 연구로, 세계사(World Serpent)는 다른 방식의 구원을 내세우며 대응한다. 세 조직은 협력하기도, 서로를 배신하기도 한다.',
+        '플레이어는 발키리가 되어 이 전쟁에 참여한다. 전투는 3인 파티를 실시간으로 전환하는 액션으로 진행되고, 무기와 성흔, 캐릭터의 각성 상태가 전투의 축을 이룬다.',
+        '이야기의 중심에는 언제나 ‘인간으로 남는 것’이 있다. 붕괴를 이기는 방법이 인간을 버리는 것이라면, 그 승리는 승리인가. 이 질문이 1부와 2부를 관통한다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '키아나의 시대, 그리고 화성의 유산',
+      body: [
+        '1부는 키아나 카스라나에서 시작한다. 세인트 프레야 학원의 발키리로 들어온 소녀는 자신이 제3율자의 그릇이라는 사실을 알게 되고, 메이와 브로냐, 테레사, 그리고 리타와 얽히며 성장한다. 천명의 오토 아포칼립스가 설계한 계획이 이 세계의 비극을 떠받치고 있다.',
+        '1부 후반은 ‘종언의 율자’로 향한다. 5만 년 전의 문명과 현재의 문명이 반복해 온 윤회, 전대의 전사들이 남긴 유산, 그리고 키아나가 스스로 선택한 결말이 이어진다. 이 결말에서 키아나는 지구를 구하고, 대신 자신을 ‘종언의 고치’에 묶는다.',
+        '1.5부를 지나 2부의 무대는 화성 문명의 데이터 세계, 옥시아와 랑추다. 새 주인공 드림시커와 세나디아, 그리고 코랄리·헬리아 같은 동료들이 이 세계의 붕괴를 막기 위해 싸운다. 이 세계는 과거 문명이 재앙을 피하려고 만든 거대한 시뮬레이션이라는 사실이 드러난다.',
+        '2부 최종장에서는 백극(7인의 술)이 지켜 온 봉인의 수명이 다하고, 레이라의 희생으로 시작된 죄책감의 연쇄가 끊긴다. 2026년 11월의 9.1 버전에서는 후일담 「바다는 불의 소리로 노래하고 있다」가 열려, 종언의 고치에서 키아나가 낙성의 자립을 위해 최소한의 개입만을 선택하는 모습이 그려진다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '세 조직과 두 세대의 주인공',
+      body: [
+        '키아나 카스라나는 1부의 주인공이다. 제3율자의 그릇으로 태어났지만, 자신이 무엇을 지키고 싶은지 스스로 선택한 발키리. 메이는 붉은 죽음의 그림자를 안고, 브로냐는 진리의 율자가 되어 세계의 계산을 감당한다.',
+        '천명은 발키리와 성흔의 조직이다. 테레사 아포칼립스가 이끄는 이 조직은 성인(聖人)과 계약을 통해 율자에 맞선다. 오토 아포칼립스는 천명의 전 대주교로, 카렌을 되살리기 위해 500년의 계획을 세운 인물이다.',
+        '역붕괴는 기술과 산업의 힘으로 붕괴에 맞서는 조직이다. 라이덴 메이와 브로냐, 그리고 여러 과학자들이 이곳에서 움직인다. 세계사는 전대 문명의 유산을 이어받아 인류를 다른 방식으로 구원하려 했고, 케빈 카스라나가 그 중심에 있다.',
+        '2부의 인물들은 화성의 데이터 세계에서 움직인다. 드림시커, 세나디아, 코랄리, 헬리아, 그리고 백극의 구성원들. 이들은 과거 세대의 죄책감을 이어받지 않기 위해, 스스로 선택하는 다음 세대의 방식으로 세계를 다시 연다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '붕괴를 견디는 여섯 단어',
+      body: [
+        '이 세계의 단어는 재난과 구원, 그리고 그 사이의 타협을 가리킨다.'
+      ],
+      terms: [
+        { k: '붕괴', v: '문명의 발전에 비례해 찾아오는 재난. 인류를 시험하고 멸망시키려는 의지를 지닌 현상이다.' },
+        { k: '율자', v: '붕괴의 의지를 몸에 받아들인 존재. 원소와 개념을 무기로 삼으며, 인류의 적이자 문명의 거울이다.' },
+        { k: '성흔', v: '붕괴에 대항하는 힘을 담은 장비. 발키리의 능력을 끌어올리지만, 강한 성흔은 사용자를 침식한다.' },
+        { k: '네겐트로피', v: '역붕괴. 기술과 연구로 붕괴에 맞서는 조직으로, 천명과는 다른 방식의 구원을 추구한다.' },
+        { k: '백극', v: '7인의 술. 화성 문명의 봉인을 유지해 온 일곱 존재로, 레이라의 희생을 헛되게 하지 않으려는 맹세를 지켰다.' },
+        { k: '종언의 고치', v: '종언의 율자가 된 키아나가 머무는 장소. 세계를 직접 통제하지 않고 다음 세대에 맡기는 선택의 상징이다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'petitplanet', code: 'HY-005', shelf: 'hoyo',
+  title: '쁘띠플래닛', spineTitle: '쁘띠플래닛',
+  latin: 'Petit Planet', accent: '#8fd0a8', status: '출시 예정',
+  tags: ['별지기', '루카', '은하 마켓', '힐링'],
+  width: 62, height: 250,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '작은 행성 하나, 피어나는 나만의 우주',
+      body: [
+        '『쁘띠플래닛』은 호요버스가 처음 선보이는 플래닛 라이프 시뮬레이션이다. 차가운 진공의 우주가 아니라, 따뜻한 ‘별바다’로 이루어진 우주가 배경이다. 그곳에는 저마다 작은 행성을 가진 이웃들이 살고, 플레이어도 자기 행성 하나를 받는다.',
+        '플레이어는 ‘별지기’가 되어 행성을 가꾼다. 작물을 기르고, 낚시하고, 곤충을 채집하고, 요리하고, 집과 마당을 꾸민다. 모은 재료로 가구를 만들고, 지형과 해안선, 심지어 하늘까지 바꿀 수 있다. 전투나 세계 구원은 이 게임의 중심이 아니다.',
+        '행성의 성장은 ‘루카’라는 힘과 연결된다. 행성 협력원 ‘모바이’에게서 받은 루카 씨앗을 심고, 일상 활동으로 루카를 모아 나무를 키우면 행성의 토양과 사계절, 생태계가 달라진다. 플레이어의 생활이 곧 행성의 변화다.',
+        '정식 출시는 2026년 12월 4일, PC·iOS·안드로이드 동시 출시다. 닌텐도 스위치 2 버전은 2027년으로 예고되어 있다. 기본 플레이 무료이며, 게임 내 상점과 확률형 아이템이 포함된다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '공개에서 출시까지의 기록',
+      body: [
+        '이 작품은 2025년 9월에 처음 공개되었다. 호요버스가 액션 RPG와 턴제 RPG 바깥의 장르로 나아간다는 점이 큰 화제가 되었고, 공개 영상에서 별지기가 이웃에게 피크닉을 제안하는 장면이 이 게임의 방향을 보여 주었다.',
+        '이후 비공개 테스트를 거치며 농사·낚시·채집·요리·인테리어·박물관 전시 같은 생활 콘텐츠가 정리되었다. 테스트에서 가장 좋은 반응을 얻은 것은 NPC가 플레이어의 행동을 기억하고 맞춤형 반응을 보이는 부분이었다. 개발진은 내향적인 이용자를 배려해 NPC가 먼저 다가오는 빈도를 조절하고, 개성 있는 NPC를 추가로 설계했다고 밝혔다.',
+        '2026년 10월 19일 최종 테스트가 끝났고, 10월 30일 출시일이 12월 4일로 확정되었다. 11월 2일에는 프리뷰 특별 방송에서 게임의 주요 특징과 출시 전 이벤트가 소개되었고, 11월 19일부터 22일까지 부산 벡스코에서 열린 지스타 2026에서 국내 첫 오프라인 시연이 진행되었다.',
+        '출시 전 사전예약은 1,000만 명을 목표로 단계별 보상을 걸고 진행되었다. 공식 홈페이지에서는 자기 행성을 그려 공유하는 ‘플래닛 쏘아 올리기’ 이벤트도 열렸다. 출시와 함께 창작 프로그램 ‘사계절 창작 이벤트’가 시작될 예정이다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '복슬복슬한 이웃들과 은하 마켓',
+      body: [
+        '이웃들은 동물의 모습을 한 여행자들이다. 플레이어를 만나기 전까지 각자의 행성과 함께 별바다를 떠돌았고, 인연이 닿으면 플레이어의 행성에 정착한다. 모자 상인 ‘도제랑’, 액션 배우 ‘만만’, 항로 순찰대원 ‘하페노’, 농학과 학생 ‘티카’처럼 저마다 사연이 있는 이웃이 주민이 된다.',
+        '은하 마켓은 별바다를 오가는 여행자들이 모이는 공용 공간이다. 카페 점장 ‘날로’와 ‘아미라 토끼’ 같은 NPC가 상주하며, 이들 일부에게는 AI 대화 기능이 적용되어 플레이어의 말에 각자의 설정대로 응답한다. 기능은 켜고 끌 수 있다.',
+        '마켓에서는 물건을 사고팔고, 리듬 게임·카드 게임·경매·토크 매입회 같은 이벤트가 열린다. 여기서 얻은 ‘바자 젤리’는 꾸미기 아이템으로 교환된다. 다른 사람의 행성을 방문해 특산물을 거래하거나 편지를 주고받는 것도 가능하다.',
+        '가까워진 이웃의 행성은 내 행성과 연결된다. 마음이 맞는 친구와 ‘별하늘 단짝’을 맺으면 밤하늘에 우정의 별자리를 띄우거나 캠프파이어와 불꽃놀이를 함께 즐길 수 있다. 이 게임의 관계는 경쟁이 아니라 방문과 초대의 형태를 띤다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '출시 전에 미리 알아 두는 여섯 단어',
+      body: [
+        '출시 전 공개된 정보만으로 정리한 용어다. 정식 서비스에서 명칭이 다듬어질 수 있다.'
+      ],
+      terms: [
+        { k: '별지기', v: '플레이어의 역할. 자기 행성을 가꾸고 이웃을 맞아들이는 사람을 이 게임에서는 이렇게 부른다.' },
+        { k: '루카', v: '행성의 활기를 상징하는 힘. 루카가 쌓일수록 하늘과 초원, 해변이 변화하고 꾸미기의 폭이 넓어진다.' },
+        { k: '별바다', v: '작은 행성들이 떠 있는 우주의 바다. 배를 타고 미지의 섬을 탐험하며 새 이웃과 자원을 만난다.' },
+        { k: '은하 마켓', v: '여행자들이 모이는 공용 공간. 거래와 미니게임, AI 대화형 NPC가 모여 있는 이 게임의 광장이다.' },
+        { k: '별빛 설계도', v: '집과 정원의 배치를 저장해 다른 사람과 주고받는 기능. 다른 이용자의 꾸미기를 그대로 적용할 수 있다.' },
+        { k: '바자 젤리', v: '은하 마켓의 활동으로 얻는 재화. 꾸미기 아이템과 교환된다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'nexusanima', code: 'HY-006', shelf: 'hoyo',
+  title: '붕괴: 넥서스 아니마', spineTitle: '붕괴: 넥서스 아니마',
+  latin: 'Honkai: Nexus Anima', accent: '#b58fd0', status: '출시 예정',
+  tags: ['아니마', '인연', '이야 마을', '넥서스 배틀'],
+  width: 64, height: 274,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '끊어진 인연이 생명이 되어',
+      body: [
+        '『붕괴: 넥서스 아니마』의 세계관은 ‘인연’이라는 단어에서 시작한다. 이 세계에서 인연은 사랑과 증오, 빛과 어둠, 현실과 허상처럼 서로 대립하는 개념을 연결하는 힘이다. 그 연결이 세계의 질서를 붙잡고 있었다.',
+        '그러나 ‘붕괴’라는 사건이 일어나면서 인연이 끊어진다. 흩어진 인연의 조각들은 신비한 ‘원리’의 힘을 지닌 생명체로 다시 태어나고, 이것이 이 게임의 핵심 존재인 ‘아니마(Anima)’가 된다. 아니마는 인간과 공존하며, 저마다 다른 외형과 능력을 지닌다.',
+        '플레이어는 ‘차원 여행자’가 되어 인간과 아니마가 함께 사는 ‘이야 마을’에서 모험을 시작한다. 마을을 탐험하고, 전투에서 이기거나 주민과 대화하고 임무를 수행하며 아니마와 인연을 맺는다. 인연을 맺은 아니마에게는 이름을 지어 주거나 함께 사진을 남길 수 있다.',
+        '장르는 아니마 수집·육성 어드벤처 전략 게임이다. 호요버스가 기존의 액션 RPG나 턴제 RPG와 다른 축을 세운 첫 시도이며, 정식 출시는 2027년 봄으로 예고되어 있다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '테스트로 공개된 세계와 선택의 서사',
+      body: [
+        '이 작품은 공개 초기부터 ‘선택이 이야기를 바꾼다’는 점을 전면에 내세웠다. 여행자는 여러 세력의 인물들을 만나고 자신의 과거에 숨겨진 진실을 추적하며, 각 세력은 서로 다른 이념과 목적으로 협력을 제안한다. 누구와 손을 잡고 어떤 결정을 내리느냐에 따라 이야기의 전개와 결말이 달라진다.',
+        '2026년 7월 9일에는 두 번째 비공개 테스트인 ‘진화 테스트’가 시작되었다. 확장된 스토리와 신규 지역, 캠핑카 콘텐츠, 아니마의 진화 시스템이 공개되었고, 넥서스 아레나 전투와 한정 인연 획득 방식이 조정되었다.',
+        '2026년 11월 25일에는 파이널 베타 테스트가 진행되었다. 11월 19일부터 22일까지 열린 지스타 2026에서 국내 첫 오프라인 시연이 이루어졌고, 11월 6일 미디어 간담회에서는 이야 마을을 거점으로 한 생활 콘텐츠와 상점 운영 파견 시스템이 소개되었다.',
+        '확인된 세력으로는 ‘넥서스 협회’와 ‘트루 넥서스 그룹’이 있다. 두 조직은 인연과 아니마를 둘러싼 서로 다른 입장을 갖고 있으며, 여행자는 양쪽의 제안 사이에서 선택을 강요받는다. 정식 서비스의 최종 결말은 아직 공개되지 않았다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '아니마, 동행자, 그리고 마을의 얼굴',
+      body: [
+        '아니마는 이 세계의 주민이자 전투의 주력이다. 눈이 내릴 때 매화 향과 함께 나타나는 ‘츠메이’, 우산으로 변신하는 ‘엄브렐라’처럼 개성적인 존재들이 확인되었다. 일부 아니마는 성장 과정에서 새로운 형태로 진화하며, 진화에 따라 전투 능력도 달라진다.',
+        '플레이어와 함께 싸우는 캐릭터는 최대 세 명까지 출전한다. 각 캐릭터는 전투에 영향을 주는 고유 스킬을 갖고 있고, 대응하는 ‘동행 아니마’와 함께 배치하면 해당 아니마의 능력이 강화된다. 캐릭터와 아니마의 조합이 이 게임의 전략 축이다.',
+        '이야 마을은 인간과 아니마가 함께 사는 거점이다. 상점 주인은 아니마를 협력자로 삼아 가게를 운영하고, 플레이어도 아니마를 파견해 상점 운영을 돕는다. 마을의 상업 공간과 건물을 오가며 세계를 탐색하는 구조다.',
+        '넥서스 협회와 트루 넥서스 그룹은 각자 인연의 회복을 내세우지만, 그 방법과 목적은 다르다. 여행자의 선택에 따라 어느 쪽이 적이 되고 어느 쪽이 동료가 되는지가 달라진다는 점이 이 작품의 서사적 야심이다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '공개 정보로 정리한 여섯 단어',
+      body: [
+        '정식 출시 전까지 확인된 용어들이다. 서비스 이후 추가 설명이 붙을 수 있다.'
+      ],
+      terms: [
+        { k: '인연', v: '대립하는 개념을 연결하는 힘. 붕괴로 끊어졌고, 그 조각이 아니마로 다시 태어났다.' },
+        { k: '아니마', v: '인연의 조각이 생명체가 된 존재. 원리와 속성, 고유 능력을 지니며 수집·육성의 대상이 된다.' },
+        { k: '원리', v: '아니마가 지닌 힘의 계통. 같은 원리를 지닌 아니마를 일정 수 이상 편성하면 시너지가 발동한다.' },
+        { k: '넥서스 배틀', v: '편성한 아니마가 자동으로 싸우는 전투 방식. 조합과 시너지를 설계하는 것이 핵심이다.' },
+        { k: '이야 마을', v: '인간과 아니마가 공존하는 거점 도시. 탐험과 생활 콘텐츠, 상점 운영이 이곳을 중심으로 돌아간다.' },
+        { k: '차원 여행자', v: '플레이어의 역할. 붕괴로 갈라진 세계를 건너며 아니마와 인연을 맺고 과거의 진실을 추적한다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+/* ============================ HYPERGRYPH ============================ */
+{
+  id: 'arknights', code: 'HG-001', shelf: 'hyper',
+  title: '명일방주', spineTitle: '명일방주',
+  latin: 'Arknights', accent: '#cf8b3f', status: '연재 중',
+  tags: ['테라', '오리지늄', '로도스 아일랜드', '리유니온'],
+  width: 72, height: 270,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '재앙이 지나간 땅, 이동하는 도시들',
+      body: [
+        '『명일방주』의 무대는 테라(Terra)라는 행성이다. 이곳에는 수인과 환수, 신화적 종족이 섞여 살고, 문명은 거대한 ‘이동도시’ 위에 세워져 있다. 도시가 움직이는 이유는 재앙이다. 하늘에서 떨어지는 재앙은 지표를 태우고, 살아남은 자들은 도시째로 피난한다.',
+        '문명의 연료는 ‘오리지늄’이다. 이 광물은 막대한 에너지를 내지만, 장기간 노출된 사람은 ‘광석병(Oripathy)’에 걸려 몸이 서서히 결정화된다. 광석병 환자는 ‘감염자’로 분류되어 차별과 격리를 당한다. 테라의 정치와 계급은 이 병을 중심으로 갈라져 있다.',
+        '플레이어는 로도스 아일랜드의 ‘박사’가 되어 이 이동도시의 지휘를 맡는다. 로도스 아일랜드는 감염자 치료와 재앙 대응을 목적으로 세워진 조직이다. 의료와 전투, 외교가 한 배에 실려 있고, 그 균형이 매 작전의 긴장이 된다.',
+        '전투는 타워 디펜스다. 오퍼레이터를 배치하고, 적의 경로를 막고, 스킬 타이밍을 맞춘다. 이 장르의 문법을 끝까지 밀어붙인 동시에, 스토리는 정치극과 전쟁사에 가깝다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '세 개의 막, 열일곱 개의 에피소드',
+      body: [
+        '이야기는 1096년 12월 23일, 체르노보그-용문 사변에서 시작한다. 박사는 석관에서 깨어나 로도스 아일랜드에 합류하고, 우르수스의 이동도시 체르노보그에서 벌어진 리유니온의 봉기를 마주한다. 감염자의 분노와 조직의 폭력이 한꺼번에 터지는 구간이다.',
+        'Act I ‘환멸’은 용문과 체르노보그를 오가며 리유니온의 지도자 탈루라, 그리고 로도스의 과거를 드러낸다. 에피소드 4부터 8까지가 여기에 해당하며, 체르노보그의 최후와 리유니온의 분열로 막을 내린다.',
+        'Act II ‘석양’은 빅토리아로 무대를 옮긴다. 에피소드 9부터 14까지, 런디니움 전쟁과 빅토리아 왕위를 둘러싼 내전이 중심이다. 테레시아와 네츠살렘의 죽음, 바벨의 재창립, 그리고 아미야가 카즈델의 차기 마왕으로 등극하는 사건이 이어진다. 살카즈의 귀환과 런디니움 전쟁의 종식이 한 시대를 닫는다.',
+        'Act III ‘분열’은 에피소드 15부터 17까지다. 전후의 테라가 새로운 균열을 맞는 시기로, 2026년 5월 1일 중국 서버에서 열린 에피소드 17 ‘임계 상전이’가 요스타 서버에 10월 14일 적용되었다. 빅토리아 이후의 권력 구도와 카즈델, 그리고 로도스의 다음 역할이 이 막의 주제다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '로도스, 리유니온, 그리고 국가들',
+      body: [
+        '로도스 아일랜드의 얼굴은 아미야다. 어린 나이에 조직을 이끄는 지휘관으로, 카즈델의 왕관과 마왕의 운명을 함께 짊어진다. 켈시는 의료 책임자이자 아미야의 후견인이고, 박사는 기억을 잃은 채 조직의 전략을 되찾아 간다.',
+        '리유니온 운동은 감염자의 해방을 내건 조직이다. 탈루라의 강경 노선은 체르노보그에서 폭력으로 귀결되고, 그 뒤에도 여러 갈래로 갈라져 테라 전역에 불씨를 남긴다. 이 조직은 악당이라기보다, 차별이 만들어 낸 결과물로 그려진다.',
+        '국가들은 각자의 이해로 움직인다. 빅토리아는 왕권과 의회, 드라코와 아슬란의 유산을 안고 내전을 겪고, 우르수스는 제국의 군사주의로, 염국은 상업과 감시의 도시로, 컬럼비아는 자본과 기술로, 사르곤은 사막과 종교로 테라의 지도를 나눈다.',
+        '그 사이에 카즈델이 있다. 살카즈의 왕국이자 마왕의 자리, 그리고 수천 년의 배신과 전쟁이 쌓인 땅. 아미야가 이 왕관을 받아들인 순간, 로도스 아일랜드는 더 이상 중립적인 의료 조직일 수 없게 된다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '테라를 이해하는 여섯 단어',
+      body: [
+        '명일방주의 용어는 의료와 전쟁, 종교가 겹쳐 있다. 이 여섯 단어가 세계의 뼈대다.'
+      ],
+      terms: [
+        { k: '오리지늄', v: '테라 문명의 연료이자 재앙의 근원. 막대한 에너지를 내지만 인체에 축적되면 광석병을 일으킨다.' },
+        { k: '광석병', v: '오리지늄에 장기 노출되어 생기는 질환. 몸이 결정화되며, 완치는 아직 불가능하다.' },
+        { k: '감염자', v: '광석병 환자에 대한 사회적 분류. 차별과 격리의 대상이며, 테라의 갈등은 대부분 이 차별에서 출발한다.' },
+        { k: '카타스트로피', v: '하늘에서 떨어지는 대규모 재앙. 지표를 파괴하고 이동도시를 강제로 움직이게 만든다.' },
+        { k: '이동도시', v: '재앙을 피해 움직이는 도시. 테라의 국가는 도시 자체를 정치·군사 단위로 삼는다.' },
+        { k: '재앙', v: '오리지늄과 함께 나타나는 자연 현상. 감염자 발생과 도시 이동의 근본 원인이다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'endfield', code: 'HG-002', shelf: 'hyper',
+  title: '명일방주: 엔드필드', spineTitle: '명일방주: 엔드필드',
+  latin: 'Arknights: Endfield', accent: '#a8944f', status: '서비스 중',
+  tags: ['탈로스 II', '관리자', '제강호', '통합 공업'],
+  width: 70, height: 258,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '행성 하나를 개척하는 회사',
+      body: [
+        '『명일방주: 엔드필드』의 무대는 테라가 아니라 행성 탈로스 II(Talos-II)다. 긴 세월 풍파를 겪은 이 행성에는 장대한 산맥과 물줄기, 그리고 ‘침식’이라 불리는 오염이 퍼져 있다. 인류는 이 땅에 정착지를 세우고 문명을 다시 잇기 위해 싸운다.',
+        '플레이어는 10년간의 동면에서 깨어난 전설적인 ‘관리자’다. 기억을 잃었지만 오리지늄을 다루는 특별한 능력을 지니고 있다. 관리자는 엔드필드 공업을 이끌고, 행성의 인프라를 복구하며 잃어버린 기술과 ‘미션 제로’의 기원을 추적한다.',
+        '거점은 인공 정지 궤도에 떠 있는 비행선 ‘제강호(O.M.V.)’다. 제강호의 중심에는 거대한 프로토콜 오리지늄이 자리 잡고 있고, 이를 기반으로 프로토콜 전송과 통합 공업 시스템이 가동된다. 지상을 내려다보며 원격으로 설비를 세우는 것이 이 게임의 기본 리듬이다.',
+        '장르는 3D 전략 RPG다. 최대 4명의 오퍼레이터로 분대를 꾸려 실시간으로 지휘하고, 개척지에는 자동화 생산 라인을 깐다. 시리즈의 세기말적 공업 감성을 3D로 확장한 작품이다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '동면에서 깨어난 관리자의 개척',
+      body: [
+        '이야기는 관리자가 10년의 동면에서 깨어나며 시작한다. 기억은 남아 있지 않고, 행성은 침식과 약탈자, 그리고 정체불명의 ‘앵커’로 어지러워져 있다. 엔드필드 공업의 인원들은 이 관리자를 중심으로 다시 모인다.',
+        '개척은 탐험과 생산의 순환으로 진행된다. 지역을 탐험해 자원을 확보하고, 공장을 지어 물자를 생산하고, 그 물자로 다시 더 먼 곳으로 나아간다. 막힌 길을 폭발물로 열고, 끊어진 다리를 건설하며, 정착지에 물자를 공급해 기술을 해금한다.',
+        '전투는 오퍼레이터의 스킬과 속성, 원소 시너지를 조합한 연쇄 콤보가 핵심이다. 팀원끼리 스킬 포인트를 공유하기 때문에, 누가 언제 스킬을 쓰느냐가 전투의 승패를 가른다. 적의 공격을 차단하거나 불균형 수치를 쌓아 처형기를 발동하는 액션 요소도 있다.',
+        '2026년 1월 22일 PC·모바일·플레이스테이션5로 전 세계 동시 출시되었다. 글로벌 사전 등록자는 3,500만 명을 넘었고, 출시와 함께 대규모 개척 콘텐츠와 공장 건설 시스템이 공개되었다. 이후 버전 업데이트로 탈로스 II의 새 지역과 ‘미션 제로’의 단서가 이어지고 있다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '엔드필드 공업과 행성의 이웃들',
+      body: [
+        '엔드필드 공업은 로도스 아일랜드의 자회사로 설립된 기업이다. 재앙이 휩쓸고 간 지역을 복원하고 폐허를 탐사하는 것이 주목적이며, 관리자는 이 회사의 최고 책임자로서 개척의 방향을 정한다.',
+        '감독관이자 공식 대변인인 펠리카, 위기 대책팀의 핵심 멤버 진천우, 중력을 제어하는 오리지늄 아츠를 쓰는 질베르타가 주요 동료로 활약한다. 로도스 아일랜드에서 길을 나선 케르처럼, 행성 곳곳에서 관리자를 찾아 합류하는 인물들도 있다.',
+        '행성에는 여러 세력이 있다. 개척자들이 모여 결성한 ‘연맹 공단’, 오랜 시간 탈로스 II에서 연구를 이어온 ‘홍산 과학원’, 그리고 조직화된 약탈자 집단. 이들은 개척의 이해관계에 따라 협력하거나 길을 막는다.',
+        '위협의 중심에는 ‘침식’과 ‘앵커’, 그리고 ‘아겔로스’가 있다. 침식은 땅과 생명을 오염시키고, 앵커는 지역을 붕괴시키는 원인으로 추적된다. 관리자는 이들의 근원을 파헤치면서 행성에 남겨진 ‘미션 제로’의 진실에 다가간다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '탈로스 II의 여섯 단어',
+      body: [
+        '이 작품의 용어는 공업과 개척의 언어다. 현장에서 가장 자주 쓰이는 것들만 모았다.'
+      ],
+      terms: [
+        { k: '탈로스 II', v: '엔드필드의 무대가 되는 행성. 긴 세월의 풍파로 인프라가 무너졌고, 침식과 앵커가 곳곳에 남아 있다.' },
+        { k: '관리자', v: '플레이어의 역할. 10년의 동면 끝에 깨어난 전설적 인물로, 오리지늄을 다루는 능력을 지녔다.' },
+        { k: '제강호', v: '탈로스 II의 인공 정지 궤도에 떠 있는 비행선. 엔드필드 공업의 본부이자 프로토콜 전송의 중추다.' },
+        { k: '프로토콜 오리지늄', v: '제강호의 중심에 있는 거대한 오리지늄. 프로토콜 전송과 통합 공업 시스템을 가동하는 동력원이다.' },
+        { k: '침식', v: '행성을 오염시키는 현상. 지역을 황폐화하고 생명을 위협하며, 개척의 최대 장애물이다.' },
+        { k: '통합 공업 시스템', v: '채굴부터 가공, 생산까지를 자동화하는 공장 시스템. 장비·폭발물·배터리·전술 아이템을 직접 생산한다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+window.LOSC_BOOKS = (window.LOSC_BOOKS || []).concat([
+
+/* ============================ MISC ============================ */
+{
+  id: 'bluearchive', code: 'MS-001', shelf: 'etc',
+  title: '블루 아카이브', spineTitle: '블루 아카이브',
+  latin: 'Blue Archive', accent: '#6fb3d9', status: '연재 중',
+  tags: ['키보토스', '샬레', '에덴조약', '데카그라마톤'],
+  width: 70, height: 266,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '학원도시 키보토스와 한 명의 선생',
+      body: [
+        '『블루 아카이브』의 무대는 키보토스(Kivotos)라는 학원도시다. 수많은 학교가 각자의 구역과 자치권을 갖고, 학생들은 총을 들고 다니며 문제를 해결한다. 총격전이 일상이지만 사망자는 나오지 않는다. 이 도시의 물리 법칙은 처음부터 그렇게 설정되어 있다.',
+        '플레이어는 키보토스에 파견된 ‘선생님’이 되어 연방학생회 직속 기관 ‘샬레(Schale)’의 고문을 맡는다. 샬레에는 AI 아로나가 있고, 선생님은 학생들의 문제를 함께 해결하며 각 학교와 관계를 쌓는다. 총력전과 작전은 게임의 전투 파트에 해당한다.',
+        '분위기는 밝고 유쾌하다. 학생들은 게임을 하고, 낙서를 하고, 밥을 먹고, 사소한 일로 다툰다. 그러나 그 아래에는 학원도시의 붕괴, 실종된 연방학생회장, 그리고 키보토스 바깥에서 오는 위협이 깔려 있다.',
+        '이 작품의 정서는 ‘어른이 된다는 것’에 대한 것이다. 선생님은 학생을 구원하는 영웅이 아니라, 실수하고 늦고 후회하는 어른이다. 그 어른이 끝까지 곁에 남는 것이 이 이야기의 해답이다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '여섯 개의 편, 최종편, 그리고 제2부',
+      body: [
+        '1부는 여러 편으로 나뉜다. Vol.1 대책위원회 편에서 아비도스 고등학교의 대책위원회 다섯 명과 만나고, Vol.2 태엽감는 꽃의 파반느 편에서 밀레니엄의 게임개발부와 ‘아리스’를 만난다. Vol.4 카르바노그의 토끼 편은 RABBIT 소대와 SR TACTICAL의 이야기다.',
+        '가장 큰 축은 Vol.3 에덴조약 편이다. 트리니티와 게헨나의 에덴조약, 아리우스 분교의 잔당, 그리고 베아트리체가 이끄는 세력이 얽힌다. 보충수업부와 아리우스 스쿼드의 관계, ‘잊혀진 신들을 위한 키리에’까지 이어지며 1부의 정서적 정점을 만든다.',
+        'Vol.5 백화요란 편은 백화요란 대축제를, Vol.6 흘러간 시간들의 오라토리오 편은 아리우스 분교의 후일담을 다룬다. 이어서 Final ‘그리고 모든 기적이 시작되는 곳’ 편에서 프레나파테스와의 결전이 벌어지고, Ex. 데카그라마톤 편에서 게마트리아의 예언자들과 ‘합일의 하늘’까지 이야기가 확장된다.',
+        '2026년 8월 18일 2부가 시작되었다. Vol.0 총학생회 편의 ‘살구꽃이 피는 어느 봄날에’가 문을 열었고, Ex. 로어추적 편이 이어졌다. 11월 10일에는 Vol.1 불꽃과 그림자 편의 1장 ‘게헨나를 다시 위대하게!’와 2장 ‘우리는 불꽃이 되어’가 열리며 게헨나 학원이 2부의 전면에 섰다. 12월 8일에는 Vol.2 오디세이아 편이 예고되어 있다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '학교가 곧 세력이다',
+      body: [
+        '선생님은 전투에 직접 나서지 않는다. 대신 학생들을 지휘하고, 그들이 자기 힘으로 문제를 풀도록 옆에 선다. 아로나는 샬레의 AI로 선생님을 보좌하고, 프라나는 최종편에서 합류하는 또 다른 안내자다.',
+        '아비도스 대책위원회는 시로코·호시노·세리카·노노미·아야네로 구성된다. 밀레니엄에는 게임개발부와 아리스, 세미나의 유즈·노아, 그리고 여러 연구 동아리가 있다. 트리니티는 구호기사단과 보충수업부, 게헨나는 만마전과 선도부, 백화요란은 백귀야행이 이끈다.',
+        '아리우스 분교는 1부의 비극을 상징한다. 사오리·미사키·히요리·아츠코로 이루어진 아리우스 스쿼드는 버려진 학교에서 자라며, Vol.6에서 마침내 ‘학생’의 일상을 되찾는다. 이들의 회복이 블루 아카이브의 윤리를 가장 잘 보여 준다.',
+        '적대 세력으로는 게마트리아의 예언자들(데카그라마톤)과 그 하위 조직, 카이저 그룹 같은 기업, 그리고 키보토스 바깥의 존재들이 있다. 이들은 대개 ‘더 나은 세계’를 내세우지만, 그 방식이 학생들의 일상을 파괴한다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '키보토스의 여섯 단어',
+      body: [
+        '학원도시의 규칙은 학교와 총, 그리고 어른의 관계로 이루어져 있다.'
+      ],
+      terms: [
+        { k: '키보토스', v: '수많은 학교가 모인 학원도시. 각 학교는 자치권과 무장력을 갖고, 연방학생회가 도시 전체를 조정한다.' },
+        { k: '샬레', v: '연방학생회 직속 기관. 선생님이 고문을 맡고, 아로나가 운영을 보좌하며 학생들의 의뢰를 처리한다.' },
+        { k: '선생님', v: '플레이어의 역할. 전투의 지휘자이자 학생들의 어른으로, 키보토스에서 유일하게 ‘어른 카드’를 쓸 수 있다.' },
+        { k: '아로나', v: '샬레의 AI. 선생님의 비서이자 안내자로, 밝은 말투로 작전과 일상을 지원한다.' },
+        { k: '에덴조약', v: '트리니티와 게헨나가 맺은 동맹. Vol.3의 사건 전체가 이 조약과 아리우스 분교의 배신에서 비롯된다.' },
+        { k: '데카그라마톤', v: '게마트리아의 예언자들이 이끄는 조직. ‘합일의 하늘’을 통해 키보토스 전체를 다시 쓰려 한다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'nikke', code: 'MS-002', shelf: 'etc',
+  title: '승리의 여신: 니케', spineTitle: '승리의 여신: 니케',
+  latin: 'GODDESS OF VICTORY: NIKKE', accent: '#d06a7a', status: '연재 중',
+  tags: ['방주', '랩쳐', '카운터스', '지상 탈환'],
+  width: 68, height: 262,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '지상을 잃은 인류와 인조 병기',
+      body: [
+        '『승리의 여신: 니케』의 세계에서 인류는 지상을 잃었다. 기계 생명체 ‘랩쳐(Rapture)’의 침공으로 지표는 점령되었고, 살아남은 사람들은 지하의 거대한 방주(Ark)에서 살아간다. 방주는 인류의 마지막 도시이자, 언젠가 지상을 되찾을 기지다.',
+        '인류의 반격 수단은 ‘니케’다. 인간을 본뜬 인조 병기로, 랩쳐와 싸우기 위해 만들어졌다. 니케는 강력하지만 인간과 같은 감정과 기억을 갖고, 그 사실이 매 작전마다 문제가 된다. 이 게임의 전투는 니케 부대를 지휘하는 슈팅 RPG로 진행된다.',
+        '플레이어는 방주의 신임 지휘관이 되어 니케 부대를 이끈다. 처음에는 규정과 명령에 따라 움직이지만, 니케들의 사연을 알게 되면서 ‘명령을 지키는 것’과 ‘사람을 지키는 것’ 사이에서 흔들린다.',
+        '분위기는 밝은 캐릭터 디자인과 어두운 세계관의 대비가 특징이다. 일상 파트는 코미디에 가깝고, 메인 스토리는 전쟁과 상실, 배신을 정면으로 다룬다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '세 차례의 지상 탈환 작전',
+      body: [
+        '이야기는 방주 내부의 정치와 군사 작전에서 출발한다. 지휘관은 최전선 부대에 배속되어 랩쳐와 싸우고, 방주 상층부의 이해관계와 현장의 생존 사이에서 갈등한다. 초반의 사건들은 ‘니케란 무엇인가’라는 질문을 조금씩 쌓아 올린다.',
+        '지상 탈환 작전은 여러 차례 시도된다. 작전마다 목표와 희생이 다르고, 성공과 실패가 반복된다. 그 과정에서 필그림(Pilgrim)이라 불리는 방주를 떠난 니케들, 그리고 랩쳐와 손잡은 ‘헤레틱’의 존재가 드러난다.',
+        '2026년 10월 29일, 4주년 업데이트로 메인 스토리 49장 ‘모든 것을 건 결전’과 50장 ‘우리는 위로 올라간다’가 열렸다. 제3차 지상 탈환 작전을 무대로 모든 니케가 집결해 랩쳐와 최종전을 벌이고, 방주를 둘러싼 긴 이야기가 한 매듭을 짓는다.',
+        '개발진은 이 결전이 끝이 아니라고 밝혔다. 50장까지를 ‘시즌 1’로, 그 이후를 ‘시즌 2’로 구분하고 2027년부터 새 시즌을 시작한다. 메인 스토리와 캠페인의 필드 진행 방식도 이야기 흐름에 맞춰 바뀔 예정이다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '카운터스, 필그림, 그리고 방주',
+      body: [
+        '카운터스 스쿼드는 지휘관과 가장 가까운 부대다. 라피, 아니스, 디젤, 네온으로 구성되며, 실패와 좌절을 겪으면서도 서로를 놓지 않는다. 이들의 관계가 이 게임의 감정적 중심이다.',
+        '필그림은 방주를 떠나 지상에서 살아남은 니케들이다. 스노우 화이트, 라푼젤, 홍련, 스칼렛처럼 오래된 전투를 견딘 이들이며, 방주의 규정 바깥에서 독자적으로 움직인다. 4주년에는 ‘마리안: 퀸’, ‘홍련: 신살’, ‘라푼젤: 생츄어리’가 필그림 니케로 등장했다.',
+        '헤레틱은 랩쳐와 결합한 니케다. 인류의 적이지만, 그 선택에는 저마다의 이유가 있다. 이 게임은 헤레틱을 단순한 악으로 그리지 않고, 방주가 버린 존재들의 다른 얼굴로 보여 준다.',
+        '방주 자체도 하나의 세력이다. 군사 조직과 정치 세력, 기업이 뒤섞여 있고, 지휘관은 그 안에서 작전과 생존을 동시에 처리해야 한다. 아크(Ark)라 불리는 상위 권력은 지상 탈환의 명분과 실제 이해관계가 다르다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '방주의 여섯 단어',
+      body: [
+        '니케의 세계는 군사 용어와 종교적 은유가 섞여 있다. 이 여섯 단어로 방주의 좌표가 잡힌다.'
+      ],
+      terms: [
+        { k: '랩쳐', v: '지상을 점령한 기계 생명체. 인류의 적이며, 니케가 싸우는 대상이다.' },
+        { k: '니케', v: '랩쳐에 대항하기 위해 만들어진 인조 병기. 인간과 같은 감정과 기억을 지닌다.' },
+        { k: '방주', v: '지하에 세워진 인류 최후의 도시. 지상 탈환 작전의 기지이자 정치의 무대다.' },
+        { k: '아크', v: '방주의 상위 권력. 탈환 작전의 명분과 실제 이해관계가 어긋나는 지점을 만든다.' },
+        { k: '필그림', v: '방주를 떠나 지상에서 살아남은 니케. 규정 밖에서 독자적으로 움직인다.' },
+        { k: '헤레틱', v: '랩쳐와 결합한 니케. 인류의 적이지만, 그 선택에는 저마다의 사연이 있다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'dragontraveler', code: 'MS-003', shelf: 'etc',
+  title: '그놈은 드래곤', spineTitle: '그놈은 드래곤',
+  latin: 'Dragon Traveler', accent: '#d09a4a', status: '서비스 중',
+  tags: ['악룡', '지크프리트', '미드햄', '환령'],
+  width: 64, height: 252,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '공주가 용의 굴 문을 걷어차다',
+      body: [
+        '『그놈은 드래곤』은 이세계 코미디를 표방하는 방치형 수집 RPG다. 무대는 ‘환계산(幻界山)’이라 불리는 세계로, 왕국과 마법, 용과 공주 같은 판타지의 문법이 그대로 존재한다. 다만 그 문법이 매번 비틀린다.',
+        '이야기의 출발점은 단순하다. 산 아래 왕국 미드햄의 공주가 전설의 용을 잡겠다고 나서고, 용의 굴 문을 걷어차고 들어간다. 그런데 그 안에 있던 것은 위엄 있는 악룡이 아니라, 봉인된 채 오래 누워 지내던 폐인의 용이었다.',
+        '플레이어는 그 용, 즉 ‘반지의 소유자’가 되어 공주 일행과 함께 환계산을 여행한다. 주인공은 강력한 존재지만 매사에 귀찮어하고, 주변 인물들이 그를 끌고 다니며 사건을 만든다. 코미디의 축은 이 온도차다.',
+        '전투는 방치형으로, ‘환령’이라 불리는 소환 존재들을 모아 편성한다. 세계 각지의 신화와 전설에서 온 인물들이 환령으로 등장하고, 이들이 용사 일행과 함께 싸운다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '환계산의 여정과 공주의 성장',
+      body: [
+        '이야기는 공주 지크프리트가 용의 굴에 들어오면서 시작된다. 그녀는 초대 용사 지크룬트의 피를 이어받은 미드햄의 유일한 공주로, 어릴 적부터 전설을 듣고 자라며 자신도 용사가 되어 백성을 지키겠다는 꿈을 품고 있었다.',
+        '여정에는 길잡이 요정 베르와 지크프리트의 오빠 지크문트가 합류한다. 오빠는 여동생을 걱정하면서도 매번 사고를 수습하고, 요정은 길을 안내하면서도 상황을 즐긴다. 용은 이들을 따라다니며 한숨을 쉰다.',
+        '스토리는 짧은 에피소드로 빠르게 진행된다. 한 화가 몇 분 안에 끝나고, 공주와 용이 서로를 디스하며 사건을 해결하는 구조다. 그 사이에 왕국의 정치, 다른 종족과 국가의 이해관계, 그리고 용의 봉인에 얽힌 과거가 조금씩 드러난다.',
+        '메인 스토리를 진행하면 공주 지크프리트가 성장한다. 5장을 클리어하면 ‘영웅왕’으로, 9장을 클리어하면 ‘드래곤 슬레이어’로 진화하며 새로운 외형과 전투 능력을 얻는다. 용사가 되려는 소녀의 이야기가 게임의 성장 축과 맞물려 있다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '용, 공주, 그리고 환령들',
+      body: [
+        '주인공은 봉인되어 있던 전설의 악룡이다. 플레이어는 이 용의 시점으로 세계를 보며, ‘반지의 소유자’라는 이름으로 각성한다. 강력하지만 의욕이 없고, 사건이 터지면 결국 나서게 되는 전형적인 츤데레형 주인공이다.',
+        '지크프리트는 미드햄의 공주이자 이 이야기의 실질적 주인공이다. 시원하고 당찬 성격으로, 자신이 옳다고 믿는 일은 끝까지 밀어붙인다. 용에게는 가장 성가신 존재이자, 가장 든든한 동료다.',
+        '지크문트는 지크프리트의 오빠로, 여동생의 무모한 행동을 늘 걱정한다. 베르는 길잡이 요정으로, 여정의 안내와 정보 제공을 맡는다. 이 둘이 공주와 용 사이의 완충재 역할을 한다.',
+        '환령은 세계 각지의 신화에서 소환된 존재들이다. 포세이돈, 아테나, 헤라클레스, 멜리나처럼 이름이 알려진 인물들이 각자의 속성과 역할로 편성된다. 미드햄 왕국과 세계수, 그리고 용의 봉인은 이후 이야기의 주요 키워드로 남는다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '환계산의 여섯 단어',
+      body: [
+        '이 세계의 용어는 대부분 판타지의 익숙한 어휘다. 다만 이 게임에서는 그 익숙함이 웃음의 재료가 된다.'
+      ],
+      terms: [
+        { k: '환계산', v: '이야기의 무대가 되는 세계. 왕국과 마법, 용과 공주가 공존하는 판타지 세계다.' },
+        { k: '반지의 소유자', v: '봉인된 악룡인 플레이어의 호칭. 반지를 매개로 세계와 연결되어 있다.' },
+        { k: '환령', v: '세계 각지의 신화에서 소환된 존재. 방치형 전투의 주력으로 편성된다.' },
+        { k: '미드햄', v: '산 아래 왕국. 공주 지크프리트가 태어난 곳이며, 초대 용사 지크룬트의 혈통이 이어진다.' },
+        { k: '용사', v: '왕국을 지키는 전사. 지크프리트가 동경하는 존재이며, 그녀의 성장 경로이기도 하다.' },
+        { k: '세계수', v: '환계산의 근간을 이루는 나무. 왕국과 종족, 용의 봉인에 얽힌 설정의 축이다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'nte', code: 'MS-004', shelf: 'etc',
+  title: '이환', spineTitle: '이환',
+  latin: 'Neverness to Everness', accent: '#8a7fd0', status: '서비스 중',
+  tags: ['헤테로 시티', '이상 현상', '이능자', '에이본'],
+  width: 66, height: 258,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '평범한 도시의 이면에 있는 것',
+      body: [
+        '『이환』의 무대는 가상의 현대 도시 ‘헤테로 시티(Hetero City)’다. 관광지와 구시가지, 금융 중심지와 주거 지역이 유기적으로 이어져 있고, 도시는 실제로 살아 있는 것처럼 움직인다. 문제는 그 이면이다.',
+        '이 도시에서는 ‘이상 현상’이 일상처럼 발생한다. 공간이 뒤틀리고, 사람이 사라지고, 물건이 스스로 움직인다. 이상 현상은 오래전부터 ‘서클’이라는 조직이 관리해 왔지만, 40년 전의 대규모 이상 재해 이후 일반인에게도 알려졌다.',
+        '플레이어는 기억을 잃은 이능력자 ‘제로’가 되어 헤테로 시티에 도착한다. 제로는 이상의 존재를 감지하고, 인간이 아닌 조력자 ‘오디티’와 대화할 수 있다. 이 능력 때문에 여러 조직이 제로를 주목한다.',
+        '게임은 도시 생활과 초자연 서사를 결합한다. 차를 사고 집을 꾸미고 카페를 운영하는 일상과, 이상 공간에 들어가 괴이를 해결하는 사건이 같은 도시에서 이어진다. 밝은 낮의 도시와 뒤틀린 밤의 도시가 대비된다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '이상 헌터의 도시 생활',
+      body: [
+        '이야기는 제로가 헤테로 시티에 도착하면서 시작된다. 이상관리국의 본부가 있는 이 도시에서, 제로는 의뢰를 받아 이상 현상을 조사하고 해결한다. 초반의 사건들은 하나의 도시 전설처럼 보이지만, 점차 40년 전 재해와 연결된다.',
+        '이상 현상은 단순한 몬스터 퇴치가 아니다. 병원이나 학교처럼 공간 자체가 변형되고, 조건을 만족해야 접근할 수 있으며, 퍼즐과 추리, 공포의 요소가 결합된다. 사건마다 플레이 방식이 달라지는 것이 이 게임의 특징이다.',
+        '『이환』은 2026년 4월 29일 PC·PS5·모바일로 글로벌 출시되었다. 호타 스튜디오가 개발하고 퍼펙트 월드가 퍼블리싱했으며, 언리얼 엔진 5 기반의 도시 구현이 큰 화제가 되었다. 출시와 함께 신규 캐릭터 ‘치즈’가 무료로 지급되었다.',
+        '출시 이후에는 도시 콘텐츠가 확장되었다. 전철과 버스, 차량 운전, 날씨와 시간대 조절, 수배와 구치소 시스템, 카레이싱과 마작 같은 멀티 콘텐츠가 추가되었다. 메인 스토리는 도시의 비밀과 제로의 과거를 향해 이어진다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '관리국, 에이본, 그리고 도시의 얼굴',
+      body: [
+        '이상관리국은 이상 현상과 이능자를 관리하는 공식 기관이다. 헤테로 시티에 본부를 두고, 이상 사건을 처리하며 이능자를 등록·감시한다. 제로는 이 기관과 협력하면서도 그 속내를 의심한다.',
+        '에이본(Eibon)은 제로가 몸담는 헌터 조직이다. 자유로운 분위기의 구성원들이 각자의 능력으로 이상 사건을 해결하며, 나나리 콜린스와 점장 호토리 같은 인물이 중심에 있다. 이들의 관계가 도시 생활 파트의 축이다.',
+        '서클은 이상 현상을 오래전부터 관리해 온 조직이다. 40년 전 재해 이후 그 역할이 흔들렸고, 지금은 관리국과 다른 방식으로 도시에 개입한다. 이 게임의 정치적 긴장은 대부분 이 두 조직의 입장 차이에서 나온다.',
+        '그 밖에 카페와 상점, 레이싱 팀, 마작장 같은 도시의 작은 조직들이 있다. 이들은 사건의 당사자이거나 목격자이며, 제로는 이들과의 관계를 통해 도시의 진실에 접근한다. 오디티는 인간이 아닌 조력자로, 제로에게만 보이는 존재다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '헤테로 시티의 여섯 단어',
+      body: [
+        '도시의 규칙은 ‘이상’이라는 단어 하나에서 갈라져 나온다.'
+      ],
+      terms: [
+        { k: '이상 현상', v: '설명할 수 없는 초자연적 사건. 공간 왜곡, 물체 변형, 실종 등 다양한 형태로 나타난다.' },
+        { k: '이능자', v: '이상에 대응하는 힘을 지닌 사람. 관리국에 등록되며, 이상 사건 해결의 핵심 전력이다.' },
+        { k: '아크', v: '캐릭터가 장비하는 이상 현상. 고체·액체·기체·결합·플라즈마 유형으로 나뉘고, 능력치와 고유 효과를 준다.' },
+        { k: '오디티', v: '인간이 아닌 조력자. 제로는 이들과 대화할 수 있고, 이 능력이 사건 해결의 열쇠가 된다.' },
+        { k: '에스퍼 사이클', v: '속성이 다른 파티원의 서포트 스킬로 쌓이는 연계 게이지. 가득 차면 캐릭터별 추가 효과가 발동한다.' },
+        { k: '헤테로 시티', v: '이환의 무대가 되는 현대 도시. 관광지와 구시가지, 금융가가 공존하며 이상 현상이 일상처럼 발생한다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'silverpalace', code: 'MS-005', shelf: 'etc',
+  title: '실버 팰리스', spineTitle: '실버 팰리스',
+  latin: 'Silver Palace', accent: '#a9b3c2', status: '출시 예정',
+  tags: ['실버니아', '탐정', '실버리움', '빅토리아'],
+  width: 68, height: 264,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '가스등이 밝히는 탐정의 도시',
+      body: [
+        '『실버 팰리스』의 무대는 빅토리아 시대의 미학을 바탕으로 한 도시 ‘실버니아(Silvernia)’다. 안개와 가스등, 마차와 증기 기관, 계급과 사교가 공존하는 도시에 동화적 판타지가 겹쳐 있다. 거리에는 우화 속 인물을 닮은 사람들이 걷는다.',
+        '이 도시를 바꾼 것은 ‘실버리움(Silverium)’이라는 자원이다. 한때 작은 마을이던 실버니아는 이 광물 덕분에 발명과 상업의 세계적 중심지가 되었다. 실버리움으로 움직이는 태엽 교통수단과 ‘리액터’ 기기가 거리를 채운다.',
+        '부는 경쟁을 불렀다. 기업과 지하 조직, 귀족과 교단이 실버리움의 지배권을 두고 다투고, 허약한 사법 체계는 그 뒤를 겨우 따라간다. 그 틈에서 탐정의 시대가 열린다. 사건은 끊이지 않고, 진실을 찾는 일은 위험하고 값비싸다.',
+        '플레이어는 한때 명성을 떨쳤던 탐정이 되어 3년 만에 실버니아로 돌아온다. 가족의 죽음에 얽힌 진실을 좇는 탐정의 사무소가 다시 문을 열고, 옛 친구와 새로운 인연이 그 앞에 모인다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '귀환, 그리고 첫 번째 사건',
+      body: [
+        '도입부는 ‘탐정의 황금시대’다. 여왕 펠리아나의 치세 아래 도시는 번영하지만, 그 번영의 뒤에는 실버리움을 둘러싼 이해관계가 얽혀 있다. 탐정은 끔찍한 사건 이후 실버니아를 떠났다가 돌아와 사무소를 다시 연다.',
+        '첫 사건은 ‘이름 없는 재’ 사건으로 불린다. 버려진 공장에서 신원 미상의 시신이 발견되면서 수사가 시작되고, 로린 경감이 이 사건을 탐정에게 맡긴다. 현장의 증거와 증언이 서로 어긋나고, 사건은 도시 상층부의 이해관계로 이어진다.',
+        '수사는 ‘기이 사건 추론’ 시스템으로 진행된다. 증거를 모아 단서판에 추론을 구성하고, 선택한 증거와 추론에 따라 결말이 달라진다. 한 결말을 본 뒤에도 단서판을 초기화해 다른 진실을 추적할 수 있다.',
+        '전투는 실시간 캐릭터 전환과 QTE 연계로 이루어진다. 적의 허를 찌르는 ‘기습’, 공격을 받아치는 ‘무력화’, 빈틈을 노리는 ‘처형기’가 핵심이고, 파티의 다른 파트너와 속성이 다른 ‘리액터’를 활용해 전략을 짠다. 도시 탐험은 LS 말을 소환해 달리거나 기류를 타고 활공하는 방식이다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '탐정, 동료, 그리고 도시의 세력',
+      body: [
+        '탐정인 플레이어는 사무소를 거점으로 도시를 누빈다. 사무소는 일터이자 집이고, 술집과 카페에서는 소문과 단서를 얻는다. 옛 친구는 재회를 기다리고, 새로운 인연은 첫 만남을 앞두고 있다.',
+        '공개된 인물로는 신시아 2세, 알프, 아르고스가 사무소 주변에 있고, 로른·렉스·그라티아·벤담이 법과 권력의 축에 있다. 도시의 아래쪽과 연구에는 신데렐라·그림·덜커덩 팀장·퍼소·구시아가, 무도회장에는 ‘붉은 장미’가 자리한다.',
+        '세력은 크게 네 갈래다. 실버리움을 독점하려는 기업, 지하 조직, 왕실 관계자, 그리고 종교 집단. 여기에 인간으로 위장하지만 고순도 실버리움에 의해 변이한 ‘메탈 블러드’와, 같은 깃발 아래 모인 느슨한 연합 ‘바위단’이 더해진다.',
+        '장소도 세력만큼 중요하다. 귀족구의 교통 요지인 모르그 거리는 여러 계층이 뒤섞여 어느 한 세력도 완전히 지배하지 못하는 곳이다. 탐정은 이 거리에서 사건의 실마리와 도시의 얼굴을 함께 얻는다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '실버니아의 여섯 단어',
+      body: [
+        '출시 전 공개된 정보로 정리한 용어다. 정식 서비스에서 설명이 더해질 수 있다.'
+      ],
+      terms: [
+        { k: '실버리움', v: '실버니아 번영의 근원인 신비한 원소. 교통과 기계, 리액터를 움직이며, 고순도는 인체를 변이시킨다.' },
+        { k: '리액터', v: '실버리움으로 작동하는 장치. 캐릭터가 전투에서 속성을 다루게 해 주며, 무기의 성질을 바꾸기도 한다.' },
+        { k: '스피노트로드', v: '실버리움을 전기로 바꾸는 반응로. 도시의 전력과 산업을 떠받치며, 전담 정비 조직이 존재한다.' },
+        { k: 'LS 말', v: '실버리움으로 움직이는 탈것. 도심을 질주하고 드리프트할 수 있는 탐정의 이동 수단이다.' },
+        { k: '메탈 블러드', v: '인간으로 위장하지만 고순도 실버리움에 의해 변이한 존재. 도시의 비밀과 깊게 얽혀 있다.' },
+        { k: '모르그 거리', v: '귀족구의 교통 요지. 여러 계층과 세력이 모여 어느 한쪽도 완전히 지배하지 못하는 탐정의 주요 무대다.' }
+      ]
+    }
+  ]
+},
+
+{
+  id: 'ananta', code: 'MS-006', shelf: 'etc',
+  title: '무한대', spineTitle: '무한대 ANANTA',
+  latin: 'ANANTA', accent: '#c96f57', status: '출시 예정',
+  tags: ['신계시', '카오스', '대책국', '어반 오픈월드'],
+  width: 72, height: 268,
+  chapters: [
+    {
+      title: '세계관 개요',
+      sub: '해변 도시와 그림자 속의 균열',
+      body: [
+        '『무한대』의 무대는 따뜻한 햇살이 비치는 해변 도시 ‘신계시(Nova City)’다. 화려한 애니메이션 스타일의 현대 도시로, 상업지구와 해안, 고가 철도와 옥상 플랫폼이 층층이 겹쳐 있다. 표면만 보면 평범한 관광 도시다.',
+        '그 이면에서 ‘카오스(Chaos)’가 공간을 침식한다. 카오스는 근원이 밝혀지지 않은 이상 오염 에너지로, 현실을 왜곡하고 정신을 침식하며 물질을 변이시킨다. 카오스가 쏟아지는 공간 균열은 도시 곳곳에 무작위로 열린다.',
+        '플레이어는 카오스 대책국(A.C.D.)의 신임 캡틴이 되어 신계시에 도착한다. 첫 출근 날 회사가 문을 닫고, 교통체증 속에서 최고 등급 카오스를 잡아 인플루언서가 되는 등, 이 도시의 하루는 예측 불가능하다. 임무는 특별조사팀을 재건하는 것.',
+        '장르는 어반 오픈월드 RPG다. 로프 액션과 다양한 탈것, 주변 사물을 활용하는 시네마틱 전투가 특징이며, 도시 생활과 초자연 사건이 같은 공간에서 벌어진다. 정식 출시는 2027년 1월 15일로 확정되어 있다.'
+      ]
+    },
+    {
+      title: '메인 스토리 연대기',
+      sub: '프로젝트 무겐에서 무한대까지',
+      body: [
+        '이 작품은 2023년 8월, 코드명 ‘프로젝트 무겐(Project Mugen)’으로 처음 공개되었다. 어반 판타지 세계관의 오픈월드와 로프 액션, 높은 그래픽 완성도가 화제가 되었고, 공개 영상만으로 큰 기대를 모았다.',
+        '2024년 11월 29일 정식 게임명이 『무한대』로 확정되었고, 일주일 뒤 게임플레이 트레일러와 함께 글로벌 사전예약이 시작되었다. 공식 홈페이지 기준 사전예약자는 빠르게 600만 명을 넘어섰다. 넷이즈 산하의 네이키드 레인이 개발한다.',
+        '이야기의 도입은 ‘취임’이다. 해산 위기의 특별조사팀을 맡은 신임 캡틴이 첫 임무에서 광(狂) 등급 카오스체와 조우하고, 이를 해결한 영상이 도시의 화제가 된다. 이후 동료들을 모으며 도시의 이상 사건을 처리하고, 견마사로 추정되는 조직과 유성 재앙의 진실을 추적한다.',
+        '2027년 1월 15일 글로벌 정식 출시가 확정되었다. 공개된 게임플레이에서는 클럽과 밴드 공연, 헬스장, 길거리 농구, 해변, 다트 같은 도시 생활 콘텐츠와, 게임 속 SNS를 통한 사건 파악이 소개되었다. 정식 서비스의 최종 서사는 아직 공개되지 않았다.'
+      ]
+    },
+    {
+      title: '핵심 세력 및 인물',
+      sub: '대책국과 신계시의 얼굴들',
+      body: [
+        '카오스 대책국(A.C.D.)은 신계시의 이상 사건을 처리하는 공식 기관이다. 이능자를 관리하고 균열을 통제하며 도시의 질서를 유지한다. 플레이어는 이 기관의 캡틴으로서 특별조사팀을 다시 세우는 임무를 맡는다.',
+        '공개된 캐릭터로는 타피, 딜라, 밴시, 메카니카, 앨런, 라이카, 아일린, 링고가 있다. 각자 다른 능력과 역할을 갖고 있으며, 도시 생활과 전투 양쪽에서 캡틴을 돕는다. 일부는 특정 구역의 정보나 물류를 담당한다.',
+        '신계시에는 대책국 외에도 여러 집단이 있다. 카오스를 숭배하거나 이용하려는 조직, 도시의 물류와 정보를 장악한 회색지대 세력, 그리고 카오스와 유성 재앙에 얽힌 정체불명의 존재들. 이들의 이해관계가 사건의 방향을 바꾼다.',
+        '도시 자체도 하나의 인물처럼 묘사된다. 지상의 상업지구, 고공의 옥상과 공중 다리, 지하의 터널과 폐공장. 카오스 농도가 높은 지하로 갈수록 도시의 진실이 짙어지고, 캡틴은 그곳에서 자신의 두 번째 인생을 마주한다.'
+      ]
+    },
+    {
+      title: '아카이브 용어집',
+      sub: '신계시의 여섯 단어',
+      body: [
+        '출시 전 공개된 정보로 정리한 용어다. 정식 서비스에서 세부 설정이 보강될 수 있다.'
+      ],
+      terms: [
+        { k: '카오스', v: '신계시에 만연한 이상 오염 에너지. 현실을 왜곡하고 정신을 침식하며 물질을 변이시킨다.' },
+        { k: '균열', v: '카오스가 쏟아져 나오는 공간의 틈. 지하와 폐허, 골목, 해안 등에 무작위로 열린다.' },
+        { k: '이능자', v: '카오스 노출로 초능력을 각성한 인류. 카오스에 대항하는 핵심 전력이며 대책국이 관리한다.' },
+        { k: 'A.C.D.', v: '카오스 대책국. 이상 사건을 처리하고 이능자와 균열을 통제하는 신계시의 공식 기관이다.' },
+        { k: '신계시', v: '무한대의 무대가 되는 해변 도시. 상업지구와 고공, 지하가 겹쳐 있는 어반 오픈월드다.' },
+        { k: '등급', v: '카오스와 카오스체의 위험도 분류. ‘광(狂)’ 등급은 도시 단위의 위협으로 다뤄진다.' }
+      ]
+    }
+  ]
+}
+
+]);
+
+/* ============================================================
+   Library of Subculture — app engine
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var SHELVES = [
+    { id: 'all',   name: '전체 서고',      lat: 'All Volumes',      accent: '#c9a45f' },
+    { id: 'pm',    name: '프로젝트 문',    lat: 'Project Moon',     accent: '#b8504a' },
+    { id: 'band',  name: '부시로드·음악',  lat: 'Bushiroad & Sound', accent: '#c07ab4' },
+    { id: 'hoyo',  name: '호요버스',       lat: 'HoYoverse',        accent: '#5fb0c4' },
+    { id: 'hyper', name: '명일방주',       lat: 'Hypergryph',       accent: '#cf8b3f' },
+    { id: 'etc',   name: '그 외 서고',     lat: 'Miscellany',       accent: '#9aae87' }
+  ];
+
+  var STORE_READ = 'losc.v1.read';
+  var STORE_MARK = 'losc.v1.marks';
+  var STORE_POS  = 'losc.v1.pos';
+
+  var books = window.LOSC_BOOKS || [];
+  var state = {
+    shelf: 'all',
+    query: '',
+    markOnly: false,
+    read: [],
+    marks: [],
+    pos: {},
+    currentId: null,
+    chapter: 0
+  };
+
+  /* ---------- tiny helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function make(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function has(arr, v) { return arr.indexOf(v) !== -1; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function loadStore() {
+    try {
+      var r = JSON.parse(localStorage.getItem(STORE_READ) || '[]');
+      var m = JSON.parse(localStorage.getItem(STORE_MARK) || '[]');
+      var p = JSON.parse(localStorage.getItem(STORE_POS) || '{}');
+      if (r instanceof Array) state.read = r;
+      if (m instanceof Array) state.marks = m;
+      if (p && typeof p === 'object') state.pos = p;
+    } catch (e) { /* storage unavailable: stay in-memory */ }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+  }
+
+  function bookById(id) {
+    for (var i = 0; i < books.length; i++) {
+      if (books[i].id === id) return books[i];
+    }
+    return null;
+  }
+  function shelfOf(id) {
+    for (var i = 0; i < SHELVES.length; i++) {
+      if (SHELVES[i].id === id) return SHELVES[i];
+    }
+    return SHELVES[0];
+  }
+
+  /* ---------- search index ---------- */
+  function indexOfBook(b) {
+    if (b._idx) return b._idx;
+    var parts = [b.title, b.latin, b.tags.join(' '), b.status];
+    for (var i = 0; i < b.chapters.length; i++) {
+      var c = b.chapters[i];
+      parts.push(c.title, c.sub || '');
+      for (var j = 0; j < c.body.length; j++) parts.push(c.body[j]);
+      if (c.terms) {
+        for (var k = 0; k < c.terms.length; k++) {
+          parts.push(c.terms[k].k, c.terms[k].v);
+        }
+      }
+    }
+    b._idx = parts.join(' \n ').toLowerCase();
+    return b._idx;
+  }
+
+  function matchChapter(b, q) {
+    for (var i = 0; i < b.chapters.length; i++) {
+      var c = b.chapters[i];
+      var text = (c.title + ' ' + (c.sub || '') + ' ' + c.body.join(' ')).toLowerCase();
+      if (c.terms) {
+        for (var t = 0; t < c.terms.length; t++) {
+          text += ' ' + c.terms[t].k + ' ' + c.terms[t].v;
+        }
+      }
+      var at = text.indexOf(q);
+      if (at !== -1) {
+        var start = Math.max(0, at - 34);
+        return {
+          chapter: c.title,
+          snippet: (start > 0 ? '…' : '') + text.slice(start, at + q.length + 46).replace(/\s+/g, ' ') + '…'
+        };
+      }
+    }
+    return null;
+  }
+
+  /* ---------- filtering ---------- */
+  function visibleBooks() {
+    var q = state.query;
+    return books.filter(function (b) {
+      if (state.markOnly && !has(state.marks, b.id)) return false;
+      if (state.shelf !== 'all' && b.shelf !== state.shelf) return false;
+      if (q && indexOfBook(b).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  /* ---------- render: filters ---------- */
+  function renderFilters() {
+    var wrap = $('filters');
+    wrap.innerHTML = '';
+    SHELVES.forEach(function (s) {
+      var n = s.id === 'all' ? books.length : books.filter(function (b) { return b.shelf === s.id; }).length;
+      var btn = make('button', 'pill' + (state.shelf === s.id ? ' on' : ''));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', state.shelf === s.id ? 'true' : 'false');
+      if (s.id !== 'all') {
+        var dot = make('span', 'dot');
+        dot.style.setProperty('--c', s.accent);
+        btn.appendChild(dot);
+      }
+      btn.appendChild(make('span', '', s.name));
+      btn.appendChild(make('i', '', String(n)));
+      btn.addEventListener('click', function () {
+        state.shelf = s.id;
+        renderFilters();
+        renderShelves();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---------- render: shelves ---------- */
+  function buildSpine(b, i) {
+    var sp = make('div', 'spine' + (has(state.read, b.id) ? ' is-read' : ''));
+    sp.style.setProperty('--c', b.accent);
+    sp.style.setProperty('--w', b.width + 'px');
+    sp.style.setProperty('--h', b.height + 'px');
+    sp.setAttribute('role', 'button');
+    sp.setAttribute('tabindex', '0');
+    sp.setAttribute('aria-label', b.title + ' 펼치기');
+    sp.dataset.id = b.id;
+
+    var mark = make('button', 'mark' + (has(state.marks, b.id) ? ' on' : ''));
+    mark.type = 'button';
+    mark.textContent = has(state.marks, b.id) ? '★' : '☆';
+    mark.setAttribute('aria-label', b.title + ' 책갈피');
+    mark.setAttribute('aria-pressed', has(state.marks, b.id) ? 'true' : 'false');
+    mark.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      toggleMark(b.id);
+      mark.textContent = has(state.marks, b.id) ? '★' : '☆';
+      mark.className = 'mark' + (has(state.marks, b.id) ? ' on' : '');
+      mark.setAttribute('aria-pressed', has(state.marks, b.id) ? 'true' : 'false');
+    });
+    sp.appendChild(mark);
+
+    var glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    glyph.setAttribute('class', 'glyph');
+    glyph.setAttribute('viewBox', '0 0 20 20');
+    glyph.setAttribute('aria-hidden', 'true');
+    var g1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    g1.setAttribute('d', 'M6 4.2h2.1v11.6H6zM9.3 4.2h1.5v11.6H9.3zM11.9 4.2h1.9c.7 0 1.1.5 1.1 1.1v9.4c0 .6-.4 1.1-1.1 1.1h-1.9z');
+    g1.setAttribute('fill', 'currentColor');
+    glyph.appendChild(g1);
+    sp.appendChild(glyph);
+
+    var bandTop = make('div', 'band top');
+    sp.appendChild(bandTop);
+
+    var box = make('div', 'titlebox');
+    var label = b.spineTitle || b.title;
+    var title = make('div', 'title');
+    var glyphCount = label.replace(/\s/g, '').length;
+    var room = b.height - 120;
+    var fsize = Math.min(16, room / (glyphCount * 1.1));
+    title.style.fontSize = Math.max(9, fsize).toFixed(1) + 'px';
+    for (var gi = 0; gi < label.length; gi++) {
+      var ch = label.charAt(gi);
+      if (ch === ' ') { title.appendChild(make('span', 'gap')); }
+      else { title.appendChild(make('span', '', ch)); }
+    }
+    box.appendChild(title);
+    sp.appendChild(box);
+
+    var code = make('div', 'code', b.code);
+    sp.appendChild(code);
+
+    var bandBot = make('div', 'band bot');
+    sp.appendChild(bandBot);
+
+    var readline = make('div', 'readline');
+    sp.appendChild(readline);
+
+    var tip = make('div', 'tip');
+    tip.appendChild(make('b', '', b.title));
+    tip.appendChild(make('span', 'lat', b.latin));
+    var row = make('div', 'row');
+    row.appendChild(make('span', '', b.code));
+    row.appendChild(make('span', '', '4 CHAPTERS'));
+    row.appendChild(make('span', '', b.status));
+    tip.appendChild(row);
+    tip.appendChild(make('div', 'tags', b.tags.join(' · ')));
+    tip.appendChild(make('div', 'open', '눌러서 펼치기 →'));
+    sp.appendChild(tip);
+
+    function activate() { pullAndOpen(sp, b.id); }
+    sp.addEventListener('click', activate);
+    sp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        ev.preventDefault();
+        activate();
+      }
+    });
+    return sp;
+  }
+
+  function renderShelves() {
+    var host = $('shelves');
+    var list = visibleBooks();
+    host.innerHTML = '';
+
+    $('searchsum').classList.toggle('hidden', !state.query && !state.markOnly);
+    if (state.query || state.markOnly) {
+      var s = $('searchsum');
+      s.innerHTML = '';
+      if (state.query) {
+        s.appendChild(make('span', '', '‘' + state.query + '’ 검색 결과'));
+        var b1 = make('b', '', String(list.length) + '권');
+        s.appendChild(b1);
+      } else {
+        s.appendChild(make('span', '', '★ 책갈피한 책'));
+        s.appendChild(make('b', '', String(list.length) + '권'));
+      }
+      s.appendChild(make('span', 'kbd', 'ENTER 로 서가 초기화 없음'));
+      var hint = s.querySelector('.kbd');
+      if (hint) hint.textContent = 'ESC 로 닫기';
+    }
+
+    $('empty').classList.toggle('hidden', list.length > 0);
+
+    var groups = SHELVES.filter(function (s) { return s.id !== 'all'; });
+    var shelfNo = 0;
+    groups.forEach(function (g) {
+      var items = list.filter(function (b) { return b.shelf === g.id; });
+      if (!items.length) return;
+      shelfNo++;
+      var block = make('section', 'shelf-block');
+      block.style.animationDelay = (shelfNo * 0.05) + 's';
+
+      var head = make('div', 'shelf-head');
+      head.style.setProperty('--c', g.accent);
+      head.appendChild(make('span', 'no', 'SHELF ' + pad2(shelfNo)));
+      head.appendChild(make('span', 'accentbar'));
+      head.appendChild(make('h3', '', g.name));
+      head.appendChild(make('span', 'lat', g.lat));
+      head.appendChild(make('span', 'cnt', pad2(items.length) + ' VOLS'));
+      block.appendChild(head);
+
+      var shelf = make('div', 'shelf');
+      items.forEach(function (b, i) { shelf.appendChild(buildSpine(b, i)); });
+      var room = make('div', 'empty-room');
+      shelf.appendChild(room);
+      shelf.appendChild(make('div', 'bookend'));
+      block.appendChild(shelf);
+      host.appendChild(block);
+    });
+  }
+
+  /* ---------- stats ---------- */
+  function updateStat() {
+    var st = $('stat');
+    st.innerHTML = '';
+    st.appendChild(document.createTextNode('읽음 '));
+    var b = make('b', '', String(state.read.length));
+    st.appendChild(b);
+    st.appendChild(document.createTextNode(' / ' + books.length));
+  }
+
+  /* ---------- toggles ---------- */
+  function toggleMark(id) {
+    if (has(state.marks, id)) {
+      state.marks = state.marks.filter(function (x) { return x !== id; });
+      toast('책갈피를 풀었습니다');
+    } else {
+      state.marks.push(id);
+      toast('책갈피에 꽂았습니다');
+    }
+    save(STORE_MARK, state.marks);
+    if (state.currentId === id) syncReaderButtons();
+  }
+  function toggleRead(id, silent) {
+    var on = has(state.read, id);
+    if (on) {
+      state.read = state.read.filter(function (x) { return x !== id; });
+    } else if (!on) {
+      state.read.push(id);
+    }
+    save(STORE_READ, state.read);
+    updateStat();
+    markSpines();
+    if (state.currentId === id) syncReaderButtons();
+    if (!silent) toast(on ? '읽음 표시를 해제했습니다' : '읽음으로 표시했습니다');
+  }
+  function markSpines() {
+    var nodes = document.querySelectorAll('.spine');
+    for (var i = 0; i < nodes.length; i++) {
+      var id = nodes[i].dataset.id;
+      nodes[i].classList.toggle('is-read', has(state.read, id));
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- reader ---------- */
+  function pullAndOpen(spineEl, id) {
+    spineEl.classList.add('pulling');
+    setTimeout(function () {
+      spineEl.classList.remove('pulling');
+      openBook(id);
+    }, 250);
+  }
+
+  function openBook(id) {
+    var b = bookById(id);
+    if (!b) return;
+    state.currentId = id;
+    state.chapter = typeof state.pos[id] === 'number' ? state.pos[id] : 0;
+    if (state.chapter < 0 || state.chapter >= b.chapters.length) state.chapter = 0;
+
+    $('cover').style.setProperty('--c', b.accent);
+    $('coverCode').textContent = b.code + ' · ' + b.status;
+    $('coverTitle').textContent = b.title;
+    $('coverLat').textContent = b.latin;
+    $('railTitle').textContent = b.title;
+    $('railLat').textContent = b.latin;
+    $('railCode').textContent = b.code;
+    var tagWrap = $('railTags');
+    tagWrap.innerHTML = '';
+    b.tags.forEach(function (t) { tagWrap.appendChild(make('span', '', t)); });
+
+    buildChapterList(b);
+    renderChapter(b, state.chapter, false);
+    syncReaderButtons();
+
+    var rd = $('reader');
+    rd.classList.add('open');
+    rd.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    lastFocus = document.activeElement;
+    setTimeout(function () { $('closeReader').focus(); }, 60);
+  }
+
+  function buildChapterList(b) {
+    var ul = $('chapters');
+    ul.innerHTML = '';
+    b.chapters.forEach(function (c, i) {
+      var li = make('li');
+      var btn = make('button', i === state.chapter ? 'cur' : '');
+      btn.type = 'button';
+      btn.setAttribute('aria-current', i === state.chapter ? 'true' : 'false');
+      btn.appendChild(make('span', 'n', pad2(i + 1)));
+      var t = make('span', 't', c.title);
+      t.appendChild(make('small', '', c.sub || ''));
+      btn.appendChild(t);
+      btn.addEventListener('click', function () { goChapter(i, true); });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderChapter(b, idx, animate) {
+    var c = b.chapters[idx];
+    var page = $('page');
+    page.innerHTML = '';
+
+    var kicker = make('div', 'kicker', 'CHAPTER ' + pad2(idx + 1) + ' — ' + b.code);
+    page.appendChild(kicker);
+    page.appendChild(make('h2', '', c.title));
+    if (c.sub) page.appendChild(make('p', 'sub', c.sub));
+    var rule = make('div', 'rule');
+    rule.appendChild(make('span', '', '❖'));
+    page.appendChild(rule);
+
+    c.body.forEach(function (text, i) {
+      page.appendChild(make('p', i === 0 ? 'lead' : '', text));
+    });
+
+    if (c.terms && c.terms.length) {
+      var dl = make('dl', 'terms');
+      c.terms.forEach(function (t) {
+        var row = make('div', 'term');
+        var dt = make('dt', '', t.k);
+        var dd = make('dd', '', t.v);
+        row.appendChild(dt);
+        row.appendChild(dd);
+        dl.appendChild(row);
+      });
+      page.appendChild(dl);
+    }
+
+    var sign = make('div', 'signoff');
+    sign.appendChild(make('span', '', 'LIBRARY OF SUBCULTURE · ' + b.code));
+    sign.appendChild(make('span', '', pad2(idx + 1) + ' / ' + pad2(b.chapters.length)));
+    page.appendChild(sign);
+
+    if (animate) {
+      page.classList.remove('turn');
+      void page.offsetWidth;
+      page.classList.add('turn');
+    }
+
+    $('pageKicker').textContent = 'CHAPTER ' + pad2(idx + 1) + ' / ' + pad2(b.chapters.length);
+    var dots = $('pageDots');
+    dots.innerHTML = '';
+    b.chapters.forEach(function (_, i) {
+      dots.appendChild(make('i', i === idx ? 'on' : ''));
+    });
+    $('progNum').textContent = pad2(idx + 1) + ' / ' + pad2(b.chapters.length);
+    $('progBar').style.width = (((idx + 1) / b.chapters.length) * 100) + '%';
+    $('pagePos').innerHTML = '<b>' + (idx + 1) + '</b> / ' + b.chapters.length;
+
+    $('prevCh').disabled = idx === 0;
+    $('nextCh').disabled = idx === b.chapters.length - 1;
+    $('nextCh').textContent = idx === b.chapters.length - 1 ? '마지막 장' : '다음 장 →';
+
+    var items = $('chapters').querySelectorAll('button');
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('cur', i === idx);
+      items[i].setAttribute('aria-current', i === idx ? 'true' : 'false');
+    }
+
+    state.pos[b.id] = idx;
+    save(STORE_POS, state.pos);
+    $('pagewrap').scrollTop = 0;
+  }
+
+  function goChapter(idx, fromUser) {
+    var b = bookById(state.currentId);
+    if (!b) return;
+    if (idx < 0 || idx >= b.chapters.length) return;
+    state.chapter = idx;
+    renderChapter(b, idx, true);
+    if (fromUser && idx === b.chapters.length - 1 && !has(state.read, b.id)) {
+      toggleRead(b.id, true);
+      toast('마지막 장까지 읽었습니다 · 읽음으로 표시');
+    }
+    if (fromUser) syncReaderButtons();
+  }
+
+  function syncReaderButtons() {
+    var b = bookById(state.currentId);
+    if (!b) return;
+    var bm = $('bmBtn');
+    var on = has(state.marks, b.id);
+    bm.classList.toggle('on', on);
+    bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var rd = $('readBtn');
+    var isRead = has(state.read, b.id);
+    rd.classList.toggle('on', isRead);
+    rd.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+  }
+
+  var lastFocus = null;
+  function closeReader() {
+    var rd = $('reader');
+    rd.classList.remove('open');
+    rd.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('locked');
+    state.currentId = null;
+    renderShelves();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    var q = $('q');
+    var timer = null;
+    q.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        state.query = q.value.trim().toLowerCase();
+        $('searchWrap').classList.toggle('has', q.value.length > 0);
+        renderShelves();
+      }, 130);
+    });
+    q.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        q.value = '';
+        state.query = '';
+        $('searchWrap').classList.remove('has');
+        renderShelves();
+        q.blur();
+      }
+    });
+    $('qclear').addEventListener('click', function () {
+      q.value = '';
+      state.query = '';
+      $('searchWrap').classList.remove('has');
+      renderShelves();
+      q.focus();
+    });
+
+    $('markFilter').addEventListener('click', function () {
+      state.markOnly = !state.markOnly;
+      this.classList.toggle('on', state.markOnly);
+      this.setAttribute('aria-pressed', state.markOnly ? 'true' : 'false');
+      renderShelves();
+    });
+
+    $('closeReader').addEventListener('click', closeReader);
+    $('readerBg').addEventListener('click', closeReader);
+    $('prevCh').addEventListener('click', function () { goChapter(state.chapter - 1, true); });
+    $('nextCh').addEventListener('click', function () { goChapter(state.chapter + 1, true); });
+    $('bmBtn').addEventListener('click', function () {
+      if (state.currentId) {
+        toggleMark(state.currentId);
+        syncReaderButtons();
+      }
+    });
+    $('readBtn').addEventListener('click', function () {
+      if (state.currentId) toggleRead(state.currentId);
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      var rd = $('reader');
+      var open = rd.classList.contains('open');
+      if (ev.key === '/' && !open && document.activeElement !== q) {
+        ev.preventDefault();
+        q.focus();
+        q.select();
+        return;
+      }
+      if (!open) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeReader(); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); goChapter(state.chapter + 1, true); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); goChapter(state.chapter - 1, true); }
+      else if (ev.key === 'Tab') {
+        /* keep focus inside the dialog */
+        var f = rd.querySelectorAll('button:not(:disabled), [tabindex="0"]');
+        if (!f.length) return;
+        var first = f[0];
+        var last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* swipe on mobile page area */
+    var startX = null;
+    var wrap = $('pagewrap');
+    wrap.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) startX = e.touches[0].clientX;
+    }, { passive: true });
+    wrap.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 70) goChapter(state.chapter + (dx < 0 ? 1 : -1), true);
+      startX = null;
+    }, { passive: true });
+  }
+
+  /* ---------- boot ---------- */
+  loadStore();
+  updateStat();
+  renderFilters();
+  renderShelves();
+  bind();
+
+  /* set spine heights/widths variance once per render is handled by data */
+})();
+
+</script>
+</body>
+</html>
