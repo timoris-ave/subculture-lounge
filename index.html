@@ -1090,14 +1090,14 @@
     {
       g:"dragon", c:"event", n:"2026-11-29", srv:"KR",
       t:"「데이트 어 라이브」 콜라보 12/03 오픈 예고 — 쿠루미·코토리 합류",
-      d:"11/4에 확정 발표하고 11/27 공지에서 개막일을 12월 3일로 밝힌 「두근두근 온천 대작전」. 정령이 환령으로 합류합니다. 토키사키 쿠루미는 환영 그림자·광야의 영혼 사수, 이츠카 코토리는 원소의 울림·피안의 재림 수호자입니다. 코토리는 콜라보 이벤트에 참여하면 무료로 받을 수 있고, 쿠루미는 11/24 캐릭터 PV가, 11/29 12:00에는 전용 스킨 [진신 저격·토키사키 쿠루미]가 공개됐습니다(최초 확정 공지에는 12월 4일로 적혔었습니다).",
+      d:"11/4에 확정 발표하고 11/27 공지에서 개막일을 12월 3일로 밝힌 「두근두근 온천 대작전」. 정령이 환령으로 합류합니다. 토키사키 쿠루미는 환영 그림자·광야의 영혼 사수, 이츠카 코토리는 원소의 울림·피안의 재림 수호자입니다. 코토리는 콜라보 이벤트에 참여하면 무료로 받을 수 있고, 쿠루미는 11/24 캐릭터 PV가, 11/29 12:00에는 전용 스킨 [진심 저격·토키사키 쿠루미]가 공개됐습니다(최초 확정 공지에는 12월 4일로 적혔었습니다).",
       when:"12.03 오픈 예고", end:null,
       src:{n:"공식 라운지 · 쿠루미 스킨", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8522681"}
     },
     {
       g:"dragon", c:"event", n:"2026-11-25", srv:"KR",
       t:"신화 소환 — 신규 SSR Ex 「빠른 발의 신·헤르메스」",
-      d:"11/25 정기 점검 후 열린 신화 소환. 이번 회차 신규 환령은 암살자·환영 그림자/원소의 울림의 「빠른 발의 신·헤르메스」이고, 같은 기간 헬라·아폴로·포세이돈 중 UP 대상을 골라 뽑을 수 있습니다. 신화 패스와 성급 강화 계획(전용 프로필 프레임·모션 프로필·칭호)도 같은 기한입니다. 메인 스토리 9-40 클리어가 조건이고, 점검 보상 다이아 300개는 게임 내 우편으로 지급됐습니다.",
+      d:"11/25 정기 점검 후 열린 신화 소환. 이번 회차 신규 환령은 암살자·환영 그림자/원소의 울림의 「빠른 발의 신·헤르메스」이고, 같은 기간 헬라·아폴론·포세이돈 중 UP 대상을 골라 뽑을 수 있습니다. 신화 패스와 성급 강화 계획(전용 프로필 프레임·모션 프로필·칭호)도 같은 기한입니다. 메인 스토리 9-40 클리어가 조건이고, 점검 보상 다이아 300개는 게임 내 우편으로 지급됐습니다.",
       when:"11.26 05:00 ~ 12.10 04:59", end:"2026-12-10T04:59:00+09:00",
       src:{n:"공식 라운지 · 11/25 점검 완료", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8507601"}
     },
@@ -1222,7 +1222,7 @@
      src:{n:"공식 라운지 · 가을 이벤트", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8510908"}},
     {g:"dragon", code:"KurumiTokisaki", reward:"황금 호각 5 · 랜덤 세공석 10 · 골드 10만", seen:"11.24 공개", note:"KR · 대소문자 구분", end:"2026-12-09T15:00:00+09:00",
      src:{n:"공식 라운지 · 쿠루미", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8502365"}},
-    {g:"dragon", code:"Kotori", reward:"황금 호각 5 · 랜덤 세공석 10 · 골드 10만", seen:"11.23 공개", note:"KR · 공지상 기한 2027.11.19", end:"2027-11-19T15:00:00+09:00",
+    {g:"dragon", code:"Kotori", reward:"황금 호각 5 · 랜덤 세공석 10 · 골드 10만", seen:"11.23 공개", note:"KR · 대소문자 구분", end:"2027-11-19T15:00:00+09:00",
      src:{n:"공식 라운지 · 코토리", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8499342"}},
     {g:"dragon", code:"WildRider", reward:"지맥 탐침 5 · 랜덤 세공석 10 · 골드 10만", seen:"11.17 공개", note:"KR · 대소문자 구분", end:"2026-12-02T15:00:00+09:00",
      src:{n:"공식 라운지 · 사데", u:"https://game.naver.com/lounge/Dragon_Traveler/board/detail/8474017"}}
@@ -1252,11 +1252,13 @@
   function fmtEnd(iso){
     if (!iso) return "";
     var k = new Date(new Date(iso).getTime() + 9*3600*1000);
+    var ty = new Date(Date.now() + 9*3600*1000).getUTCFullYear();
+    var yy = k.getUTCFullYear() !== ty ? (k.getUTCFullYear() + ".") : "";
     var mm = ("0" + (k.getUTCMonth()+1)).slice(-2);
     var dd = ("0" + k.getUTCDate()).slice(-2);
     var hh = ("0" + k.getUTCHours()).slice(-2);
     var mi = ("0" + k.getUTCMinutes()).slice(-2);
-    return "~" + mm + "." + dd + " " + hh + ":" + mi;
+    return "~" + yy + mm + "." + dd + " " + hh + ":" + mi;
   }
   function dday(end){
     if (!end) return null;
