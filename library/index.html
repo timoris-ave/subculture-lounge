@@ -742,6 +742,9 @@ footer{
   .pagenav{margin-top:14px; gap:8px; flex-wrap:wrap}
   .pagenav button{padding:10px 14px; font-size:12px}
 }
+@media(min-width:620px) and (max-width:900px){
+  .chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 
 /* ---------- shelf header: compact single-block layout (<=560px) ---------- */
 @media(max-width:560px){
