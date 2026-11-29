@@ -755,9 +755,10 @@ footer{
 /* ============ archive drawer (slide-over) ============ */
 .drawer-wrap{
   position:fixed; inset:0; z-index:300; display:block;
-  opacity:0; pointer-events:none; transition:opacity .3s ease;
+  opacity:0; pointer-events:none; visibility:hidden;
+  transition:opacity .3s ease, visibility .3s ease;
 }
-.drawer-wrap.open{opacity:1; pointer-events:auto}
+.drawer-wrap.open{opacity:1; pointer-events:auto; visibility:visible}
 .drawer-bg{
   position:absolute; inset:0; background:rgba(3,4,5,.62);
   backdrop-filter:blur(5px) saturate(110%);
