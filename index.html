@@ -174,6 +174,8 @@
   .pill b{font-weight:800;font-size:10.5px;color:var(--muted-2);letter-spacing:0;margin-left:1px}
   .pill[aria-pressed="true"] b{color:inherit;opacity:.75}
   .pill:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  /* 구분 필터에 맞춰 숨긴 타이틀 pill */
+  .pill[hidden]{display:none}
   .pill[aria-pressed="true"]{
     background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
     border-color:rgba(255,255,255,.4);color:#fff;
@@ -1342,7 +1344,7 @@
     },
     {
       g:"petit", c:"offline", n:"2026-11-19", srv:"KR",
-      t:"⑧ 2026.11.19 ~ 11.22 지스타 2026 국내 첫 오프라인 시연",
+      t:"⑧ 2026.11.19 ~ 11.22 지스타 2026 국내 첫 시연 — 제1전시장 A01 부스",
       d:"부산 벡스코 제1전시장 호요버스 브랜드관(A01)에서 국내 처음으로 시연했습니다. 시연 완료자에게 캐릭터 머리띠, 매일 선착순 100명에게 포토카드, 사전예약 인증자에게 오무아무아 쇼핑백을 줬습니다. 무대에서는 대형 생물 포획 챌린지와 리듬 게임 「Who's the 리듬마스터」가 진행됐습니다.",
       when:"연혁 8/9 · 2026.11.19 ~ 11.22",
       end:null,
@@ -1416,7 +1418,7 @@
     },
     {
       g:"hna", c:"offline", n:"2026-11-19", srv:"KR",
-      t:"⑧ 2026.11.19 ~ 11.22 지스타 2026 국내 첫 오프라인 시연",
+      t:"⑧ 2026.11.19 ~ 11.22 지스타 2026 국내 첫 시연 — 아니마 머리핀·캔배지",
       d:"부산 벡스코 호요버스 브랜드관에서 국내 처음 시연했습니다. 시연과 함께 아니마 머리핀·캐릭터 캔배지 굿즈를 나눠줬고, 무대에서는 「무근목 포즈 따라하기」와 게임 상황을 쓰는 밸런스 게임이 열렸습니다. 게임은 2027년 봄 출시 예정으로 안내됐습니다.",
       when:"연혁 8/10 · 2026.11.19 ~ 11.22",
       end:null,
@@ -1594,18 +1596,29 @@
       "<button class=\"pill\" data-k=\"game\" aria-pressed=\"false\" style=\"--g:#9aa1b1\"><span class=\"swatch\"></span>게임 <b>" + GAMES.length + "</b></button>" +
       "<button class=\"pill\" data-k=\"anime\" aria-pressed=\"false\" style=\"--g:#ff4f8b\"><span class=\"swatch\"></span>애니 <b>" + ANIME.length + "</b></button>";
 
+    /* 타이틀 pill은 data-kind로 게임/애니를 표시해 두고, 구분 필터에 맞춰 보였다 감췄다 한다. */
     var gp = ["<button class=\"pill\" data-g=\"all\" aria-pressed=\"true\" style=\"--g:#fff\">전체</button>"];
     TITLES.forEach(function(g){
-      var isAnime = kindOf(g.id) === "anime";
-      gp.push("<button class=\"pill game" + (isAnime ? " anime\"" : "\"") + " data-g=\"" + g.id + "\" aria-pressed=\"false\" style=\"--g:" + g.color + "\"><span class=\"swatch\"></span>" + esc(g.name) + "</button>");
+      var kind = kindOf(g.id);
+      gp.push("<button class=\"pill game" + (kind === "anime" ? " anime\"" : "\"") + " data-g=\"" + g.id + "\" data-kind=\"" + kind + "\" aria-pressed=\"false\" style=\"--g:" + g.color + "\"><span class=\"swatch\"></span>" + esc(g.name) + "</button>");
     });
     $("gamePills").innerHTML = gp.join("");
+    syncTitleRow();
 
     var cp = ["<button class=\"pill\" data-c=\"all\" aria-pressed=\"true\">전체</button>"];
     CATS.forEach(function(c){
       cp.push("<button class=\"pill\" data-c=\"" + c.id + "\" aria-pressed=\"false\">" + esc(c.name) + "</button>");
     });
     $("catPills").innerHTML = cp.join("");
+  }
+
+  /* 구분(전체·게임·애니)에 따라 타이틀 줄을 좁힌다. '전체' pill은 늘 남겨 둔다. */
+  function syncTitleRow(){
+    Array.prototype.forEach.call(document.querySelectorAll("#gamePills .pill"), function(b){
+      var kind = b.getAttribute("data-kind");
+      var show = !kind || state.k === "all" || state.k === kind;
+      if (show){ b.removeAttribute("hidden"); } else { b.setAttribute("hidden", ""); }
+    });
   }
 
   /* ---------------- filtering ---------------- */
@@ -1806,9 +1819,11 @@
     Array.prototype.forEach.call(document.querySelectorAll("#catPills .pill"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-c") === state.c ? "true" : "false");
     });
+    syncTitleRow();
   }
   function setKind(id){
     state.k = id;
+    /* 다른 구분의 타이틀이 선택돼 있었으면 타이틀을 '전체'로 풀어 빈 피드가 되지 않게 한다. */
     if (id !== "all" && state.g !== "all" && kindOf(state.g) !== id) state.g = "all";
     /* '애니 공식' 분류는 애니에만 있으니, 게임으로 좁히면 분류를 풀어 준다. */
     if (id === "game" && state.c === "anime") state.c = "all";
